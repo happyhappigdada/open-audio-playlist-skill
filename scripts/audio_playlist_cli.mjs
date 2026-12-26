@@ -1970,9 +1970,20 @@ if (isEntrypoint) {
     process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy,
   );
   if (hasEnvProxy && process.env.NODE_USE_ENV_PROXY !== '1' && !process.execArgv.includes('--use-env-proxy') && !process.env._OAPS_PROXY_REEXEC) {
+    const existingNoProxy = process.env.NO_PROXY || process.env.no_proxy || '';
+    const loopbackDefaults = '127.0.0.1,localhost,::1';
+    const mergedNoProxy = existingNoProxy
+      ? `${existingNoProxy},${loopbackDefaults}`
+      : loopbackDefaults;
     const child = spawnSync(process.execPath, process.argv.slice(1), {
       stdio: 'inherit',
-      env: { ...process.env, NODE_USE_ENV_PROXY: '1', _OAPS_PROXY_REEXEC: '1' },
+      env: {
+        ...process.env,
+        NODE_USE_ENV_PROXY: '1',
+        NO_PROXY: mergedNoProxy,
+        no_proxy: mergedNoProxy,
+        _OAPS_PROXY_REEXEC: '1',
+      },
     });
     process.exit(child.status ?? 0);
   }
