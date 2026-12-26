@@ -17,6 +17,7 @@
  */
 
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -451,9 +452,14 @@ export async function checkForUpdates({
     return { updateAvailable: false, reason: 'No rawBaseUrl configured in manifest.json' };
   }
 
-  const remote = await fetchJson(`${rawBase}/manifest.json`, { fetchImpl, timeoutMs: 8000 });
+  let remote = null;
+  try {
+    remote = await fetchJson(`${rawBase}/manifest.json`, { fetchImpl, timeoutMs: 8000 });
+  } catch (err) {
+    return { updateAvailable: false, localVersion: local.version, localSeedVersion: local.seedVersion, error: String(err?.message || err) };
+  }
   if (!remote || typeof remote !== 'object') {
-    return { updateAvailable: false, error: 'Failed to fetch remote manifest.json' };
+    return { updateAvailable: false, localVersion: local.version, localSeedVersion: local.seedVersion, error: 'Failed to fetch remote manifest.json' };
   }
 
   const skillUpdated = compareSemver(remote.version, local.version) > 0;
@@ -1891,6 +1897,17 @@ Commands:
 
 const isEntrypoint = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isEntrypoint) {
+  // Automatically honor HTTP_PROXY / HTTPS_PROXY in Node's built-in fetch (Node 24+)
+  const hasEnvProxy = Boolean(
+    process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy,
+  );
+  if (hasEnvProxy && process.env.NODE_USE_ENV_PROXY !== '1' && !process.execArgv.includes('--use-env-proxy') && !process.env._OAPS_PROXY_REEXEC) {
+    const child = spawnSync(process.execPath, process.argv.slice(1), {
+      stdio: 'inherit',
+      env: { ...process.env, NODE_USE_ENV_PROXY: '1', _OAPS_PROXY_REEXEC: '1' },
+    });
+    process.exit(child.status ?? 0);
+  }
   main().catch((err) => {
     console.error(`Error: ${err?.message || err}`);
     process.exit(1);
