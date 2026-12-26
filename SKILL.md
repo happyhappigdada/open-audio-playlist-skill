@@ -50,20 +50,36 @@ node scripts/audio_playlist_cli.mjs build \
 # 4. Probe candidate URLs or audit an existing .m3u8 file (removes dead links)
 node scripts/audio_playlist_cli.mjs audit --in ./my-list.m3u8 --out ./my-list-clean.m3u8
 
-# 5. Upload a generated .m3u8 playlist to WebDAV (credentials via env vars)
-WEBDAV_URL="https://dav.example.com/dav/Music/playlists" \
-WEBDAV_USER="alice" \
-WEBDAV_PASS="secret" \
+# 5. Auto-detect available cloud drives (local sync folders, OpenList/AList, rclone, env, saved config)
+node scripts/audio_playlist_cli.mjs detect
+
+# 6. One-time cloud setup (supports webdav, baidu, dropbox, onedrive, quark, local-sync, rclone)
+node scripts/audio_playlist_cli.mjs configure --preset jianguoyun --user "alice@example.com" --pass "<app-pass>" --folder "playlists"
+# Or zero-password local sync folder (Baidu Sync / iCloud / Nutstore / Dropbox / OneDrive):
+node scripts/audio_playlist_cli.mjs configure --provider local-sync --sync-dir "$HOME/BaiduNetdisk" --folder "playlists"
+
+# 7. Build and upload directly to configured / auto-detected cloud storage
+node scripts/audio_playlist_cli.mjs build --query "Miles Davis" --intent artist --limit 12 --upload
+
+# 8. Upload any existing .m3u8 file (auto-uses saved config or auto-detected target)
 node scripts/audio_playlist_cli.mjs upload --file ./late-night-jazz.m3u8
 
-# 6. Watch a WebDAV or local /inbox/ directory for async playlist requests
+# 9. Watch a WebDAV or local /inbox/ directory for async playlist requests
 node scripts/audio_playlist_cli.mjs watch --dir /path/to/cloud/playlists-root --once
 
-# 7. Version discovery & self-update (full skill or --seed-only with SHA-256 verification)
+# 10. Version discovery & self-update (full skill or --seed-only with SHA-256 verification)
 node scripts/audio_playlist_cli.mjs check-update --force
 node scripts/audio_playlist_cli.mjs update
 node scripts/audio_playlist_cli.mjs update --seed-only
 ```
+
+---
+
+## Automatic Cloud Drive Detection & Configuration (UX Rule)
+
+When a user asks to save or upload a playlist to their cloud drive, **always run `node scripts/audio_playlist_cli.mjs detect` first** before asking for credentials or URLs. See `references/cloud-storage.md` for full provider details (`webdav`, `baidu`, `dropbox`, `onedrive`, `quark`, `local-sync`, `rclone`) and built-in presets (`jianguoyun`, `openlist`, `alist`, `koofr`, `infinicloud`).
+- If `detect` finds a ready target (saved config, local cloud-sync folder such as Baidu Netdisk Sync / iCloud / Nutstore / Dropbox / OneDrive, or `rclone` remote), use or confirm it immediately and persist via `configure`.
+- Never echo or commit user credentials; `configure` writes exclusively to `~/.config/open-audio-playlist-skill/config.json` with `0600` permissions.
 
 ---
 
@@ -189,9 +205,9 @@ Probe candidates concurrently (recommended batch size: 6–8, timeout: 7 seconds
    - Deduplicate tracks by canonical decoded audio URL.
    - Always include `#EXTM3U`, `#EXTINF:<durationSec>,<Artist> - <Title>`, and the verified URL.
    - Optionally include structured metadata comments (e.g. `--profile extended` or custom `--meta-prefix`) when requested by the user or target player.
-2. **Deliver to Local Disk or WebDAV**:
+2. **Deliver to Local Disk or Cloud Storage (7 Providers)**:
    - Local file: Write UTF-8 `.m3u8` to the requested path.
-   - WebDAV: Upload via standard HTTP `PUT` (ensuring parent directories exist via `MKCOL` if needed), authenticating via environment variables (`WEBDAV_URL`, `WEBDAV_USER`, `WEBDAV_PASS`) — never hardcode or print credentials.
+   - Cloud storage: Run `detect` first; upload via `build --upload` or `upload --file` supporting **WebDAV** (with recursive `MKCOL` & presets), **Baidu Netdisk** (`xpan` OAuth2 3-step upload), **Dropbox** (API v2), **OneDrive** (Microsoft Graph), **Quark Drive**, **Local Sync Folders** (Baidu Sync / iCloud / Nutstore / Dropbox / OneDrive / Google Drive), and **`rclone`** (70+ providers). See `references/cloud-storage.md`.
 3. **Optional Cloud-Drive Inbox Automation**:
    - When handling async task files dropped into a shared cloud-drive `inbox/` directory, follow `references/inbox-protocol.md` to write the playlist and a matching JSON status receipt to `outbox/`.
 

@@ -24,6 +24,46 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 
+import {
+  DEFAULT_CONFIG_PATH,
+  WEBDAV_PRESETS,
+  buildWebdavAuthHeader,
+  detectCloudTargets,
+  encodeDropboxHeaderArg,
+  loadCloudConfig,
+  redactCloudConfig,
+  resolveEffectiveCloudConfig,
+  saveCloudConfig,
+  uploadBaiduPan,
+  uploadDropbox,
+  uploadLocalSync,
+  uploadOneDrive,
+  uploadPlaylistToCloud,
+  uploadQuark,
+  uploadRclone,
+  uploadWebdav,
+} from './cloud_storage.mjs';
+
+export {
+  DEFAULT_CONFIG_PATH,
+  WEBDAV_PRESETS,
+  buildWebdavAuthHeader,
+  detectCloudTargets,
+  encodeDropboxHeaderArg,
+  loadCloudConfig,
+  redactCloudConfig,
+  resolveEffectiveCloudConfig,
+  saveCloudConfig,
+  uploadBaiduPan,
+  uploadDropbox,
+  uploadLocalSync,
+  uploadOneDrive,
+  uploadPlaylistToCloud,
+  uploadQuark,
+  uploadRclone,
+  uploadWebdav,
+};
+
 export const USER_AGENT = 'OpenAudioPlaylistSkill/1.0 (+https://github.com/happyhappigdada/open-audio-playlist-skill)';
 export const APP_NAME = 'OpenAudioPlaylistSkill';
 
@@ -1528,52 +1568,6 @@ export function parseM3u8(rawText) {
 }
 
 // ---------------------------------------------------------------------------
-// WebDAV Uploader
-// ---------------------------------------------------------------------------
-
-export function buildWebdavAuthHeader(user, pass) {
-  if (!user && !pass) return null;
-  const token = Buffer.from(`${user ?? ''}:${pass ?? ''}`, 'utf8').toString('base64');
-  return `Basic ${token}`;
-}
-
-export async function uploadWebdav({
-  baseUrl,
-  remoteFilename,
-  content,
-  user = '',
-  pass = '',
-  fetchImpl = fetch,
-}) {
-  const cleanBase = String(baseUrl ?? '').trim().replace(/\/+$/, '');
-  if (!cleanBase.startsWith('http://') && !cleanBase.startsWith('https://')) {
-    throw new Error('WEBDAV_URL must start with http:// or https://');
-  }
-  const safeName = sanitizeFilename(remoteFilename);
-  const auth = buildWebdavAuthHeader(user, pass);
-  const headers = {
-    'User-Agent': USER_AGENT,
-    ...(auth ? { Authorization: auth } : {}),
-  };
-
-  try {
-    await fetchImpl(`${cleanBase}/`, { method: 'MKCOL', headers, signal: AbortSignal.timeout(8000) });
-  } catch { /* ignore */ }
-
-  const targetUrl = `${cleanBase}/${encodeURIComponent(safeName)}`;
-  const putResp = await fetchImpl(targetUrl, {
-    method: 'PUT',
-    headers: { ...headers, 'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8' },
-    body: content,
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!putResp.ok) {
-    throw new Error(`WebDAV PUT failed with HTTP ${putResp.status}`);
-  }
-  return { targetUrl, status: putResp.status, filename: safeName };
-}
-
-// ---------------------------------------------------------------------------
 // Cloud-Drive Mailbox Watcher (inbox/ -> playlists/ + outbox/)
 // ---------------------------------------------------------------------------
 
@@ -1715,14 +1709,51 @@ Commands:
   search        --query <q> [--intent song|artist|album|genre|lyrics|radio] [--limit 12] [--seed-only] [--no-seed] [--trust-seed] [--no-probe]
   seed-stats    [--sample <prompt>] [--limit 10]
   probe         <url1> [url2 ...]
-  build         --query <q> --out <file.m3u8> [--name <title>] [--intent ...] [--limit 12] [--profile standard|extended] [--seed-only] [--trust-seed]
+  build         --query <q> [--out <file.m3u8>] [--upload] [--provider ...] [--folder ...] [--name <title>] [--intent ...] [--limit 12] [--profile standard|extended] [--seed-only] [--trust-seed]
   audit         --in <in.m3u8> [--out <out.m3u8>]
-  upload        --file <local.m3u8> [--remote-name <name.m3u8>]  (reads WEBDAV_URL, WEBDAV_USER, WEBDAV_PASS)
+  detect        Auto-discover local cloud sync folders, OpenList/AList, rclone remotes, env vars & saved config
+  configure     --provider <webdav|baidu|dropbox|quark|onedrive|local-sync|rclone> [--preset jianguoyun|openlist|koofr|infinicloud] [--url ...] [--user ...] [--pass ...] [--token ...] [--cookie ...] [--sync-dir ...] [--remote ...] [--folder ...]
+  upload        --file <local.m3u8> [--remote-name <name.m3u8>] [--provider ...] [--preset ...] [--folder ...]
   watch         --dir <shared-root> [--once] [--interval 5000]
   version       Show local skill & seed catalog versions
   check-update  [--force] Check GitHub for newer skill or seed catalog versions
   update        [--seed-only] [--check-only] Download & verify latest skill/seed files`);
     process.exit(0);
+  }
+
+  if (cmd === 'detect') {
+    const res = await detectCloudTargets({
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (cmd === 'configure') {
+    const configPath = args.config || DEFAULT_CONFIG_PATH;
+    const explicit = {
+      ...(args.provider ? { provider: args.provider } : {}),
+      ...(args.preset ? { preset: args.preset } : {}),
+      ...(args.url ? { baseUrl: args.url } : {}),
+      ...(args.user ? { user: args.user } : {}),
+      ...(args.pass ? { pass: args.pass } : {}),
+      ...(args['bearer-token'] ? { bearerToken: args['bearer-token'] } : {}),
+      ...(args.token ? { accessToken: args.token } : {}),
+      ...(args.cookie ? { cookie: args.cookie } : {}),
+      ...(args['sync-dir'] ? { syncDir: args['sync-dir'] } : {}),
+      ...(args.remote ? { remote: args.remote } : {}),
+      ...(args.folder ? { remoteFolder: args.folder } : {}),
+    };
+    const resolved = await resolveEffectiveCloudConfig({ explicit, configPath });
+    const toSave = { ...resolved };
+    delete toSave._resolvedFrom;
+    const saved = await saveCloudConfig(toSave, configPath);
+    console.log(JSON.stringify({
+      saved: true,
+      configPath,
+      cloud: redactCloudConfig(saved.cloud),
+    }, null, 2));
+    return;
   }
 
   if (cmd === 'version') {
@@ -1797,9 +1828,10 @@ Commands:
 
   if (cmd === 'build') {
     const query = args.query || args._.join(' ');
-    const outPath = args.out;
-    if (!query || !outPath) {
-      throw new Error('build requires --query <q> and --out <file.m3u8>');
+    const outPath = args.out || '';
+    const doUpload = Boolean(args.upload);
+    if (!query || (!outPath && !doUpload)) {
+      throw new Error('build requires --query <q> and at least --out <file.m3u8> or --upload');
     }
     const [res, updateNotice] = await Promise.all([
       discoverAndVerify({
@@ -1822,10 +1854,35 @@ Commands:
       playlistMetaPrefix: args['playlist-meta-prefix'] || '#EXT-PLAYLIST-META:',
       trackMetaPrefix: args['track-meta-prefix'] || '#EXT-AUDIO-META:',
     });
-    await fs.mkdir(path.dirname(path.resolve(outPath)), { recursive: true });
-    await fs.writeFile(outPath, m3u, 'utf8');
+    if (outPath) {
+      await fs.mkdir(path.dirname(path.resolve(outPath)), { recursive: true });
+      await fs.writeFile(outPath, m3u, 'utf8');
+    }
+    let uploadResult = null;
+    if (doUpload) {
+      const remoteFilename = args['remote-name'] || (outPath ? path.basename(outPath) : `${slugify(args.name || query)}.m3u8`);
+      uploadResult = await uploadPlaylistToCloud({
+        content: m3u,
+        remoteFilename,
+        configPath: args.config || DEFAULT_CONFIG_PATH,
+        explicit: {
+          ...(args.provider ? { provider: args.provider } : {}),
+          ...(args.preset ? { preset: args.preset } : {}),
+          ...(args.url ? { baseUrl: args.url } : {}),
+          ...(args.user ? { user: args.user } : {}),
+          ...(args.pass ? { pass: args.pass } : {}),
+          ...(args['bearer-token'] ? { bearerToken: args['bearer-token'] } : {}),
+          ...(args.token ? { accessToken: args.token } : {}),
+          ...(args.cookie ? { cookie: args.cookie } : {}),
+          ...(args['sync-dir'] ? { syncDir: args['sync-dir'] } : {}),
+          ...(args.remote ? { remote: args.remote } : {}),
+          ...(args.folder ? { remoteFolder: args.folder } : {}),
+        },
+      });
+    }
     console.log(JSON.stringify({
-      outPath,
+      ...(outPath ? { outPath } : {}),
+      ...(uploadResult ? { upload: uploadResult } : {}),
       trackCount: res.tracks.length,
       seedHits: res.seedHits,
       probedCount: res.probedCount,
@@ -1864,12 +1921,23 @@ Commands:
     const localFile = args.file || args._[0];
     if (!localFile) throw new Error('upload requires --file <local.m3u8>');
     const content = await fs.readFile(localFile, 'utf8');
-    const res = await uploadWebdav({
-      baseUrl: args.url || process.env.WEBDAV_URL,
-      remoteFilename: args['remote-name'] || path.basename(localFile),
+    const res = await uploadPlaylistToCloud({
       content,
-      user: args.user || process.env.WEBDAV_USER || '',
-      pass: process.env.WEBDAV_PASS || '',
+      remoteFilename: args['remote-name'] || path.basename(localFile),
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+      explicit: {
+        ...(args.provider ? { provider: args.provider } : {}),
+        ...(args.preset ? { preset: args.preset } : {}),
+        ...(args.url ? { baseUrl: args.url } : {}),
+        ...(args.user ? { user: args.user } : {}),
+        ...(args.pass ? { pass: args.pass } : {}),
+        ...(args['bearer-token'] ? { bearerToken: args['bearer-token'] } : {}),
+        ...(args.token ? { accessToken: args.token } : {}),
+        ...(args.cookie ? { cookie: args.cookie } : {}),
+        ...(args['sync-dir'] ? { syncDir: args['sync-dir'] } : {}),
+        ...(args.remote ? { remote: args.remote } : {}),
+        ...(args.folder ? { remoteFolder: args.folder } : {}),
+      },
     });
     console.log(JSON.stringify(res, null, 2));
     return;

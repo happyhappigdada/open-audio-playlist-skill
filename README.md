@@ -14,7 +14,7 @@ Works out of the box with **Claude Code**, **Codex**, **Antigravity**, **Cursor*
 - **Mandatory Stream Playability Verification**: Runs concurrent `HEAD` / `Range: bytes=0-1023` probing with smart `Referer` handling to filter out dead links, HTML pages, and non-audio URLs.
 - **Music-First Quality Filtering**: Excludes VOA/news, language-learning clips, dictionary pronunciations, 30-second commercial store previews, and audiobooks (unless explicitly requested).
 - **Standards-Compliant `#EXTM3U` / `.m3u8` Output**: Plays natively in VLC, mpv, foobar2000, Infuse, Kodi, and WebDAV/cloud-drive players, with optional extended JSON metadata comments (`--profile extended`).
-- **WebDAV Upload & Cloud-Drive `/inbox/` Watcher**: Publish playlists directly to WebDAV or run a lightweight local/NAS watcher that fulfills JSON task files dropped into a shared cloud-drive `inbox/` folder.
+- **Multi-Cloud Auto-Detection & Upload (7 Providers)**: Automatically detects local cloud sync folders (Baidu Netdisk Sync, iCloud Drive, Nutstore/Jianguoyun, Dropbox, OneDrive, Google Drive), running OpenList/AList daemons, and `rclone` remotes; natively uploads to **WebDAV** (recursive `MKCOL` + presets), **Baidu Netdisk**, **Dropbox**, **OneDrive**, **Quark Drive**, **Local Sync**, and **`rclone`**, with persisted `0600` config (`detect` / `configure` / `build --upload`).
 - **Built-in Version Discovery & Auto-Update**: Checks upstream `manifest.json` (24-hour cached, non-blocking) and supports atomic SHA-256-verified self-updates (`update` or `update --seed-only`).
 
 ---
@@ -72,10 +72,18 @@ node scripts/audio_playlist_cli.mjs build \
 # Audit an existing .m3u8 file (removes broken links)
 node scripts/audio_playlist_cli.mjs audit --in ./my-list.m3u8 --out ./my-list-clean.m3u8
 
-# Upload to WebDAV (credentials via environment variables)
-WEBDAV_URL="https://dav.example.com/Music/playlists" \
-WEBDAV_USER="alice" \
-WEBDAV_PASS="secret" \
+# Auto-detect local cloud drives (Baidu Sync / iCloud / Nutstore / OpenList / rclone)
+node scripts/audio_playlist_cli.mjs detect
+
+# One-time setup (choose any: webdav / baidu / dropbox / onedrive / quark / local-sync / rclone)
+node scripts/audio_playlist_cli.mjs configure --preset jianguoyun --user "alice@example.com" --pass "<app-pass>" --folder "playlists"
+node scripts/audio_playlist_cli.mjs configure --provider baidu --token "<baidu-access-token>" --folder "/apps/MyApp/playlists"
+node scripts/audio_playlist_cli.mjs configure --provider local-sync --sync-dir "$HOME/BaiduNetdisk" --folder "playlists"
+
+# One-step build + upload to configured/auto-detected cloud drive
+node scripts/audio_playlist_cli.mjs build --query "Miles Davis" --intent artist --limit 12 --upload
+
+# Upload an existing .m3u8 file
 node scripts/audio_playlist_cli.mjs upload --file ./miles-davis.m3u8
 
 # Watch a shared cloud-drive /inbox/ directory for async playlist requests
@@ -98,10 +106,12 @@ open-audio-playlist-skill/
 ├── SKILL.md                       # Agent Skill specification (YAML frontmatter + full workflow)
 ├── references/
 │   ├── seed_catalog.json.gz       # 7,844 pre-verified public audio entries (gzipped, updatable)
+│   ├── cloud-storage.md           # Auto-detection & 7-provider cloud upload guide
 │   ├── m3u8-format.md             # Standard #EXTM3U & extended metadata format reference
 │   └── inbox-protocol.md          # Cloud-drive inbox/ & outbox/ async automation protocol
 ├── scripts/
-│   └── audio_playlist_cli.mjs     # Zero-dependency Node.js (>=20) CLI & reusable module
+│   ├── audio_playlist_cli.mjs     # Zero-dependency Node.js (>=20) CLI & reusable module
+│   └── cloud_storage.mjs          # Zero-dependency 7-provider cloud auto-detect & upload engine
 ├── test/
 │   └── audio_playlist_cli.test.mjs # Offline unit test suite (node --test)
 ├── LICENSE                        # MIT License

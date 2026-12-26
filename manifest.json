@@ -1,6 +1,6 @@
 {
   "name": "open-audio-playlist",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "seedVersion": "2026.12.26",
   "seedCount": 7844,
   "seedSha256": "5c24339b5305e9827baef490495973035407be6056e45a9eb0548dccd9c3cc72",
@@ -11,7 +11,9 @@
     "SKILL.md",
     "references/m3u8-format.md",
     "references/inbox-protocol.md",
+    "references/cloud-storage.md",
     "references/seed_catalog.json.gz",
-    "scripts/audio_playlist_cli.mjs"
+    "scripts/audio_playlist_cli.mjs",
+    "scripts/cloud_storage.mjs"
   ]
 }
