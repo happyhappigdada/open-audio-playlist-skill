@@ -17,20 +17,27 @@
  */
 
 import crypto from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import zlib from 'node:zlib';
+
+const execFileAsync = promisify(execFile);
 
 import {
   DEFAULT_CONFIG_PATH,
   WEBDAV_PRESETS,
   buildWebdavAuthHeader,
+  deriveWebdavSharedRoot,
   detectCloudTargets,
   encodeDropboxHeaderArg,
+  listWebdavFolder,
   loadCloudConfig,
+  readWebdavText,
   redactCloudConfig,
   resolveEffectiveCloudConfig,
   saveCloudConfig,
@@ -44,13 +51,68 @@ import {
   uploadWebdav,
 } from './cloud_storage.mjs';
 
+import {
+  DEFAULT_SEARXNG_CONTAINER,
+  DEFAULT_SEARXNG_PORT,
+  discoverPublicSearxngInstances,
+  ensureLocalSearxng,
+  ensureSearchBackendWithFallback,
+  getLocalSearxngStatus,
+  saveSearchConfig,
+  stopLocalSearxng,
+} from './searxng_manager.mjs';
+
+import {
+  containsTermStrict,
+  isCoverOrDerivativeTrack,
+  isKaraokeOrTributeMetadata,
+  isUnplayableWebHost,
+  lookupBuiltinArtistAliases,
+  lookupBuiltinTitleAliases,
+  normalizeForMatch,
+  normalizeUploaderTrack,
+  parseQueryEntities,
+  queryAllowsDerivative,
+  scoreTrackForIntent,
+  smartTokenize,
+} from './search_intelligence.mjs';
+
+export {
+  containsTermStrict,
+  isCoverOrDerivativeTrack,
+  isKaraokeOrTributeMetadata,
+  isUnplayableWebHost,
+  lookupBuiltinArtistAliases,
+  lookupBuiltinTitleAliases,
+  normalizeForMatch,
+  normalizeUploaderTrack,
+  parseQueryEntities,
+  queryAllowsDerivative,
+  scoreTrackForIntent,
+  smartTokenize,
+};
+
+export {
+  DEFAULT_SEARXNG_CONTAINER,
+  DEFAULT_SEARXNG_PORT,
+  discoverPublicSearxngInstances,
+  ensureLocalSearxng,
+  ensureSearchBackendWithFallback,
+  getLocalSearxngStatus,
+  saveSearchConfig,
+  stopLocalSearxng,
+};
+
 export {
   DEFAULT_CONFIG_PATH,
   WEBDAV_PRESETS,
   buildWebdavAuthHeader,
+  deriveWebdavSharedRoot,
   detectCloudTargets,
   encodeDropboxHeaderArg,
+  listWebdavFolder,
   loadCloudConfig,
+  readWebdavText,
   redactCloudConfig,
   resolveEffectiveCloudConfig,
   saveCloudConfig,
@@ -134,6 +196,204 @@ const CJK_GENRE_TO_RADIO_TAG = {
   氛围: 'ambient', 拉丁: 'latin', 世界音乐: 'world',
 };
 
+// Traditional -> Simplified CJK normalizer covering Mandopop/Cantopop/HK/TW
+// artist names, song titles, and 100% of Traditional CJK chars in seed_catalog.
+const TRAD_TO_SIMP_MAP = {
+  // Core music & Chinese pop vocabulary
+  愛: '爱', 隊: '队', 飛: '飞', 從: '从', 讓: '让', 傷: '伤',
+  為: '为', 夢: '梦', 遠: '远', 屬: '属', 於: '于', 蘇: '苏',
+  吳: '吴', 陳: '陈', 張: '张', 劉: '刘', 黃: '黄', 楊: '杨',
+  趙: '赵', 孫: '孙', 鄭: '郑', 謝: '谢', 鄧: '邓', 許: '许',
+  韓: '韩', 馮: '冯', 葉: '叶', 盧: '卢', 蕭: '萧', 國: '国',
+  樂: '乐', 聲: '声', 風: '风', 雲: '云', 戀: '恋', 聽: '听',
+  說: '说', 誰: '谁', 這: '这', 裡: '里', 裏: '里', 麼: '么',
+  時: '时', 間: '间', 過: '过', 來: '来', 給: '给', 點: '点',
+  開: '开', 關: '关', 動: '动', 經: '经', 覺: '觉', 歡: '欢',
+  歲: '岁', 雙: '双', 獨: '独', 離: '离', 難: '难', 願: '愿',
+  擁: '拥', 淚: '泪', 紅: '红', 藍: '蓝', 綠: '绿', 燈: '灯',
+  閃: '闪', 燦: '灿', 爛: '烂', 遙: '遥', 遊: '游', 個: '个',
+  著: '着', 邊: '边', 無: '无', 盡: '尽', 頭: '头', 會: '会',
+  見: '见', 與: '与', 寫: '写', 畫: '画', 場: '场', 記: '记',
+  憶: '忆', 溫: '温', 總: '总', 對: '对', 錯: '错', 還: '还',
+  樣: '样', 氣: '气', 陽: '阳', 陰: '阴', 電: '电', 視: '视',
+  話: '话', 語: '语', 詩: '诗', 詞: '词', 調: '调', 專: '专',
+  輯: '辑', 選: '选', 紀: '纪', 純: '纯', 鋼: '钢', 華: '华',
+  龍: '龙', 鳳: '凤', 傳: '传', 東: '东', 萬: '万', 億: '亿',
+  隻: '只', 鳥: '鸟', 魚: '鱼', 馬: '马', 車: '车', 門: '门',
+  問: '问', 題: '题', 結: '结', 終: '终', 線: '线', 網: '网',
+  絡: '络', 銀: '银', 鐵: '铁', 鏡: '镜', 鐘: '钟', 長: '长',
+  親: '亲', 買: '买', 賣: '卖', 貝: '贝', 寶: '宝', 實: '实',
+  現: '现', 當: '当', 發: '发', 變: '变', 轉: '转', 輕: '轻',
+  載: '载', 運: '运', 達: '达', 進: '进', 連: '连', 遺: '遗',
+  顏: '颜', 飄: '飘', 飲: '饮', 飯: '饭', 驚: '惊', 體: '体',
+  鬧: '闹', 鬱: '郁', 鮮: '鲜', 鳴: '鸣', 麗: '丽', 齊: '齐',
+  齡: '龄', 傑: '杰', 倫: '伦', 榮: '荣', 學: '学', 鋒: '锋',
+  輝: '辉',
+  // Extended Cantopop/Mandopop chart characters
+  灑: '洒', 輪: '轮', 員: '员', 儀: '仪', 譚: '谭', 詠: '咏',
+  羅: '罗', 區: '区', 慣: '惯', 餘: '余', 灘: '滩', 劇: '剧',
+  殘: '残', 粵: '粤', 廣: '广', 島: '岛', 灣: '湾', 臺: '台',
+  檯: '台', 颱: '台', 歷: '历', 聖: '圣', 報: '报', 壞: '坏',
+  夠: '够', 奪: '夺', 奮: '奋', 寧: '宁', 寬: '宽', 尋: '寻',
+  導: '导', 將: '将', 層: '层', 嶺: '岭', 帥: '帅', 師: '师',
+  帶: '带', 幫: '帮', 幹: '干', 幾: '几', 廳: '厅', 彈: '弹',
+  強: '强', 錄: '录', 歸: '归', 徹: '彻', 應: '应', 懷: '怀',
+  態: '态', 戰: '战', 戲: '戏', 掃: '扫', 揚: '扬', 換: '换',
+  揮: '挥', 損: '损', 搖: '摇', 擊: '击', 據: '据', 擺: '摆',
+  斷: '断', 舊: '旧', 曉: '晓', 書: '书', 雜: '杂', 權: '权',
+  條: '条', 極: '极', 構: '构', 槍: '枪', 標: '标', 樹: '树',
+  橋: '桥', 機: '机', 橫: '横', 檔: '档', 檢: '检', 櫻: '樱',
+  毀: '毁', 畢: '毕', 漢: '汉', 決: '决', 沒: '没', 滅: '灭',
+  滾: '滚', 滿: '满', 漲: '涨', 漸: '渐', 潔: '洁', 潛: '潜',
+  潤: '润', 濃: '浓', 濕: '湿', 濟: '济', 濤: '涛', 濱: '滨',
+  災: '灾', 烏: '乌', 煙: '烟', 熱: '热', 燒: '烧', 營: '营',
+  燭: '烛', 爐: '炉', 爭: '争', 爺: '爷', 爾: '尔', 牆: '墙',
+  牽: '牵', 獅: '狮', 獎: '奖', 獵: '猎', 獸: '兽', 獻: '献',
+  環: '环', 瓊: '琼', 產: '产', 異: '异', 疊: '叠', 療: '疗',
+  癡: '痴', 監: '监', 盤: '盘', 眾: '众', 睜: '睁', 瞞: '瞒',
+  礦: '矿', 碼: '码', 確: '确', 礙: '碍', 礎: '础', 禮: '礼',
+  禪: '禅', 種: '种', 稱: '称', 穩: '稳', 積: '积', 穎: '颖',
+  窮: '穷', 窩: '窝', 競: '竞', 筆: '笔', 箏: '筝', 節: '节',
+  範: '范', 築: '筑', 簡: '简', 簫: '箫', 簽: '签', 籃: '篮',
+  籌: '筹', 籟: '籁', 籠: '笼', 約: '约', 納: '纳', 紙: '纸',
+  級: '级', 紛: '纷', 細: '细', 組: '组', 絕: '绝', 統: '统',
+  絲: '丝', 綜: '综', 維: '维', 綱: '纲', 綿: '绵', 緊: '紧',
+  緩: '缓', 編: '编', 緣: '缘', 縛: '缚', 縫: '缝', 縮: '缩',
+  縱: '纵', 績: '绩', 織: '织', 繞: '绕', 繪: '绘', 繼: '继',
+  續: '续', 纏: '缠', 纖: '纤', 罰: '罚', 罵: '骂', 罷: '罢',
+  義: '义', 習: '习', 翹: '翘', 聞: '闻', 聯: '联', 聰: '聪',
+  職: '职', 肅: '肃', 勝: '胜', 脈: '脉', 脫: '脱', 臉: '脸',
+  腳: '脚', 腦: '脑', 騰: '腾', 臟: '脏', 臨: '临', 興: '兴',
+  舉: '举', 艦: '舰', 艷: '艳', 豔: '艳', 藝: '艺', 莊: '庄',
+  萊: '莱', 蓮: '莲', 獲: '获', 蔥: '葱', 蒼: '苍', 蓋: '盖',
+  藥: '药', 蘆: '芦', 蘭: '兰', 處: '处', 虛: '虚', 號: '号',
+  虧: '亏', 蟲: '虫', 雖: '虽', 螢: '萤', 蟬: '蝉', 衛: '卫',
+  衝: '冲', 裝: '装', 補: '补', 製: '制', 複: '复', 襲: '袭',
+  規: '规', 覓: '觅', 覽: '览', 觀: '观', 觸: '触', 計: '计',
+  訊: '讯', 討: '讨', 訓: '训', 託: '托', 訪: '访', 設: '设',
+  訴: '诉', 詢: '询', 試: '试', 該: '该', 詳: '详', 誇: '夸',
+  誌: '志', 認: '认', 誕: '诞', 誘: '诱', 誠: '诚', 誤: '误',
+  課: '课', 談: '谈', 請: '请', 論: '论', 諦: '谛', 諧: '谐',
+  謎: '谜', 謙: '谦', 講: '讲', 謠: '谣', 謹: '谨', 證: '证',
+  識: '识', 譜: '谱', 譯: '译', 議: '议', 護: '护', 譽: '誉',
+  讀: '读', 讚: '赞', 豈: '岂', 豐: '丰', 貓: '猫', 貞: '贞',
+  負: '负', 財: '财', 貢: '贡', 貧: '贫', 貨: '货', 貫: '贯',
+  責: '责', 貴: '贵', 費: '费', 貼: '贴', 貿: '贸', 賀: '贺',
+  資: '资', 賞: '赏', 賢: '贤', 質: '质', 賴: '赖', 賺: '赚',
+  賽: '赛', 贈: '赠', 贊: '赞', 贏: '赢', 趕: '赶', 躍: '跃',
+  軀: '躯', 軌: '轨', 軍: '军', 軒: '轩', 軟: '软', 較: '较',
+  輔: '辅', 輛: '辆', 輩: '辈', 輸: '输', 轟: '轰', 辭: '辞',
+  辦: '办', 辨: '辩', 辯: '辩', 農: '农', 違: '违', 遜: '逊',
+  適: '适', 遲: '迟', 遷: '迁', 邁: '迈', 鄰: '邻', 醜: '丑',
+  醫: '医', 釋: '释', 針: '针', 釣: '钓', 鈴: '铃', 銅: '铜',
+  銘: '铭', 銳: '锐', 銷: '销', 錢: '钱', 錦: '锦', 鍵: '键',
+  鍾: '钟', 鎮: '镇', 鑑: '鉴', 鑽: '钻', 閉: '闭', 閒: '闲',
+  閣: '阁', 閱: '阅', 闆: '板', 闊: '阔', 陣: '阵', 陸: '陆',
+  階: '阶', 際: '际', 隨: '随', 險: '险', 隱: '隐', 雞: '鸡',
+  霧: '雾', 靈: '灵', 靜: '静', 韋: '韦', 韻: '韵', 響: '响',
+  頁: '页', 頂: '顶', 項: '项', 順: '顺', 須: '须', 預: '预',
+  領: '领', 頗: '颇', 頻: '频', 顆: '颗', 額: '额', 類: '类',
+  顧: '顾', 顯: '显', 飾: '饰', 飽: '饱', 餅: '饼', 養: '养',
+  館: '馆', 駐: '驻', 駕: '驾', 駿: '骏', 騎: '骑', 騙: '骗',
+  騷: '骚', 驅: '驱', 驕: '骄', 驗: '验', 驟: '骤', 髮: '发',
+  鬆: '松', 魯: '鲁', 鯨: '鲸', 鴉: '鸦', 鴨: '鸭', 鴻: '鸿',
+  鵝: '鹅', 鶴: '鹤', 鷹: '鹰', 鹽: '盐', 麥: '麦', 麵: '面',
+  黨: '党', 齋: '斋', 齒: '齿', 龐: '庞', 龔: '龚', 龜: '龟',
+  // Additional HK/TW/Seed-catalog traditional & shinjitai music characters
+  們: '们', 側: '侧', 兒: '儿', 兩: '两', 喚: '唤', 喬: '乔',
+  堅: '坚', 嫻: '娴', 尷: '尴', 後: '后', 復: '复', 捨: '舍',
+  敵: '敌', 楓: '枫', 業: '业', 氈: '毡', 羈: '羁', 蒨: '倩',
+  蔣: '蒋', 誡: '诫', 誼: '谊', 鏗: '铿', 闋: '阕', 頌: '颂',
+  餓: '饿', 亂: '乱', 亜: '亚', 亞: '亚', 伝: '传', 係: '系',
+  倉: '仓', 偉: '伟', 債: '债', 傾: '倾', 僕: '仆', 價: '价',
+  優: '优', 內: '内', 凍: '冻', 別: '别', 剛: '刚', 創: '创',
+  叄: '叁', 唄: '呗', 啟: '启', 啓: '启', 單: '单', 嗎: '吗',
+  噹: '当', 園: '园', 圓: '圆', 團: '团', 圧: '压', 壓: '压',
+  執: '执', 塵: '尘', 墻: '墙', 壇: '坛', 妝: '妆', 娛: '娱',
+  寵: '宠', 嵐: '岚', 帯: '带', 広: '广', 廚: '厨', 廢: '废',
+  弾: '弹', 恆: '恒', 恥: '耻', 恵: '惠', 悅: '悦', 慶: '庆',
+  慾: '欲', 憲: '宪', 戦: '战', 挿: '插', 掛: '挂', 摰: '挚',
+  摯: '挚', 撃: '击', 擇: '择', 攝: '摄', 數: '数', 昇: '升',
+  晩: '晚', 曖: '暧', 桜: '樱', 様: '样', 樓: '楼', 樺: '桦',
+  檸: '柠', 歩: '步', 殤: '殇', 殺: '杀', 気: '气', 涙: '泪',
+  渕: '渊', 淵: '渊', 減: '减', 渦: '涡', 湯: '汤', 満: '满',
+  漣: '涟', 濛: '蒙', 瀟: '潇', 瀬: '濑', 瀨: '濑', 灝: '灏',
+  煉: '炼', 煩: '烦', 熾: '炽', 燄: '焰', 獣: '兽', 継: '继',
+  続: '续', 綺: '绮', 緒: '绪', 膽: '胆', 茲: '兹', 薬: '药',
+  術: '术', 説: '说', 諾: '诺', 謂: '谓', 讃: '赞', 賓: '宾',
+  輓: '挽', 鄉: '乡', 釀: '酿', 銃: '铳', 鎖: '锁', 関: '关',
+  闘: '斗', 鬥: '斗', 隠: '隐', 駆: '驱', 鱗: '鳞', 鶯: '莺',
+  癒: '愈', 迴: '回', 註: '注', 唸: '念', 嚐: '尝', 勵: '励',
+  嚴: '严', 凱: '凯', 澤: '泽', 姍: '姗', 瑤: '瑶', 鈺: '钰',
+  鏈: '链',
+};
+
+const SIMP_TO_TRAD_PREFERRED = {
+  发: '發', 后: '後', 里: '裡', 台: '臺', 复: '復', 干: '幹',
+  只: '隻', 钟: '鐘', 余: '餘', 云: '雲', 松: '鬆', 范: '範',
+  历: '歷', 面: '麵', 乐: '樂', 爱: '愛', 国: '國', 华: '華',
+  风: '風', 梦: '夢', 听: '聽', 说: '說', 这: '這', 为: '為',
+  与: '與', 无: '無', 会: '會', 见: '見', 过: '過', 来: '來',
+  时: '時', 间: '間', 开: '開', 关: '關', 声: '聲', 恋: '戀',
+  泪: '淚', 飞: '飛', 远: '遠', 让: '讓', 伤: '傷', 难: '難',
+  离: '離', 独: '獨', 双: '雙', 欢: '歡', 岁: '歲', 红: '紅',
+  蓝: '藍', 绿: '綠', 灯: '燈', 闪: '閃', 边: '邊', 尽: '盡',
+  头: '頭', 写: '寫', 画: '畫', 场: '場', 记: '記', 忆: '憶',
+  温: '溫', 总: '總', 对: '對', 错: '錯', 还: '還', 样: '樣',
+  气: '氣', 阳: '陽', 阴: '陰', 电: '電', 视: '視', 话: '話',
+  语: '語', 诗: '詩', 词: '詞', 调: '調', 专: '專', 辑: '輯',
+  选: '選', 纪: '紀', 纯: '純', 钢: '鋼', 龙: '龍', 凤: '鳳',
+  传: '傳', 东: '東', 万: '萬', 亿: '億', 鸟: '鳥', 鱼: '魚',
+  马: '馬', 车: '車', 门: '門', 问: '問', 题: '題', 结: '結',
+  终: '終', 线: '線', 网: '網', 络: '絡', 银: '銀', 铁: '鐵',
+  镜: '鏡', 长: '長', 亲: '親', 买: '買', 卖: '賣', 贝: '貝',
+  宝: '寶', 实: '實', 现: '現', 当: '當', 变: '變', 转: '轉',
+  轻: '輕', 载: '載', 运: '運', 达: '達', 进: '進', 连: '連',
+  遗: '遺', 颜: '顏', 飘: '飄', 惊: '驚', 体: '體', 闹: '鬧',
+  鲜: '鮮', 鸣: '鳴', 丽: '麗', 齐: '齊', 龄: '齡', 杰: '傑',
+  伦: '倫', 荣: '榮', 学: '學', 锋: '鋒', 辉: '輝', 启: '啟',
+  压: '壓', 优: '優', 圣: '聖', 绝: '絕', 认: '認', 击: '擊',
+  继: '繼', 续: '續', 赞: '讚', 斗: '鬥', 隐: '隱', 驱: '驅',
+};
+
+const SIMP_TO_TRAD_MAP = (() => {
+  const m = Object.create(null);
+  for (const [trad, simp] of Object.entries(TRAD_TO_SIMP_MAP)) {
+    if (!(simp in m)) m[simp] = trad;
+  }
+  Object.assign(m, SIMP_TO_TRAD_PREFERRED);
+  return m;
+})();
+
+export function toSimplifiedCjk(input) {
+  if (!input) return '';
+  let out = '';
+  for (const ch of String(input)) {
+    out += TRAD_TO_SIMP_MAP[ch] ?? ch;
+  }
+  return out;
+}
+
+export function toTraditionalCjk(input) {
+  if (!input) return '';
+  let out = '';
+  for (const ch of String(input)) {
+    out += SIMP_TO_TRAD_MAP[ch] ?? ch;
+  }
+  return out;
+}
+
+export function cjkScriptVariants(input) {
+  const trimmed = String(input ?? '').trim();
+  if (!trimmed) return [];
+  if (!/[\u4e00-\u9fff]/.test(trimmed)) return [trimmed];
+  const out = [];
+  for (const s of [toSimplifiedCjk(trimmed), toTraditionalCjk(trimmed), trimmed]) {
+    if (s && !out.includes(s)) out.push(s);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Text & URL helpers
 // ---------------------------------------------------------------------------
@@ -142,7 +402,8 @@ export function foldLatinAndCleanConnectors(input) {
   if (!input) return '';
   let out = '';
   for (const ch of String(input)) {
-    out += LATIN_DIACRITICS[ch] ?? ch;
+    const simp = TRAD_TO_SIMP_MAP[ch] ?? ch;
+    out += LATIN_DIACRITICS[simp] ?? simp;
   }
   return out
     .replace(/\b(?:and|featuring|feat|ft|with|vs)\b\.?/gi, ' ')
@@ -168,10 +429,7 @@ export function normalizeSearchText(raw) {
 }
 
 export function tokenize(input) {
-  return normalizeSearchText(input)
-    .split(/\s+/)
-    .map((t) => t.trim())
-    .filter((t) => t.length >= 2);
+  return smartTokenize(input, toSimplifiedCjk);
 }
 
 export function canonicalAudioUrl(raw) {
@@ -211,7 +469,7 @@ export function slugify(raw) {
 }
 
 export function queryRequestsSpokenWord(query) {
-  return EXPLICIT_SPOKEN_RE.test(String(query ?? ''));
+  return EXPLICIT_SPOKEN_RE.test(toSimplifiedCjk(String(query ?? '')));
 }
 
 export function isBlockedSpokenUrl(rawUrl) {
@@ -236,10 +494,10 @@ export function isNonMusicTrack(track, { userQuery = '', extraMetadata = [] } = 
   let decodedUrl = track.audioUrl || '';
   try { decodedUrl = decodeURIComponent(decodedUrl); } catch { /* ignore */ }
 
-  const combined = [
+  const combined = toSimplifiedCjk([
     track.title, track.artist, track.album, track.genre,
     decodedUrl, ...extraMetadata,
-  ].filter(Boolean).join(' ');
+  ].filter(Boolean).join(' '));
 
   if (NON_MUSIC_TEXT_RE.test(combined) || NON_MUSIC_TEXT_RE.test(combined.replace(/_/g, ' '))) {
     return true;
@@ -351,6 +609,14 @@ export async function searchSeedCatalog(
     intent = 'auto',
     limit = 20,
     aliases = [],
+    titleAliases = [],
+    detectedArtist = '',
+    collabArtists = [],
+    detectedTitle = '',
+    detectedAlbum = '',
+    expandedTrackTitles = [],
+    allowCovers = false,
+    allowPreviews = false,
     skillRoot = DEFAULT_SKILL_ROOT,
     seedPath = null,
   } = {},
@@ -359,44 +625,60 @@ export async function searchSeedCatalog(
   if (entries.length === 0) return [];
 
   const qNorm = normalizeSearchText(rawQuery);
-  if (qNorm.length < 2) return [];
+  const hasEastAsian = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(String(rawQuery ?? ''));
+  if (qNorm.length < (hasEastAsian ? 1 : 2)) return [];
   const tokens = tokenize(rawQuery);
-  const aliasNorms = aliases.map(normalizeSearchText).filter((a) => a.length >= 2);
+  const entities = parseQueryEntities(rawQuery, intent === 'auto' ? 'song' : intent, {
+    toSimplifiedFn: toSimplifiedCjk,
+  });
+  const effArtist = detectedArtist || entities.detectedArtist;
+  const effCollab = collabArtists.length > 0 ? collabArtists : entities.collabArtists;
+  const effTitle = detectedTitle || entities.detectedTitle;
+  const effAlbum = detectedAlbum || entities.detectedAlbum;
+  const effAliases = [...new Set([...aliases, ...entities.artistAliases])];
+  const effTitleAliases = [...new Set([...titleAliases, ...entities.titleAliases])];
+  const aliasNorms = effAliases.map((a) => normalizeForMatch(a, toSimplifiedCjk)).filter((a) => a.length >= 2);
   if (tokens.length === 0 && aliasNorms.length === 0) return [];
+
+  const scoringCtx = {
+    query: rawQuery,
+    intent: intent === 'auto' ? 'song' : intent,
+    detectedArtist: effArtist,
+    collabArtists: effCollab,
+    detectedTitle: effTitle,
+    detectedAlbum: effAlbum,
+    aliases: effAliases,
+    titleAliases: effTitleAliases,
+    expandedTrackTitles,
+    allowPreviews,
+    allowCovers,
+    toSimplifiedFn: toSimplifiedCjk,
+    isNonMusicFn: isNonMusicTrack,
+  };
 
   const scored = [];
   for (const e of entries) {
-    const hay = `${e.artistNorm} ${e.titleNorm} ${e.albumNorm} ${e.queryNorm}`;
-    let rel = 0;
+    // Fast pre-filter using precomputed normalized fields (keeps 7,844-entry lookup < 20ms!)
+    const preHay = `${e.artistNorm} ${e.titleNorm} ${e.albumNorm}`;
+    let quickHit = false;
+    if (tokens.some((t) => containsTermStrict(preHay, t, toSimplifiedCjk))) quickHit = true;
+    else if (aliasNorms.some((a) => containsTermStrict(preHay, a, toSimplifiedCjk))) quickHit = true;
+    else if (effTitleAliases.some((ta) => containsTermStrict(preHay, ta, toSimplifiedCjk))) quickHit = true;
+    else if (expandedTrackTitles.some((et) => containsTermStrict(e.titleNorm, et, toSimplifiedCjk))) quickHit = true;
+    if (!quickHit) continue;
 
-    if (intent === 'artist') {
-      if (e.artistNorm === qNorm || aliasNorms.includes(e.artistNorm)) rel = 96;
-      else if (e.artistNorm.includes(qNorm) || aliasNorms.some((a) => e.artistNorm.includes(a))) rel = 88;
-      else if (tokens.length > 0 && tokens.every((t) => e.artistNorm.includes(t) || e.queryNorm.includes(t))) rel = 84;
-    } else if (intent === 'album') {
-      if (e.albumNorm.includes(qNorm) || (tokens.length > 0 && tokens.every((t) => hay.includes(t)))) rel = 86;
-    } else {
-      if (e.titleNorm === qNorm || e.queryNorm === qNorm) {
-        rel = 98;
-      } else if (tokens.length >= 2 && tokens.every((t) => hay.includes(t))) {
-        const artHit = tokens.some((t) => e.artistNorm.includes(t));
-        const titleHit = tokens.some((t) => e.titleNorm.includes(t));
-        rel = artHit && titleHit ? 95 : 86;
-      } else if (tokens.length === 1 && (e.titleNorm === tokens[0] || e.artistNorm === tokens[0])) {
-        rel = 90;
-      } else if (tokens.length === 1 && tokens[0].length >= 2 && (e.titleNorm.includes(tokens[0]) || e.artistNorm.includes(tokens[0]))) {
-        rel = 82;
-      } else if (aliasNorms.length > 0 && aliasNorms.some((a) => hay.includes(a))) {
-        rel = 85;
-      }
-    }
+    // Normalize uploader tracks (e.g. HearThis uploader + "Artist - Song" title) only for pre-matched hits
+    const normalizedTrack = normalizeUploaderTrack(e.track, {
+      userQuery: rawQuery,
+      toSimplifiedFn: toSimplifiedCjk,
+    });
+    const evalRes = scoreTrackForIntent(normalizedTrack, scoringCtx);
+    if (!evalRes.accepted) continue;
 
-    if (rel >= 78) {
-      scored.push({ rel, track: e.track });
-    }
+    scored.push({ rel: evalRes.relevance, score: evalRes.score, track: normalizedTrack });
   }
 
-  scored.sort((a, b) => b.rel - a.rel);
+  scored.sort((a, b) => b.score - a.score || b.rel - a.rel);
   const seenSongs = new Set();
   const out = [];
   for (const s of scored) {
@@ -643,67 +925,213 @@ async function fetchJson(url, { fetchImpl = fetch, timeoutMs = 9000, headers = {
 export async function expandArtistItunes(artist, { limit = 10, fetchImpl = fetch } = {}) {
   const trimmed = String(artist ?? '').trim();
   if (!trimmed) return { songTitles: [], artistAliases: [] };
-  const hasCjk = /[\u4e00-\u9fff]/.test(trimmed);
-  const countries = hasCjk ? ['tw', 'cn'] : ['us'];
-  const batches = await Promise.all(
-    countries.map(async (country) => {
-      try {
-        const u = new URL('https://itunes.apple.com/search');
-        u.searchParams.set('term', trimmed);
-        u.searchParams.set('media', 'music');
-        u.searchParams.set('entity', 'song');
-        u.searchParams.set('country', country);
-        u.searchParams.set('limit', String(Math.min(40, limit * 2)));
-        const data = await fetchJson(u.toString(), { fetchImpl });
-        return Array.isArray(data?.results) ? data.results : [];
-      } catch {
-        return [];
-      }
-    }),
-  );
-  const rows = batches.flat();
+  const hasHanzi = /[\u4e00-\u9fff]/.test(trimmed);
+  const hasKana = /[\u3040-\u30ff]/.test(trimmed);
+  const hasHangul = /[\uac00-\ud7af]/.test(trimmed);
+  const simp = hasHanzi ? toSimplifiedCjk(trimmed) : trimmed;
+  const trad = hasHanzi ? toTraditionalCjk(trimmed) : trimmed;
+
+  const countryTerms = hasKana
+    ? [['jp', trimmed], ['us', trimmed]]
+    : hasHangul
+      ? [['kr', trimmed], ['us', trimmed]]
+      : hasHanzi
+        ? [['tw', trad], ['cn', simp]]
+        : [['us', trimmed]];
+
+  const fetchStore = async (country, term) => {
+    try {
+      const u = new URL('https://itunes.apple.com/search');
+      u.searchParams.set('term', term);
+      u.searchParams.set('media', 'music');
+      u.searchParams.set('entity', 'song');
+      u.searchParams.set('country', country);
+      u.searchParams.set('limit', String(Math.min(40, limit * 3)));
+      const data = await fetchJson(u.toString(), { fetchImpl });
+      return Array.isArray(data?.results) ? data.results : [];
+    } catch {
+      return [];
+    }
+  };
+
+  let rows = (await Promise.all(countryTerms.map(([c, t]) => fetchStore(c, t)))).flat();
+  if (rows.length === 0 && hasHanzi) {
+    rows = await fetchStore('us', simp);
+  }
+
+  const builtinAliases = lookupBuiltinArtistAliases(trimmed, toSimplifiedCjk);
+  const allowedArtistNeedles = [
+    trimmed,
+    simp,
+    trad,
+    ...builtinAliases,
+  ]
+    .map((s) => normalizeForMatch(s, toSimplifiedCjk))
+    .filter((s) => s.length >= 1);
+  const collabParts = trimmed
+    .split(/\s+(?:and|featuring|feat\.?|ft\.?|&|x)\s+/i)
+    .map((s) => normalizeForMatch(s, toSimplifiedCjk))
+    .filter((s) => s.length >= 2);
+  for (const p of collabParts) {
+    if (!allowedArtistNeedles.includes(p)) allowedArtistNeedles.push(p);
+  }
+
   const seen = new Set();
   const songTitles = [];
-  const artistAliases = new Set();
-  const normTarget = trimmed.toLowerCase();
+  const artistAliases = new Set(builtinAliases);
+  const normTarget = normalizeForMatch(trimmed, toSimplifiedCjk);
 
   for (const r of rows) {
     const rawTitle = String(r.trackName ?? '').trim();
     const rawArtist = String(r.artistName ?? '').trim();
-    if (rawArtist && rawArtist.toLowerCase() !== normTarget && !rawArtist.includes(',') && !rawArtist.includes('&')) {
+    if (!rawTitle || !rawArtist) continue;
+    if (isKaraokeOrTributeMetadata(`${rawArtist} ${rawTitle}`)) continue;
+    if (/伴奏|演奏版|instrumental|karaoke|カラオケ|ガイド無し|no guide melody/i.test(`${rawArtist} ${rawTitle}`)) continue;
+
+    const artNorm = normalizeForMatch(rawArtist, toSimplifiedCjk);
+    // Strict artist verification: only accept rows that genuinely belong to the target artist
+    // (or match when both are same iTunes artistId in multi-script stores).
+    const matchesTarget =
+      allowedArtistNeedles.some((n) => containsTermStrict(artNorm, n, toSimplifiedCjk)) ||
+      (artNorm.length >= 2 && allowedArtistNeedles.some((n) => containsTermStrict(n, artNorm, toSimplifiedCjk)));
+
+    if (!matchesTarget) {
+      // Allow cross-script alias ONLY when no builtin alias exists AND iTunes returns a dominant
+      // English artist name appearing in >= 50% of returned tracks (never random unrelated artists
+      // like "The Steve McQueens", "Yosui Inoue", or "TRF"!)
+      const isCrossScript =
+        builtinAliases.length === 0 &&
+        (hasHanzi || hasKana || hasHangul) &&
+        /^[A-Za-z0-9\s.&'-]{2,40}$/.test(rawArtist) &&
+        !rawArtist.includes(',') &&
+        !isKaraokeOrTributeMetadata(rawArtist);
+      if (!isCrossScript) continue;
+      const countForArtist = rows.filter(
+        (x) => String(x.artistName ?? '').trim().toLowerCase() === rawArtist.toLowerCase(),
+      ).length;
+      if (countForArtist < Math.max(4, Math.ceil(rows.length * 0.4))) continue;
+    }
+
+    if (
+      artNorm !== normTarget &&
+      !rawArtist.includes(',') &&
+      !rawArtist.includes('&') &&
+      !isKaraokeOrTributeMetadata(rawArtist)
+    ) {
       artistAliases.add(rawArtist);
     }
-    if (!rawTitle || rawTitle.includes('伴奏') || rawTitle.includes('演奏版')) continue;
+
     const base = rawTitle.replace(/\s*[\(\[（【][^)\]）】]*[\)\]）】]/g, '').trim() || rawTitle;
-    const key = base.toLowerCase();
-    if (!seen.has(key)) {
+    const key = normalizeForMatch(base, toSimplifiedCjk);
+    if (key && !seen.has(key)) {
       seen.add(key);
       songTitles.push(base);
       if (songTitles.length >= limit) break;
     }
   }
-  return { songTitles, artistAliases: [...artistAliases].slice(0, 3) };
+  return { songTitles, artistAliases: [...artistAliases].slice(0, 4) };
 }
 
-export async function expandAlbumItunes(query, { limit = 12, fetchImpl = fetch } = {}) {
+export async function expandAlbumItunes(
+  query,
+  { artistHint = '', albumHint = '', limit = 14, fetchImpl = fetch } = {},
+) {
   const trimmed = String(query ?? '').trim();
   if (!trimmed) return { albumName: '', albumArtist: '', tracks: [] };
-  try {
-    const u = new URL('https://itunes.apple.com/search');
-    u.searchParams.set('term', trimmed);
-    u.searchParams.set('media', 'music');
-    u.searchParams.set('entity', 'album');
-    u.searchParams.set('limit', '8');
-    const data = await fetchJson(u.toString(), { fetchImpl });
-    const albums = Array.isArray(data?.results) ? data.results : [];
-    const best = albums
-      .filter((a) => a.collectionId && Number(a.trackCount ?? 0) >= 3)
-      .sort((a, b) => Number(b.trackCount ?? 0) - Number(a.trackCount ?? 0))[0] ?? albums[0];
-    if (!best?.collectionId) return { albumName: '', albumArtist: '', tracks: [] };
 
+  const hasHanzi = /[\u4e00-\u9fff]/.test(trimmed);
+  const hasKana = /[\u3040-\u30ff]/.test(trimmed);
+  const hasHangul = /[\uac00-\ud7af]/.test(trimmed);
+  const simp = hasHanzi ? toSimplifiedCjk(trimmed) : trimmed;
+  const trad = hasHanzi ? toTraditionalCjk(trimmed) : trimmed;
+
+  const countryTerms = hasKana
+    ? [['jp', trimmed], ['us', trimmed]]
+    : hasHangul
+      ? [['kr', trimmed], ['us', trimmed]]
+      : hasHanzi
+        ? [['tw', trad], ['cn', simp]]
+        : [['us', trimmed], ['mx', trimmed]];
+
+  const searchCountry = async (country, term) => {
+    try {
+      const u = new URL('https://itunes.apple.com/search');
+      u.searchParams.set('term', term);
+      u.searchParams.set('media', 'music');
+      u.searchParams.set('entity', 'album');
+      u.searchParams.set('country', country);
+      u.searchParams.set('limit', '10');
+      const data = await fetchJson(u.toString(), { fetchImpl });
+      const list = Array.isArray(data?.results) ? data.results : [];
+      return list.map((album) => ({ album, country }));
+    } catch {
+      return [];
+    }
+  };
+
+  let allMatches = (await Promise.all(countryTerms.map(([c, t]) => searchCountry(c, t)))).flat();
+  if (allMatches.length === 0 && hasHanzi) {
+    allMatches = await searchCountry('us', simp);
+  }
+  if (allMatches.length === 0) return { albumName: '', albumArtist: '', tracks: [] };
+
+  const artistAliases = artistHint ? lookupBuiltinArtistAliases(artistHint, toSimplifiedCjk) : [];
+  const artistNeedles = [artistHint, ...artistAliases]
+    .map((s) => normalizeForMatch(s, toSimplifiedCjk))
+    .filter((s) => s.length >= 1);
+  const albumHintNorm = normalizeForMatch(albumHint, toSimplifiedCjk);
+
+  let bestAlbum = null;
+  let bestCountry = countryTerms[0][0];
+  let bestScore = -100;
+
+  for (const entry of allMatches) {
+    const r = entry.album;
+    const colName = String(r.collectionName ?? '').trim();
+    const artName = String(r.artistName ?? '').trim();
+    const trackCount = Number(r.trackCount ?? 0);
+    if (!colName || !r.collectionId) continue;
+
+    if (isKaraokeOrTributeMetadata(`${artName} ${colName}`)) continue;
+    const colNorm = normalizeForMatch(colName, toSimplifiedCjk);
+    const artNorm = normalizeForMatch(artName, toSimplifiedCjk);
+    const colBase = normalizeForMatch(
+      colName.replace(/\s*[\(\[（【][^)\]）】]*[\)\]）】]/g, '').trim(),
+      toSimplifiedCjk,
+    );
+
+    let sc = 0;
+    if (artistNeedles.length > 0) {
+      if (artistNeedles.some((n) => artNorm === n)) sc += 65;
+      else if (artistNeedles.some((n) => containsTermStrict(artNorm, n, toSimplifiedCjk) || containsTermStrict(n, artNorm, toSimplifiedCjk))) sc += 45;
+      else sc -= 60;
+    }
+    if (albumHintNorm) {
+      if (colBase === albumHintNorm || colNorm === albumHintNorm) sc += 55;
+      else if (containsTermStrict(colBase, albumHintNorm, toSimplifiedCjk) || containsTermStrict(colNorm, albumHintNorm, toSimplifiedCjk)) sc += 32;
+    }
+    if (trackCount >= 5) sc += 20;
+    else if (trackCount <= 2 || colNorm.includes('single')) sc -= 20;
+    if (/伴奏|吹奏|儿歌|karaoke|tribute|instrumental|remix|lullaby/i.test(`${artName} ${colName}`)) {
+      sc -= 60;
+    }
+
+    if (sc > bestScore) {
+      bestScore = sc;
+      bestAlbum = r;
+      bestCountry = entry.country;
+    }
+  }
+
+  if (!bestAlbum || bestScore < 15) {
+    return { albumName: '', albumArtist: '', tracks: [] };
+  }
+
+  try {
     const lookup = new URL('https://itunes.apple.com/lookup');
-    lookup.searchParams.set('id', String(best.collectionId));
+    lookup.searchParams.set('id', String(bestAlbum.collectionId));
     lookup.searchParams.set('entity', 'song');
+    lookup.searchParams.set('country', bestCountry);
     const trackData = await fetchJson(lookup.toString(), { fetchImpl });
     const items = Array.isArray(trackData?.results) ? trackData.results : [];
     const seen = new Set();
@@ -711,20 +1139,20 @@ export async function expandAlbumItunes(query, { limit = 12, fetchImpl = fetch }
     for (const item of items) {
       if (item.wrapperType !== 'track') continue;
       const rawTitle = String(item.trackName ?? '').trim();
-      if (!rawTitle || /伴奏|演奏版|instrumental/i.test(rawTitle)) continue;
+      if (!rawTitle || /伴奏|演奏版|instrumental|karaoke|カラオケ|no guide melody/i.test(rawTitle)) continue;
       const cleanTitle = rawTitle.replace(/\s*[\(\[（【][^)\]）】]*[\)\]）】]/g, '').trim() || rawTitle;
-      const k = cleanTitle.toLowerCase();
-      if (seen.has(k)) continue;
+      const k = normalizeForMatch(cleanTitle, toSimplifiedCjk);
+      if (!k || seen.has(k)) continue;
       seen.add(k);
       tracks.push({
         title: cleanTitle,
-        artist: String(item.artistName ?? best.artistName ?? '').trim(),
+        artist: String(item.artistName ?? bestAlbum.artistName ?? '').trim(),
       });
       if (tracks.length >= limit) break;
     }
     return {
-      albumName: String(best.collectionName ?? '').trim(),
-      albumArtist: String(best.artistName ?? '').trim(),
+      albumName: String(bestAlbum.collectionName ?? '').replace(/\s*[\(\[（【][^)\]）】]*[\)\]）】]/g, '').trim(),
+      albumArtist: String(bestAlbum.artistName ?? '').trim(),
       tracks,
     };
   } catch {
@@ -753,13 +1181,97 @@ export async function lookupLyricsLrclib(query, { fetchImpl = fetch } = {}) {
   }
 }
 
+/**
+ * Keyless Wikipedia langlink resolver (ported & extended from MZBox v1):
+ * Resolves romanized Korean -> Hangul ("Jo Sung-mo" -> "조성모", "Byeon Jin-seob" -> "변진섭"),
+ * and Japanese/Korean -> English ("サザンオールスターズ" -> "Southern All Stars").
+ */
+export async function resolveWikipediaNativeAlias(query, { fetchImpl = fetch } = {}) {
+  const clean = String(query ?? '').trim();
+  if (!clean) return [];
+  const out = new Set();
+
+  const hasKanaOrKanji = /[\u3040-\u30ff\u4e00-\u9fff]/.test(clean);
+  const hasHangul = /[\uac00-\ud7af]/.test(clean);
+  const looksRomanizedKo =
+    !hasKanaOrKanji &&
+    !hasHangul &&
+    /^[A-Z][a-z]{1,12}\s+[A-Z][a-z]{1,12}-[a-z]{1,12}/.test(clean);
+
+  const tryWiki = async (wikiHost, title, targetLang) => {
+    try {
+      const u = new URL(`https://${wikiHost}/w/api.php`);
+      u.searchParams.set('action', 'query');
+      u.searchParams.set('titles', title);
+      u.searchParams.set('redirects', '1');
+      u.searchParams.set('prop', 'langlinks');
+      u.searchParams.set('lllang', targetLang);
+      u.searchParams.set('format', 'json');
+      const data = await fetchJson(u.toString(), { fetchImpl, timeoutMs: 5000 });
+      const pages = data?.query?.pages;
+      if (pages && typeof pages === 'object') {
+        for (const p of Object.values(pages)) {
+          const ll = p?.langlinks?.[0]?.['*'];
+          if (ll) {
+            const stripped = String(ll).replace(/\s*\([^)]*\)\s*$/, '').trim();
+            if (stripped && stripped.toLowerCase() !== clean.toLowerCase()) out.add(stripped);
+          }
+        }
+      }
+    } catch { /* ignore */ }
+  };
+
+  if (looksRomanizedKo) {
+    const m = /^([A-Z][a-z]{1,12}\s+[A-Z][a-z]{1,12}-[a-z]{1,12})/.exec(clean);
+    await tryWiki('en.wikipedia.org', m?.[1] || clean, 'ko');
+  } else if (hasKanaOrKanji) {
+    await tryWiki('ja.wikipedia.org', clean.split(/\s+/)[0], 'en');
+  } else if (hasHangul) {
+    await tryWiki('ko.wikipedia.org', clean.split(/\s+/).slice(0, 2).join(' '), 'en');
+  }
+
+  return [...out];
+}
+
 export async function resolveCrossScriptAliases(query, { isArtist = false, fetchImpl = fetch } = {}) {
   const clean = String(query ?? '').trim();
   if (!clean) return [];
   const out = new Set();
   const asciiRe = /[A-Za-z]{2,}/;
+  const hasEastAsian = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(clean);
+
+  // 1. Authoritative built-in artist & title aliases first (zero latency, 100% accurate!)
+  const builtinArtists = lookupBuiltinArtistAliases(clean, toSimplifiedCjk);
+  const builtinTitles = lookupBuiltinTitleAliases(clean, toSimplifiedCjk);
+  if (isArtist) {
+    for (const a of builtinArtists) out.add(a);
+    // When we already have authoritative built-in aliases for this artist (e.g. サザンオールスターズ -> Southern All Stars,
+    // B.B.クィーンズ -> B.B.Queens), don't let noisy US iTunes/Deezer matches inject unrelated artists!
+    if (builtinArtists.length > 0) {
+      return [...out].filter((x) => x.toLowerCase() !== clean.toLowerCase()).slice(0, 4);
+    }
+  } else {
+    const enArtist = builtinArtists.find((a) => /^[A-Za-z0-9\s.&'-]+$/.test(a));
+    const enTitle = builtinTitles.find((t) => /^[A-Za-z0-9\s.&'-]+$/.test(t));
+    if (enArtist && enTitle) out.add(`${enArtist} ${enTitle}`);
+    else if (enTitle) out.add(enTitle);
+    // If query is already pure ASCII (e.g. "Jo Sung-mo Let me love"), never ask US iTunes/Deezer for random English songs!
+    if (!hasEastAsian) {
+      return [...out].filter((x) => x.toLowerCase() !== clean.toLowerCase()).slice(0, 3);
+    }
+  }
+
+  const allowedArtistsNorm = [clean.split(/\s+/)[0], ...builtinArtists]
+    .map((s) => normalizeForMatch(s, toSimplifiedCjk))
+    .filter((s) => s.length >= 2);
 
   await Promise.all([
+    (async () => {
+      if (isArtist) {
+        const wikiAliases = await resolveWikipediaNativeAlias(clean, { fetchImpl });
+        for (const wa of wikiAliases) out.add(wa);
+      }
+    })(),
     (async () => {
       try {
         const u = new URL('https://itunes.apple.com/search');
@@ -767,14 +1279,21 @@ export async function resolveCrossScriptAliases(query, { isArtist = false, fetch
         u.searchParams.set('media', 'music');
         u.searchParams.set('entity', isArtist ? 'musicArtist' : 'song');
         u.searchParams.set('country', 'us');
-        u.searchParams.set('limit', '4');
+        u.searchParams.set('limit', '5');
         const data = await fetchJson(u.toString(), { fetchImpl, timeoutMs: 6000 });
         for (const r of data?.results ?? []) {
           const a = String(r.artistName ?? '').trim();
           const t = String(r.trackName ?? '').replace(/\s*[\(\[（【][^)\]）】]*[\)\]）】]/g, '').trim();
-          if (isArtist && asciiRe.test(a)) out.add(a);
-          else if (!isArtist && asciiRe.test(t) && !/karaoke/i.test(t)) {
-            out.add(asciiRe.test(a) ? `${a} ${t}` : t);
+          if (isKaraokeOrTributeMetadata(`${a} ${t}`)) continue;
+          if (isArtist && asciiRe.test(a) && !/karaoke/i.test(a)) {
+            out.add(a);
+          } else if (!isArtist && asciiRe.test(t) && asciiRe.test(a) && !/karaoke|no guide|instrumental/i.test(`${a} ${t}`)) {
+            // If we know the target artist's aliases, verify the iTunes track actually belongs to them (not Sam Smith / John Newman!)
+            const aNorm = normalizeForMatch(a, toSimplifiedCjk);
+            if (builtinArtists.length > 0 && !allowedArtistsNorm.some((an) => containsTermStrict(aNorm, an, toSimplifiedCjk) || containsTermStrict(an, aNorm, toSimplifiedCjk))) {
+              continue;
+            }
+            out.add(`${a} ${t}`);
           }
         }
       } catch { /* ignore */ }
@@ -783,17 +1302,22 @@ export async function resolveCrossScriptAliases(query, { isArtist = false, fetch
       try {
         const u = new URL(`https://api.deezer.com/${isArtist ? 'search/artist' : 'search'}`);
         u.searchParams.set('q', clean);
-        u.searchParams.set('limit', '3');
+        u.searchParams.set('limit', '4');
         const data = await fetchJson(u.toString(), { fetchImpl, timeoutMs: 6000 });
         for (const r of data?.data ?? []) {
           if (isArtist) {
             const name = String(r.name ?? '').trim();
-            if (asciiRe.test(name)) out.add(name);
+            if (asciiRe.test(name) && !isKaraokeOrTributeMetadata(name)) out.add(name);
           } else {
             const t = String(r.title ?? '').replace(/\s*[\(\[（【][^)\]）】]*[\)\]）】]/g, '').trim();
             const a = String(r.artist?.name ?? '').trim();
-            if (asciiRe.test(t) && !/karaoke/i.test(t)) {
-              out.add(asciiRe.test(a) ? `${a} ${t}` : t);
+            if (isKaraokeOrTributeMetadata(`${a} ${t}`)) continue;
+            if (asciiRe.test(t) && asciiRe.test(a) && !/karaoke|no guide|instrumental/i.test(`${a} ${t}`)) {
+              const aNorm = normalizeForMatch(a, toSimplifiedCjk);
+              if (builtinArtists.length > 0 && !allowedArtistsNorm.some((an) => containsTermStrict(aNorm, an, toSimplifiedCjk) || containsTermStrict(an, aNorm, toSimplifiedCjk))) {
+                continue;
+              }
+              out.add(`${a} ${t}`);
             }
           }
         }
@@ -801,7 +1325,9 @@ export async function resolveCrossScriptAliases(query, { isArtist = false, fetch
     })(),
   ]);
 
-  return [...out].filter((x) => x.toLowerCase() !== clean.toLowerCase()).slice(0, 3);
+  return [...out]
+    .filter((x) => x && x.toLowerCase() !== clean.toLowerCase() && !isKaraokeOrTributeMetadata(x))
+    .slice(0, 4);
 }
 
 // ---------------------------------------------------------------------------
@@ -813,47 +1339,173 @@ function stringifyField(val) {
   return Array.isArray(val) ? val.map(String).join(' ') : String(val);
 }
 
+const archiveMetaCache = new Map();
+let archiveActive = 0;
+let archiveLastStart = 0;
+const archiveWaiters = [];
+
+async function withArchiveThrottle(fn) {
+  while (archiveActive >= 3) {
+    await new Promise((resolve) => archiveWaiters.push(resolve));
+  }
+  archiveActive++;
+  const waitMs = Math.max(0, 150 - (Date.now() - archiveLastStart));
+  if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
+  archiveLastStart = Date.now();
+  try {
+    return await fn();
+  } finally {
+    archiveActive--;
+    const next = archiveWaiters.shift();
+    if (next) next();
+  }
+}
+
+async function fetchArchiveJson(url, { fetchImpl = fetch, timeoutMs = 9000 } = {}) {
+  const exec = () => fetchJson(url, { fetchImpl, timeoutMs });
+  if (fetchImpl !== fetch) return exec();
+  return withArchiveThrottle(async () => {
+    try {
+      return await exec();
+    } catch {
+      await new Promise((r) => setTimeout(r, 400));
+      return exec();
+    }
+  });
+}
+
 export async function searchInternetArchive(
   query,
-  { limit = 8, page = 1, maxTracksPerItem = 4, fetchImpl = fetch } = {},
+  {
+    limit = 6,
+    page = 1,
+    maxTracksPerItem = 5,
+    enableDiscographyFallback = true,
+    detectedArtist = '',
+    detectedTitle = '',
+    artistAliases = [],
+    titleAliases = [],
+    fetchImpl = fetch,
+  } = {},
 ) {
   const sanitized = foldLatinAndCleanConnectors(String(query ?? '').replace(/["\\]/g, ' '));
   if (!sanitized) return [];
   const wantSpoken = queryRequestsSpokenWord(sanitized);
-  const tokens = sanitized.split(/\s+/).filter((t) => t.length >= 2);
+  const tokens = sanitized
+    .split(/\s+/)
+    .filter((t) => (/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(t) ? t.length >= 1 : t.length >= 2));
   const andExpr = tokens.length >= 2 ? tokens.map((t) => `"${t}"`).join(' AND ') : `"${sanitized}"`;
 
-  const clauses = [`(title:(${andExpr}) OR (${andExpr}))`, 'mediatype:(audio)'];
-  if (!wantSpoken) clauses.push(ARCHIVE_MUSIC_EXCLUSIONS);
+  const fetchArchiveDocs = async (qExpr, rows = Math.max(10, limit * 2)) => {
+    const searchUrl = new URL('https://archive.org/advancedsearch.php');
+    searchUrl.searchParams.set('q', qExpr);
+    searchUrl.searchParams.set('fl[]', 'identifier,title,creator,subject,collection');
+    searchUrl.searchParams.set('rows', String(rows));
+    searchUrl.searchParams.set('page', String(Math.max(1, page)));
+    searchUrl.searchParams.set('output', 'json');
+    try {
+      const data = await fetchArchiveJson(searchUrl.toString(), { fetchImpl, timeoutMs: 9000 });
+      return (data?.response?.docs ?? []).filter((d) => {
+        const id = String(d.identifier ?? '').trim();
+        if (!id) return false;
+        if (wantSpoken) return true;
+        const meta = [id, stringifyField(d.title), stringifyField(d.creator), stringifyField(d.subject), stringifyField(d.collection)].join(' ');
+        return !NON_MUSIC_TEXT_RE.test(meta) && !STRICT_CATALOG_SPOKEN_RE.test(meta);
+      });
+    } catch {
+      return [];
+    }
+  };
 
-  const searchUrl = new URL('https://archive.org/advancedsearch.php');
-  searchUrl.searchParams.set('q', clauses.join(' AND '));
-  searchUrl.searchParams.set('fl[]', 'identifier,title,creator,subject,collection');
-  searchUrl.searchParams.set('rows', String(limit * 2));
-  searchUrl.searchParams.set('page', String(Math.max(1, page)));
-  searchUrl.searchParams.set('output', 'json');
-
+  // Query exact phrase FIRST for multi-word names ("Southern All Stars", "Seo Taiji")
+  // so exact band/song matches aren't buried under loose AND-token collisions; fall back to AND if < 3 hits!
   let docs = [];
-  try {
-    const data = await fetchJson(searchUrl.toString(), { fetchImpl, timeoutMs: 10000 });
-    docs = (data?.response?.docs ?? []).filter((d) => {
+  if (tokens.length >= 2) {
+    const phraseClauses = [`("${sanitized}")`, 'mediatype:(audio)'];
+    if (!wantSpoken) phraseClauses.push(ARCHIVE_MUSIC_EXCLUSIONS);
+    docs = await fetchArchiveDocs(phraseClauses.join(' AND '));
+  }
+  if (docs.length < 3) {
+    const andClauses = [`(title:(${andExpr}) OR (${andExpr}))`, 'mediatype:(audio)'];
+    if (!wantSpoken) andClauses.push(ARCHIVE_MUSIC_EXCLUSIONS);
+    const andDocs = await fetchArchiveDocs(andClauses.join(' AND '));
+    const seen = new Set(docs.map((d) => String(d.identifier ?? '').trim()));
+    for (const d of andDocs) {
       const id = String(d.identifier ?? '').trim();
-      if (!id) return false;
-      if (wantSpoken) return true;
-      const meta = [id, stringifyField(d.title), stringifyField(d.creator), stringifyField(d.subject), stringifyField(d.collection)].join(' ');
-      return !NON_MUSIC_TEXT_RE.test(meta) && !STRICT_CATALOG_SPOKEN_RE.test(meta);
-    });
-  } catch {
-    return [];
+      if (id && !seen.has(id)) {
+        seen.add(id);
+        docs.push(d);
+      }
+    }
   }
 
-  const resolved = await mapConcurrent(docs.slice(0, limit), 4, async (doc) => {
+  const seenIds = new Set(docs.map((d) => String(d.identifier ?? '').trim()));
+  const mergeDocs = (extra) => {
+    for (const d of extra) {
+      const id = String(d.identifier ?? '').trim();
+      if (id && !seenIds.has(id)) {
+        seenIds.add(id);
+        docs.push(d);
+      }
+    }
+  };
+
+  // Fallback (MZBox v1): ONLY on primary query (`enableDiscographyFallback`), when strict
+  // "Artist Song" returns < 3 items, search pure song title AND artist discography so songs
+  // inside multi-track Archive albums (e.g. "13._20260112/01 TSUNAMI.mp3",
+  // "gsr-punto-fijo/11 Que Alguien Me Diga.mp3", "genie-128kbps/Oh!.mp3") are found!
+  if (enableDiscographyFallback && docs.length < 3 && (detectedTitle || tokens.length >= 2)) {
+    const fallbackExprs = [];
+    const cleanTitleQ = foldLatinAndCleanConnectors(String(detectedTitle || tokens.slice(1).join(' ')).replace(/["\\]/g, ' ')).trim();
+    if (cleanTitleQ.length >= 2) {
+      fallbackExprs.push(`("${cleanTitleQ}")`);
+    }
+    const artistQueries = [detectedArtist, ...artistAliases.slice(0, 2)]
+      .map((a) => foldLatinAndCleanConnectors(String(a || '').replace(/["\\]/g, ' ')).trim())
+      .filter((a) => a.length >= 2 || /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(a));
+    if (artistQueries.length > 0 && detectedTitle) {
+      const orArtist = [...new Set(artistQueries)].slice(0, 3).map((a) => `"${a}"`).join(' OR ');
+      fallbackExprs.push(`(${orArtist})`);
+    }
+    if (fallbackExprs.length > 0) {
+      const fbBatches = await Promise.all(
+        fallbackExprs.map((expr) => {
+          const fbClauses = [expr, 'mediatype:(audio)'];
+          if (!wantSpoken) fbClauses.push(ARCHIVE_MUSIC_EXCLUSIONS);
+          return fetchArchiveDocs(fbClauses.join(' AND '), 12);
+        }),
+      );
+      for (const b of fbBatches) mergeDocs(b);
+    }
+  }
+
+  const titleNeedles = [detectedTitle, ...titleAliases]
+    .map((s) => normalizeForMatch(s, toSimplifiedCjk))
+    .filter((s) => s.length >= 2);
+  const artistNeedles = [detectedArtist, ...artistAliases]
+    .map((s) => normalizeForMatch(s, toSimplifiedCjk))
+    .filter((s) => s.length >= 1);
+
+  const resolved = await mapConcurrent(docs.slice(0, Math.min(10, Math.max(limit, enableDiscographyFallback ? 9 : 4))), 3, async (doc) => {
     const identifier = String(doc.identifier).trim();
     try {
-      const meta = await fetchJson(`https://archive.org/metadata/${encodeURIComponent(identifier)}`, {
-        fetchImpl,
-        timeoutMs: 8000,
-      });
+      const cached = archiveMetaCache.get(identifier);
+      let meta = null;
+      if (cached && Date.now() - cached.at < 10 * 60 * 1000 && fetchImpl === fetch) {
+        meta = cached.data;
+      } else {
+        meta = await fetchArchiveJson(`https://archive.org/metadata/${encodeURIComponent(identifier)}`, {
+          fetchImpl,
+          timeoutMs: 7500,
+        });
+        if (meta && fetchImpl === fetch) {
+          archiveMetaCache.set(identifier, { at: Date.now(), data: meta });
+          if (archiveMetaCache.size > 400) {
+            const firstKey = archiveMetaCache.keys().next().value;
+            archiveMetaCache.delete(firstKey);
+          }
+        }
+      }
       const files = Array.isArray(meta?.files) ? meta.files : [];
       const metaObj = meta?.metadata ?? {};
       const byStem = new Map();
@@ -875,10 +1527,11 @@ export async function searchInternetArchive(
       const qTokens = tokenize(sanitized);
       const rankedFiles = [...byStem.values()].sort((a, b) => {
         const score = (f) => {
-          const hay = foldLatinAndCleanConnectors(`${f.name ?? ''} ${f.title ?? ''} ${f.artist ?? ''}`).toLowerCase();
+          const hay = normalizeForMatch(`${f.name ?? ''} ${f.title ?? ''} ${f.artist ?? ''}`, toSimplifiedCjk);
           let s = 0;
+          if (titleNeedles.some((tn) => containsTermStrict(hay, tn, toSimplifiedCjk))) s += 120;
           qTokens.forEach((tok, idx) => {
-            if (hay.includes(tok)) s += idx === qTokens.length - 1 && qTokens.length >= 2 ? 30 : 15;
+            if (containsTermStrict(hay, tok, toSimplifiedCjk)) s += idx === qTokens.length - 1 && qTokens.length >= 2 ? 35 : 15;
           });
           return s;
         };
@@ -886,12 +1539,23 @@ export async function searchInternetArchive(
       });
 
       const itemTitle = Array.isArray(doc.title) ? String(doc.title[0]) : String(doc.title ?? identifier);
-      const itemArtist = Array.isArray(doc.creator) ? String(doc.creator[0]) : String(doc.creator ?? 'Internet Archive');
+      const rawCreator = Array.isArray(doc.creator) ? String(doc.creator[0]) : String(doc.creator ?? '');
       const itemGenre = Array.isArray(doc.subject) ? String(doc.subject[0]) : String(doc.subject ?? 'Open Audio');
+      const descText = stringifyField(metaObj.description).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const extraMeta = [
         stringifyField(doc.collection), stringifyField(doc.subject),
-        stringifyField(metaObj.collection), stringifyField(metaObj.description),
+        stringifyField(metaObj.collection), descText,
       ];
+      // Preserve item description context so artist/compilation items whose creator field is blank
+      // (e.g. Archive item "13._20260112" listing サザンオールスターズ in description) retain artist context!
+      const archiveContext = `${itemTitle} ${rawCreator} ${itemGenre} ${descText.slice(0, 600)}`.trim();
+      const archiveCtxNorm = normalizeForMatch(archiveContext, toSimplifiedCjk);
+      const descMatchesArtist =
+        !rawCreator &&
+        detectedArtist &&
+        artistNeedles.some((an) => containsTermStrict(archiveCtxNorm, an, toSimplifiedCjk));
+      const itemArtist = rawCreator.trim() || (descMatchesArtist ? detectedArtist : 'Internet Archive');
+
       const multi = byStem.size > 1;
       const out = [];
 
@@ -902,7 +1566,7 @@ export async function searchInternetArchive(
         const lenSec = Number.parseFloat(String(f.length ?? ''));
         const fileSizeBytes = Number.parseInt(String(f.size ?? ''), 10);
         const fileStem = fileName.split('/').pop().replace(/\.(?:mp3|ogg|m4a|flac)$/i, '').replace(/_/g, ' ').trim();
-        const track = {
+        const track = normalizeUploaderTrack({
           id: `ia_${identifier}_${fileStem.slice(0, 24)}`,
           title: cleanTrackTitle(String(f.title ?? '').trim() || (multi && fileStem.length >= 3 ? fileStem : itemTitle)),
           artist: String(f.artist ?? f.creator ?? itemArtist).trim() || 'Internet Archive',
@@ -914,7 +1578,8 @@ export async function searchInternetArchive(
           fileSizeBytes: Number.isFinite(fileSizeBytes) && fileSizeBytes > 0 ? fileSizeBytes : null,
           sourceName: 'Internet Archive',
           sourcePageUrl: `https://archive.org/details/${encodeURIComponent(identifier)}`,
-        };
+          _archiveContext: archiveContext,
+        }, { userQuery: sanitized, toSimplifiedFn: toSimplifiedCjk });
         if (!isNonMusicTrack(track, { userQuery: sanitized, extraMetadata: extraMeta })) {
           out.push(track);
         }
@@ -971,34 +1636,160 @@ export async function searchHearThis(query, { limit = 8, fetchImpl = fetch } = {
   const clean = foldLatinAndCleanConnectors(query);
   if (!clean) return [];
   const allowLongMix = /\b(mix|set|dj|podcast|live|symphony|concerto)\b/i.test(clean);
+
+  const fetchOnce = async (q) => {
+    try {
+      const u = new URL('https://api-v2.hearthis.at/search/');
+      u.searchParams.set('t', q);
+      u.searchParams.set('count', String(Math.min(15, Math.max(1, limit))));
+      const list = await fetchJson(u.toString(), { fetchImpl, timeoutMs: 9000 });
+      if (!Array.isArray(list)) return [];
+      const out = [];
+      for (const r of list) {
+        const streamUrl = String(r.stream_url ?? '').trim();
+        const title = String(r.title ?? '').trim();
+        if (!streamUrl.startsWith('http') || !title) continue;
+        const durSec = Number.parseInt(String(r.duration ?? ''), 10);
+        if (!allowLongMix && Number.isFinite(durSec) && durSec >= 1200) continue;
+        const track = normalizeUploaderTrack({
+          id: `ht_${r.id ?? out.length}`,
+          title: cleanTrackTitle(title),
+          artist: String(r.user?.username ?? '').trim() || 'HearThis Artist',
+          album: String(r.genre ?? '').trim() || 'HearThis',
+          genre: String(r.genre ?? '').trim() || 'Public Audio',
+          audioUrl: streamUrl,
+          coverUrl: String(r.artwork_url ?? '').startsWith('http') ? r.artwork_url : null,
+          durationMs: Number.isFinite(durSec) && durSec > 0 ? durSec * 1000 : null,
+          fileSizeBytes: null,
+          sourceName: 'HearThis.at',
+          sourcePageUrl: String(r.permalink_url ?? '').startsWith('http') ? r.permalink_url : null,
+        }, { userQuery: clean, toSimplifiedFn: toSimplifiedCjk });
+        if (!isNonMusicTrack(track, { userQuery: clean })) out.push(track);
+        if (out.length >= limit) break;
+      }
+      return out;
+    } catch {
+      return [];
+    }
+  };
+
+  const primary = await fetchOnce(clean);
+  if (primary.length > 0) return primary;
+  // Multi-artist collaboration fallback (ported from MZBox v1): e.g. "Karol G Nicki Minaj Tusa" -> "Karol G Tusa"
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length >= 4) {
+    return fetchOnce(`${parts[0]} ${parts[1]} ${parts[parts.length - 1]}`);
+  }
+  return [];
+}
+
+/**
+ * Ported from MZBox v1 `PublicSearchService.searchMusicTroveCn`:
+ * Plain-HTTP search against musictrove.cn with Simplified + Traditional + title
+ * token variants, returning high-priority song detail page seeds for crawler extraction.
+ */
+export async function searchMusicTroveCn(
+  query,
+  { limit = 8, strictSongMatch = false, fetchImpl = fetch } = {},
+) {
+  const clean = toSimplifiedCjk(String(query ?? '')).trim();
+  if (!clean) return [];
+  const tokens = tokenize(clean);
+  const variants = new Set([clean]);
+  const trad = toTraditionalCjk(query).trim();
+  if (trad && trad !== clean) variants.add(trad);
+  if (tokens.length >= 2) {
+    variants.add(tokens[tokens.length - 1]);
+    if (!strictSongMatch) variants.add(tokens[0]);
+  }
+
+  const fetchHtml = async (kw) => {
+    try {
+      const u = new URL('https://www.musictrove.cn/search');
+      u.searchParams.set('keyWord', kw);
+      const resp = await fetchImpl(u.toString(), {
+        headers: {
+          'User-Agent': CRAWL_BROWSER_UA,
+          'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+        },
+        signal: AbortSignal.timeout(7000),
+      });
+      if (!resp.ok) return '';
+      return resp.text();
+    } catch {
+      return '';
+    }
+  };
+
+  const pages = await Promise.all([...variants].slice(0, 3).map(fetchHtml));
+  const matches = [];
+  const seen = new Set();
+  const linkRe = /href="(\/\d+\.htm)"[^>]*>([^<]{2,120})/gi;
+  const titleToken = tokens.length >= 2 ? tokens[tokens.length - 1] : '';
+
+  for (const html of pages) {
+    if (!html) continue;
+    for (const m of html.matchAll(linkRe)) {
+      const relPath = m[1] || '';
+      const rawText = decodeHtmlEntities(m[2] || '').trim();
+      const textNorm = normalizeForMatch(rawText, toSimplifiedCjk);
+      if (!relPath) continue;
+      const fullUrl = `https://www.musictrove.cn${relPath}`;
+      if (seen.has(fullUrl)) continue;
+      seen.add(fullUrl);
+      let hits = 0;
+      for (const tok of tokens) {
+        if (containsTermStrict(textNorm, tok, toSimplifiedCjk)) hits++;
+      }
+      if (strictSongMatch && titleToken && !containsTermStrict(textNorm, titleToken, toSimplifiedCjk)) {
+        continue;
+      }
+      if (hits > 0) {
+        matches.push({ url: fullUrl, anchorText: rawText, score: hits });
+      }
+    }
+  }
+  matches.sort((a, b) => b.score - a.score);
+  return matches.slice(0, limit).map(({ url, anchorText }) => ({ url, anchorText }));
+}
+
+/**
+ * Ported from MZBox v1 `PublicSearchService.search360PublicWeb`:
+ * Keyless public web search via 360 Search (www.so.com/s), filtering out
+ * unplayable storefronts/wikis so the crawler gets real music pages.
+ */
+export async function search360PublicWeb(query, { maxSeeds = 8, fetchImpl = fetch } = {}) {
+  const trimmed = String(query ?? '').trim();
+  if (!trimmed) return [];
+  const term = /\bmp3\b/i.test(trimmed) ? trimmed : `${trimmed} mp3`;
   try {
-    const u = new URL('https://api-v2.hearthis.at/search/');
-    u.searchParams.set('t', clean);
-    u.searchParams.set('count', String(Math.min(15, Math.max(1, limit))));
-    const list = await fetchJson(u.toString(), { fetchImpl, timeoutMs: 9000 });
-    if (!Array.isArray(list)) return [];
+    const u = new URL('https://www.so.com/s');
+    u.searchParams.set('q', term);
+    const resp = await fetchImpl(u.toString(), {
+      headers: {
+        'User-Agent': CRAWL_BROWSER_UA,
+        Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+        'Accept-Language': 'zh-CN,zh;q=0.9',
+      },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!resp.ok) return [];
+    const html = await resp.text();
+    if (html.includes('安全验证') || html.includes('antispider')) return [];
     const out = [];
-    for (const r of list) {
-      const streamUrl = String(r.stream_url ?? '').trim();
-      const title = String(r.title ?? '').trim();
-      if (!streamUrl.startsWith('http') || !title) continue;
-      const durSec = Number.parseInt(String(r.duration ?? ''), 10);
-      if (!allowLongMix && Number.isFinite(durSec) && durSec >= 1200) continue;
-      const track = {
-        id: `ht_${r.id ?? out.length}`,
-        title: cleanTrackTitle(title),
-        artist: String(r.user?.username ?? '').trim() || 'HearThis Artist',
-        album: String(r.genre ?? '').trim() || 'HearThis',
-        genre: String(r.genre ?? '').trim() || 'Public Audio',
-        audioUrl: streamUrl,
-        coverUrl: String(r.artwork_url ?? '').startsWith('http') ? r.artwork_url : null,
-        durationMs: Number.isFinite(durSec) && durSec > 0 ? durSec * 1000 : null,
-        fileSizeBytes: null,
-        sourceName: 'HearThis.at',
-        sourcePageUrl: String(r.permalink_url ?? '').startsWith('http') ? r.permalink_url : null,
-      };
-      if (!isNonMusicTrack(track, { userQuery: clean })) out.push(track);
-      if (out.length >= limit) break;
+    const seen = new Set();
+    const h3Re = /<h3\b[^>]*class="[^"]*res-title[^"]*"[^>]*>([\s\S]*?)<\/h3>/gi;
+    for (const m of html.matchAll(h3Re)) {
+      const inner = m[1] || '';
+      const urlMatch = /data-mdurl="(https?:\/\/[^"]+)"/i.exec(inner) || /href="(https?:\/\/[^"]+)"/i.exec(inner);
+      if (!urlMatch?.[1]) continue;
+      const url = decodeHtmlEntities(urlMatch[1]).trim();
+      if (seen.has(url) || isBlockedCrawlUrl(url) || isUnplayableWebHost(url)) continue;
+      if (/so\.com|360\.cn|360\.com|360kan\.com/i.test(url)) continue;
+      seen.add(url);
+      const anchorText = decodeHtmlEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().slice(0, 120);
+      if (anchorText) out.push({ url, anchorText });
+      if (out.length >= maxSeeds) break;
     }
     return out;
   } catch {
@@ -1062,8 +1853,9 @@ export async function searchWikimedia(query, { limit = 5, fetchImpl = fetch } = 
 export async function searchRadioBrowser(query, { limit = 8, byTag = false, fetchImpl = fetch } = {}) {
   const trimmed = String(query ?? '').trim();
   if (!trimmed) return [];
-  const firstToken = trimmed.split(/\s+/)[0].toLowerCase();
-  const mappedTag = CJK_GENRE_TO_RADIO_TAG[trimmed] ?? CJK_GENRE_TO_RADIO_TAG[firstToken];
+  const simpTrimmed = toSimplifiedCjk(trimmed);
+  const firstToken = simpTrimmed.split(/\s+/)[0].toLowerCase();
+  const mappedTag = CJK_GENRE_TO_RADIO_TAG[simpTrimmed] ?? CJK_GENRE_TO_RADIO_TAG[firstToken];
   const useTag = byTag || Boolean(mappedTag);
   try {
     const u = new URL('https://de1.api.radio-browser.info/json/stations/search');
@@ -1229,6 +2021,842 @@ export async function probeStream(rawUrl, { referer = null, timeoutMs = 7000, fe
 }
 
 // ---------------------------------------------------------------------------
+// Ported MZBox v1 SmartWebAudioCrawler (Best-First Multi-Hop Web Audio Crawler)
+// ---------------------------------------------------------------------------
+
+const CRAWL_BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ' +
+  'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+const CRAWL_DIRECT_AUDIO_RE =
+  /https?:\/\/[^\s"<>\\()']+?\.(?:mp3|m4a|ogg|opus|flac|wav|aac|m3u8)(?=[?&#\s"'<>\\)]|$)/gi;
+const CRAWL_ESCAPED_AUDIO_RE =
+  /https?:\\\/\\\/[^\s"<>()']+?\.(?:mp3|m4a|ogg|opus|flac|wav|aac|m3u8)(?=[?&#\s"'<>)]|$)/gi;
+const CRAWL_BASE64_URL_RE = /["'](aHR0c(?:HM6|Dov)[A-Za-z0-9+/=_-]{16,400})["']/g;
+const CRAWL_AUDIO_TAG_SRC_RE = /<(?:audio|source)\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']/gi;
+const CRAWL_IFRAME_SRC_RE = /<iframe\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']/gi;
+const CRAWL_ANCHOR_RE = /<a\b[^>]*?\bhref\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+const CRAWL_TITLE_RE = /<title[^>]*>([\s\S]*?)<\/title>/i;
+const CRAWL_OG_IMAGE_RE =
+  /<meta\b[^>]*?(?:property|name)\s*=\s*["']og:image["'][^>]*?\bcontent\s*=\s*["']([^"']+)["']/i;
+const CRAWL_CHALLENGE_RE =
+  /(?:cf-turnstile|g-recaptcha|h-captcha|challenge-platform|just a moment\.\.\.|verify you are human|人机验证)/i;
+
+const CRAWL_BLOCKED_EXTS = new Set([
+  '.css', '.js', '.mjs', '.map', '.xml', '.rss', '.atom',
+  '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico', '.bmp',
+  '.woff', '.woff2', '.ttf', '.eot', '.otf',
+  '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx',
+  '.zip', '.rar', '.7z', '.tar', '.gz', '.bz2', '.xz',
+  '.apk', '.ipa', '.dmg', '.exe', '.msi', '.deb', '.rpm',
+  '.mp4', '.mkv', '.avi', '.mov', '.wmv', '.flv', '.webm',
+]);
+
+const CRAWL_BLOCKED_HOST_FRAGS = [
+  'pan.baidu.com', 'pan.quark.cn', 'aliyundrive.com', 'alipan.com', 'lanzou',
+  'tieba.baidu.com', 'zhihu.com', 'baike.baidu.com', 'weibo.com',
+  'xiaohongshu.com', 'douyin.com', 'tiktok.com', 'bilibili.com',
+  'youtube.com', 'youtu.be', 'facebook.com', 'twitter.com', 'x.com',
+  'instagram.com', 'linkedin.com', 'pinterest.com', 'taobao.com', 'tmall.com',
+  'bing.com', 'bing.net', 'microsoft.com', 'msn.com', 'miit.gov.cn',
+  'google.com', 'baidu.com', 'duckduckgo.com', 'wikipedia.org',
+  'music.apple.com', 'open.spotify.com', 'musicbrainz.org',
+];
+
+function decodeHtmlEntities(str) {
+  return String(str ?? '')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const cp = Number.parseInt(hex, 16);
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : _;
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const cp = Number.parseInt(dec, 10);
+      return Number.isFinite(cp) ? String.fromCodePoint(cp) : _;
+    })
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+}
+
+function isBlockedCrawlUrl(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return true;
+    const host = u.hostname.toLowerCase();
+    if (CRAWL_BLOCKED_HOST_FRAGS.some((frag) => host.includes(frag))) return true;
+    if (isUnplayableWebHost(rawUrl)) return true;
+    const lp = u.pathname.toLowerCase();
+    for (const ext of CRAWL_BLOCKED_EXTS) {
+      if (lp.endsWith(ext)) return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function extractSimpleJsRedirect(htmlText, pageUrl) {
+  const jsMatch =
+    /(?:window\.location(?:\.href)?|location\.replace)\s*(?:=|\()\s*['"]([^'"]+)['"]/i.exec(htmlText);
+  if (jsMatch?.[1]) {
+    try {
+      return new URL(decodeHtmlEntities(jsMatch[1].trim()), pageUrl).toString();
+    } catch { /* ignore */ }
+  }
+  const metaMatch =
+    /<meta\b[^>]*http-equiv\s*=\s*["']refresh["'][^>]*content\s*=\s*["'][^"']*url\s*=\s*([^"'\s>]+)/i.exec(htmlText);
+  if (metaMatch?.[1]) {
+    try {
+      return new URL(decodeHtmlEntities(metaMatch[1].trim()), pageUrl).toString();
+    } catch { /* ignore */ }
+  }
+  return null;
+}
+
+function collectCookieHeader(resp) {
+  try {
+    const list = typeof resp.headers.getSetCookie === 'function'
+      ? resp.headers.getSetCookie()
+      : (resp.headers.get('set-cookie') ? [resp.headers.get('set-cookie')] : []);
+    return list
+      .map((c) => String(c || '').split(';', 1)[0].trim())
+      .filter((c) => c.includes('='))
+      .join('; ');
+  } catch {
+    return '';
+  }
+}
+
+async function decodeHtmlResponse(resp) {
+  const buf = Buffer.from(await resp.arrayBuffer());
+  const ct = String(resp.headers.get('content-type') || '').toLowerCase();
+  if (ct.includes('gbk') || ct.includes('gb2312') || ct.includes('gb18030')) {
+    try {
+      return new TextDecoder('gb18030').decode(buf);
+    } catch { /* fallback utf8 */ }
+  }
+  const utf8 = buf.toString('utf8');
+  if (/charset\s*=\s*["']?gb(?:k|2312|18030)/i.test(utf8.slice(0, 2048))) {
+    try {
+      return new TextDecoder('gb18030').decode(buf);
+    } catch { /* keep utf8 */ }
+  }
+  return utf8;
+}
+
+/** Ported from MZBox v1 SmartWebAudioCrawler._resolveDynamicAplayerApiAudio. */
+export async function resolveDynamicAplayerApi(pageUrl, htmlText, { cookieHeader = '', fetchImpl = fetch } = {}) {
+  const mPlay = /window\.play_id\s*=\s*['"]([^'"]{8,128})['"]/i.exec(htmlText);
+  if (!mPlay?.[1]) return [];
+  const playId = mPlay[1];
+  const mp3Id = /window\.mp3_id\s*=\s*['"]?([0-9A-Za-z_-]+)['"]?/i.exec(htmlText)?.[1] || '';
+  const mp3Type = /window\.mp3_type\s*=\s*['"]?([0-9]+)['"]?/i.exec(htmlText)?.[1] || '0';
+
+  let apiUrl;
+  try {
+    apiUrl = new URL('/api/music', pageUrl).toString();
+  } catch {
+    return [];
+  }
+
+  const form = new URLSearchParams({ id: playId, type: mp3Type });
+  if (mp3Id) form.set('uid', mp3Id);
+
+  try {
+    const resp = await fetchImpl(apiUrl, {
+      method: 'POST',
+      headers: {
+        'User-Agent': CRAWL_BROWSER_UA,
+        Referer: pageUrl,
+        'X-Requested-With': 'http',
+        'X-Custom-Header': 'Key',
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        Accept: 'application/json, text/javascript, */*; q=0.01',
+        ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+      },
+      body: form.toString(),
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const u = String(data?.data?.url || data?.url || '').trim();
+    if (u.startsWith('http://') || u.startsWith('https://')) {
+      return [u];
+    }
+  } catch { /* best-effort */ }
+  return [];
+}
+
+function parseCrawlPageTitleAndArtist(htmlText, fallbackTitle) {
+  const m = CRAWL_TITLE_RE.exec(htmlText);
+  const raw = decodeHtmlEntities(m?.[1] || fallbackTitle || '')
+    .replace(/\s+/g, ' ')
+    .replace(/(?:[\s_\-|–—]*(?:MP3下载|免费下载|歌曲在线试听|在线试听|在线播放|歌词音乐|高清无损|高品质|完整版|320k(?:bps)?|FLAC|MP3|IN音乐网|Mp3下载).*$)/i, '')
+    .trim();
+  const cleaned = cleanTrackTitle(raw || fallbackTitle || 'Untitled')
+    .replace(/(?:MP3下载|免费下载|在线试听|在线播放)+$/i, '')
+    .trim();
+  // Match CJK `歌手《歌名》` pattern cleanly
+  const cjkBracket = /^([^《》\-–—]{1,30})《([^《》]{1,80})》/.exec(cleaned);
+  if (cjkBracket) {
+    return { artist: cjkBracket[1].trim().slice(0, 80), title: cjkBracket[2].trim().slice(0, 100) };
+  }
+  const parts = cleaned.split(/\s*[-–—]\s*/);
+  if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
+    return { artist: parts[0].trim().slice(0, 80), title: parts[1].trim().slice(0, 100) };
+  }
+  return { artist: 'Unknown Artist', title: cleaned.slice(0, 100) };
+}
+
+/** Extracts direct/escaped/base64/APlayer audio candidates and scored next-hop links from an HTML page. */
+export async function extractAudioAndLinksFromHtml(
+  pageUrl,
+  htmlText,
+  { queryTokens = [], anchorHint = '', cookieHeader = '', fetchImpl = fetch } = {},
+) {
+  if (!htmlText || CRAWL_CHALLENGE_RE.test(htmlText)) {
+    return { candidates: [], nextLinks: [] };
+  }
+
+  const { title, artist } = parseCrawlPageTitleAndArtist(htmlText, anchorHint || pageUrl);
+  const ogImg = CRAWL_OG_IMAGE_RE.exec(htmlText)?.[1]?.trim() || '';
+  let coverUrl = null;
+  if (ogImg) {
+    try { coverUrl = new URL(decodeHtmlEntities(ogImg), pageUrl).toString(); } catch { /* ignore */ }
+  }
+  let host = '';
+  try { host = new URL(pageUrl).hostname.toLowerCase(); } catch { /* ignore */ }
+
+  const foundUrls = [];
+  const seenAudio = new Set();
+  const addAudio = (rawU) => {
+    const cleaned = decodeHtmlEntities(String(rawU || '')).trim();
+    if (!cleaned) return;
+    let abs = cleaned;
+    try {
+      abs = cleaned.startsWith('//') ? `https:${cleaned}` : new URL(cleaned, pageUrl).toString();
+    } catch {
+      return;
+    }
+    if (!abs.startsWith('http://') && !abs.startsWith('https://')) return;
+    if (seenAudio.has(abs)) return;
+    seenAudio.add(abs);
+    foundUrls.push(abs);
+  };
+
+  for (const m of htmlText.matchAll(CRAWL_AUDIO_TAG_SRC_RE)) addAudio(m[1]);
+  for (const m of htmlText.matchAll(/\bdata-(?:url|mp3|audio|sound|stream|src)\s*=\s*["']([^"']+\.(?:mp3|m4a|ogg|opus|flac|wav|aac|m3u8)[^"']*)["']/gi)) {
+    addAudio(m[1]);
+  }
+  for (const m of htmlText.matchAll(CRAWL_DIRECT_AUDIO_RE)) addAudio(m[0]);
+  for (const m of htmlText.matchAll(CRAWL_ESCAPED_AUDIO_RE)) addAudio(m[0].replace(/\\\//g, '/'));
+  for (const m of htmlText.matchAll(CRAWL_BASE64_URL_RE)) {
+    try {
+      const decoded = Buffer.from(m[1], 'base64').toString('utf8').trim();
+      if (/^https?:\/\/.+\.(?:mp3|m4a|ogg|opus|flac|wav|aac|m3u8)(?:[?&#]|$)/i.test(decoded)) {
+        addAudio(decoded);
+      }
+    } catch { /* ignore */ }
+  }
+
+  const aplayerUrls = await resolveDynamicAplayerApi(pageUrl, htmlText, { cookieHeader, fetchImpl });
+  for (const u of aplayerUrls) addAudio(u);
+
+  const candidates = foundUrls
+    .map((audioUrl, idx) => ({
+      id: `crawl_${crypto.createHash('sha1').update(audioUrl).digest('hex').slice(0, 10)}_${idx}`,
+      title,
+      artist,
+      album: 'Web Audio Discovery',
+      genre: 'Music',
+      audioUrl,
+      coverUrl,
+      durationMs: null,
+      fileSizeBytes: null,
+      sourceName: host || 'Web',
+      sourcePageUrl: pageUrl,
+    }))
+    .filter((t) => !isNonMusicTrack(t));
+
+  const nextLinks = [];
+  const seenNext = new Set();
+  const addNext = (href, rawText, bonus = 0) => {
+    let full;
+    try {
+      full = new URL(decodeHtmlEntities(String(href || '')).trim(), pageUrl).toString();
+    } catch {
+      return;
+    }
+    if (seenNext.has(full) || isBlockedCrawlUrl(full)) return;
+    seenNext.add(full);
+    const text = decodeHtmlEntities(String(rawText || '').replace(/<[^>]+>/g, ' '))
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 120);
+    let decodedUrl = full;
+    try { decodedUrl = decodeURIComponent(full); } catch { /* keep raw */ }
+    const hay = foldLatinAndCleanConnectors(`${text} ${decodedUrl}`).toLowerCase();
+    let tokHits = 0;
+    for (const tok of queryTokens) {
+      if (hay.includes(tok)) tokHits++;
+    }
+    if (tokHits === 0 && bonus === 0) return;
+    let score = bonus + tokHits * 25;
+    if (/\/(?:song|music|play|mp3|track|listen|down)/i.test(full)) score += 20;
+    try {
+      if (new URL(full).hostname.toLowerCase() === host) score += 8;
+    } catch { /* ignore */ }
+    nextLinks.push({ score, url: full, anchorText: text });
+  };
+
+  for (const m of htmlText.matchAll(CRAWL_IFRAME_SRC_RE)) addNext(m[1], title, 20);
+  for (const m of htmlText.matchAll(CRAWL_ANCHOR_RE)) addNext(m[1], m[2], 0);
+  nextLinks.sort((a, b) => b.score - a.score);
+
+  return { candidates, nextLinks: nextLinks.slice(0, 12) };
+}
+
+/** Finds a pre-installed local Chromium/Chrome/Edge binary for headless DOM rendering (WebView equivalent). */
+export function findLocalBrowserBinary() {
+  const envBin = String(process.env.OAPS_BROWSER_BIN || '').trim();
+  if (envBin && fsSync.existsSync(envBin)) return envBin;
+  const candidates = process.platform === 'darwin'
+    ? [
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+        '/Applications/Chromium.app/Contents/MacOS/Chromium',
+        '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+      ]
+    : process.platform === 'win32'
+      ? [
+          'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+          'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+          'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+        ]
+      : [
+          '/usr/bin/google-chrome',
+          '/usr/bin/chromium',
+          '/usr/bin/chromium-browser',
+          '/usr/bin/microsoft-edge',
+        ];
+  for (const p of candidates) {
+    if (fsSync.existsSync(p)) return p;
+  }
+  return null;
+}
+
+/**
+ * Headless browser DOM renderer (Node.js desktop equivalent of MZBox v1's
+ * hidden WebViewSearchBridge): used as fallback when plain HTTP Bing search
+ * returns a decoy page or when a JS music player renders `<audio>` dynamically.
+ * Strictly skips CAPTCHA/Turnstile pages.
+ */
+export async function fetchRenderedDomWithBrowser(
+  url,
+  { timeoutMs = 14000, virtualTimeBudgetMs = 4000, direct = false } = {},
+) {
+  const bin = findLocalBrowserBinary();
+  if (!bin) return '';
+  const profileDir = await fs.mkdtemp(path.join(os.tmpdir(), 'oaps-chrome-'));
+  const chromeArgs = [
+    '--headless=new',
+    `--user-data-dir=${profileDir}`,
+    ...(direct ? ['--proxy-server=direct://'] : []),
+    '--disable-gpu',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-extensions',
+    `--user-agent=${CRAWL_BROWSER_UA}`,
+    `--virtual-time-budget=${virtualTimeBudgetMs}`,
+    '--dump-dom',
+    url,
+  ];
+  const cleanEnv = direct
+    ? Object.fromEntries(
+        Object.entries(process.env).filter(
+          ([k]) => !/^(?:https?_proxy|all_proxy)$/i.test(k),
+        ),
+      )
+    : process.env;
+  try {
+    const { stdout } = await execFileAsync(bin, chromeArgs, {
+      timeout: timeoutMs,
+      maxBuffer: 6 * 1024 * 1024,
+      env: cleanEnv,
+    });
+    const html = String(stdout || '');
+    if (!html || CRAWL_CHALLENGE_RE.test(html)) return '';
+    return html;
+  } catch {
+    return '';
+  } finally {
+    await fs.rm(profileDir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
+let deadLocalSearxngUntil = 0;
+
+/**
+ * Optional BYOK public search API seed discovery (zero-CAPTCHA, <500ms).
+ * Supports self-hosted SearXNG (`SEARXNG_URL`), Tavily (`TAVILY_API_KEY`),
+ * Serper (`SERPER_API_KEY`), and Brave Search (`BRAVE_API_KEY`).
+ */
+export async function searchByokApiSeeds(
+  query,
+  { maxSeeds = 12, env = process.env, configPath = DEFAULT_CONFIG_PATH, fetchImpl = fetch } = {},
+) {
+  const q = `${String(query ?? '').trim()} mp3`.trim();
+  if (!q) return [];
+  let savedSearch = {};
+  try {
+    const cfg = await loadCloudConfig(configPath);
+    if (cfg?.search && typeof cfg.search === 'object') savedSearch = cfg.search;
+  } catch { /* ignore */ }
+  const seeds = [];
+  const seen = new Set();
+  const push = (url, title) => {
+    const u = String(url || '').trim();
+    if (!u.startsWith('http://') && !u.startsWith('https://')) return;
+    if (seen.has(u) || isBlockedCrawlUrl(u)) return;
+    seen.add(u);
+    seeds.push({ url: u, anchorText: String(title || query).trim().slice(0, 120) });
+  };
+
+  // 1. SearXNG (L1 Docker / L2 Python local / L3 public failover pool; fast-fail dead localhost)
+  const primarySearx = String(env.SEARXNG_URL || savedSearch.searxngUrl || '').trim().replace(/\/+$/, '');
+  const fallbackSearxList = Array.isArray(savedSearch.searxngFallbackUrls)
+    ? savedSearch.searxngFallbackUrls.map((u) => String(u || '').trim().replace(/\/+$/, '')).filter(Boolean)
+    : [];
+  const searxUrls = [
+    ...(primarySearx ? [primarySearx] : []),
+    ...fallbackSearxList.filter((u) => u !== primarySearx),
+  ];
+
+  for (const sxUrl of searxUrls) {
+    if (seeds.length >= maxSeeds) break;
+    const isLocalDefault = sxUrl.includes(`127.0.0.1:${DEFAULT_SEARXNG_PORT}`);
+    if (isLocalDefault && fetchImpl === fetch && Date.now() < deadLocalSearxngUntil) {
+      continue;
+    }
+    const fetchSearx = async () => {
+      const resp = await fetchImpl(
+        `${sxUrl}/search?q=${encodeURIComponent(q)}&format=json&categories=general`,
+        { headers: { 'User-Agent': CRAWL_BROWSER_UA, Accept: 'application/json' }, signal: AbortSignal.timeout(isLocalDefault ? 2500 : 6000) },
+      );
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      let added = 0;
+      for (const r of data?.results || []) {
+        const before = seeds.length;
+        push(r.url, r.title);
+        if (seeds.length > before) added++;
+        if (seeds.length >= maxSeeds) break;
+      }
+      return added > 0;
+    };
+    try {
+      const got = await fetchSearx();
+      if (got && seeds.length >= Math.min(maxSeeds, 4)) break;
+      if (!got && fetchImpl === fetch && isLocalDefault) {
+        deadLocalSearxngUntil = Date.now() + 5 * 60 * 1000;
+      }
+    } catch {
+      if (fetchImpl === fetch && isLocalDefault) {
+        deadLocalSearxngUntil = Date.now() + 5 * 60 * 1000;
+      }
+    }
+  }
+
+  // 2. Tavily Search API
+  const tavilyKey = String(env.TAVILY_API_KEY || savedSearch.tavilyApiKey || '').trim();
+  if (tavilyKey && seeds.length < maxSeeds) {
+    try {
+      const resp = await fetchImpl('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: tavilyKey, query: q, max_results: maxSeeds, search_depth: 'basic' }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        for (const r of data?.results || []) {
+          push(r.url, r.title);
+          if (seeds.length >= maxSeeds) break;
+        }
+      }
+    } catch { /* best-effort */ }
+  }
+
+  // 3. Serper.dev Google Search API
+  const serperKey = String(env.SERPER_API_KEY || savedSearch.serperApiKey || '').trim();
+  if (serperKey && seeds.length < maxSeeds) {
+    try {
+      const resp = await fetchImpl('https://google.serper.dev/search', {
+        method: 'POST',
+        headers: { 'X-API-KEY': serperKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ q, num: maxSeeds }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        for (const r of data?.organic || []) {
+          push(r.link, r.title);
+          if (seeds.length >= maxSeeds) break;
+        }
+      }
+    } catch { /* best-effort */ }
+  }
+
+  // 4. Brave Search API
+  const braveKey = String(env.BRAVE_API_KEY || savedSearch.braveApiKey || '').trim();
+  if (braveKey && seeds.length < maxSeeds) {
+    try {
+      const resp = await fetchImpl(
+        `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(q)}&count=${maxSeeds}`,
+        { headers: { 'X-Subscription-Token': braveKey, Accept: 'application/json' }, signal: AbortSignal.timeout(8000) },
+      );
+      if (resp.ok) {
+        const data = await resp.json();
+        for (const r of data?.web?.results || []) {
+          push(r.url, r.title);
+          if (seeds.length >= maxSeeds) break;
+        }
+      }
+    } catch { /* best-effort */ }
+  }
+
+  return seeds;
+}
+
+/** Searches BYOK Search APIs (if configured) + DuckDuckGo, 360 Search & Bing HTML for public web search seed pages. */
+export async function searchWebAudioSeeds(
+  query,
+  { maxSeeds = 12, useBrowserFallback = true, fetchImpl = fetch } = {},
+) {
+  const trimmed = String(query ?? '').trim();
+  if (!trimmed) return [];
+
+  // Fast-path: user-configured SearXNG / Tavily / Serper / Brave Search API (zero CAPTCHA)
+  const apiSeeds = await searchByokApiSeeds(trimmed, { maxSeeds, fetchImpl });
+  if (apiSeeds.length >= Math.min(maxSeeds, 4)) {
+    return apiSeeds.slice(0, maxSeeds);
+  }
+
+  const hasEastAsian = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(trimmed);
+  const simpQuery = toSimplifiedCjk(trimmed);
+  const qTokens = tokenize(trimmed);
+  const qEnc = encodeURIComponent(`${trimmed} mp3`);
+  const qSimpEnc = encodeURIComponent(`${simpQuery} mp3 下载`);
+  // Keep DuckDuckGo to 1 request per call to avoid 202 rate limiting
+  const endpoints = hasEastAsian
+    ? [
+        `https://html.duckduckgo.com/html/?q=${qEnc}`,
+        `https://cn.bing.com/search?q=${qSimpEnc}&count=15`,
+      ]
+    : [
+        `https://html.duckduckgo.com/html/?q=${qEnc}`,
+        `https://www.bing.com/search?q=${qEnc}&count=15`,
+      ];
+  const seeds = [...apiSeeds];
+  const seen = new Set(apiSeeds.map((s) => s.url));
+
+  const extractLinksFromHtml = (body, ep) => {
+    if (!body || CRAWL_CHALLENGE_RE.test(body)) return [];
+    const batch = [];
+    const localSeen = new Set();
+    const pushLink = (rawHref, rawText) => {
+      let href = decodeHtmlEntities(rawHref).trim();
+      try {
+        if (href.includes('uddg=')) {
+          const u = new URL(href, ep);
+          const target = u.searchParams.get('uddg');
+          if (target) href = target;
+        } else if (href.includes('/ck/a') && href.includes('u=a1')) {
+          const u = new URL(href, ep);
+          const uVal = u.searchParams.get('u') || '';
+          if (uVal.startsWith('a1')) {
+            let b64 = uVal.slice(2).replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            href = Buffer.from(b64, 'base64').toString('utf8').trim();
+          }
+        }
+      } catch {
+        return;
+      }
+      if (!href.startsWith('http://') && !href.startsWith('https://')) return;
+      if (localSeen.has(href) || seen.has(href) || isBlockedCrawlUrl(href)) return;
+      localSeen.add(href);
+      const anchorText = decodeHtmlEntities(String(rawText || '').replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 120);
+      batch.push({ url: href, anchorText });
+    };
+
+    // Prefer Bing <li class="b_algo"> result blocks first
+    const algoRe = /<li[^>]+class=["'][^"']*b_algo[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi;
+    let foundAlgo = false;
+    for (const m of body.matchAll(algoRe)) {
+      foundAlgo = true;
+      const a = /<h2[^>]*>[\s\S]*?<a\b[^>]*?\bhref\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/i.exec(m[1]) ||
+        /<a\b[^>]*?\bhref\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/i.exec(m[1]);
+      if (a) pushLink(a[1], a[2] || m[1]);
+    }
+    if (!foundAlgo) {
+      for (const m of body.matchAll(CRAWL_ANCHOR_RE)) {
+        pushLink(m[1], m[2]);
+      }
+    }
+    return batch;
+  };
+
+  const looksRelevantBatch = (batch) => {
+    if (batch.length === 0) return false;
+    if (qTokens.length === 0) return true;
+    const minHits = qTokens.length >= 2 ? 2 : 1;
+    return batch.some((item) => {
+      const hay = normalizeForMatch(`${item.anchorText} ${item.url}`, toSimplifiedCjk);
+      let hits = 0;
+      for (const tok of qTokens) {
+        if (containsTermStrict(hay, tok, toSimplifiedCjk)) hits++;
+      }
+      return hits >= minHits || (hits >= 1 && /\/(?:song|music|mp3|play|track|gequ)/i.test(item.url));
+    });
+  };
+
+  // Run 360 Search in parallel with DDG/Bing endpoints (fast, non-honeypotted for CJK/JP/KR/global pop!)
+  const [soSeeds, htmlBatches] = await Promise.all([
+    search360PublicWeb(hasEastAsian ? `${simpQuery} mp3 下载` : `${trimmed} mp3`, { maxSeeds: 6, fetchImpl }),
+    Promise.all(
+      endpoints.map(async (ep) => {
+        try {
+          const resp = await fetchImpl(ep, {
+            headers: {
+              'User-Agent': CRAWL_BROWSER_UA,
+              Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+              'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+            },
+            signal: AbortSignal.timeout(7000),
+          });
+          if (!resp.ok) return [];
+          const body = await resp.text();
+          const batch = extractLinksFromHtml(body, ep);
+          return looksRelevantBatch(batch) ? batch : [];
+        } catch {
+          return [];
+        }
+      }),
+    ),
+  ]);
+
+  const addBatch = (batch) => {
+    for (const item of batch) {
+      if (seen.has(item.url) || isBlockedCrawlUrl(item.url)) continue;
+      seen.add(item.url);
+      seeds.push(item);
+      if (seeds.length >= maxSeeds) break;
+    }
+  };
+  for (const b of htmlBatches) addBatch(b);
+  if (looksRelevantBatch(soSeeds)) addBatch(soSeeds);
+
+  // Headless browser fallback (WebView equivalent): ONLY if HTTP engines returned < 3 seeds
+  if (useBrowserFallback && fetchImpl === fetch && seeds.length < 3) {
+    const browserTargets = hasEastAsian
+      ? [
+          { ep: `https://cn.bing.com/search?q=${qSimpEnc}&count=15`, direct: true },
+        ]
+      : [{ ep: `https://www.bing.com/search?q=${qEnc}&count=15`, direct: false }];
+    for (const { ep, direct } of browserTargets) {
+      if (seeds.length >= maxSeeds) break;
+      const dom = await fetchRenderedDomWithBrowser(ep, {
+        timeoutMs: 11000,
+        virtualTimeBudgetMs: 3000,
+        direct,
+      });
+      const batch = extractLinksFromHtml(dom, ep);
+      if (looksRelevantBatch(batch)) {
+        addBatch(batch);
+      }
+    }
+  }
+  return seeds;
+}
+
+/** Best-First multi-hop web audio crawler (ported from MZBox v1 SmartWebAudioCrawler). */
+export async function crawlWebAudioPages({
+  query,
+  seeds = [],
+  maxHops = 3,
+  maxPages = 16,
+  softBudgetMs = 22000,
+  fetchImpl = fetch,
+} = {}) {
+  const queryTokens = tokenize(query);
+  const queue = [];
+  const visited = new Set();
+
+  for (const s of seeds) {
+    const url = typeof s === 'string' ? s.trim() : String(s?.url || '').trim();
+    const anchorText = typeof s === 'string' ? query : String(s?.anchorText || s?.title || query);
+    if (!url || visited.has(url) || isBlockedCrawlUrl(url)) continue;
+    queue.push({ score: 100, depth: 0, url, referer: null, anchorText });
+  }
+
+  const allCandidates = [];
+  let pagesCrawled = 0;
+  const startedAt = Date.now();
+
+  while (queue.length > 0 && pagesCrawled < maxPages && Date.now() - startedAt < softBudgetMs) {
+    queue.sort((a, b) => b.score - a.score || a.depth - b.depth);
+    const batch = [];
+    while (queue.length > 0 && batch.length < 4 && pagesCrawled + batch.length < maxPages) {
+      const next = queue.shift();
+      if (!next || visited.has(next.url)) continue;
+      visited.add(next.url);
+      batch.push(next);
+    }
+    if (batch.length === 0) break;
+
+    const batchResults = await Promise.all(
+      batch.map(async (item) => {
+        pagesCrawled++;
+        let currentUrl = item.url;
+        let cookieHeader = '';
+        for (let attempt = 0; attempt < 2; attempt++) {
+          let resp;
+          try {
+            resp = await fetchImpl(currentUrl, {
+              headers: {
+                'User-Agent': CRAWL_BROWSER_UA,
+                Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+                ...(item.referer ? { Referer: item.referer } : {}),
+                ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+              },
+              redirect: 'follow',
+              signal: AbortSignal.timeout(8000),
+            });
+          } catch {
+            return { candidates: [], nextLinks: [] };
+          }
+          const newCookie = collectCookieHeader(resp);
+          if (newCookie) cookieHeader = newCookie;
+          const finalUrl = resp.url || currentUrl;
+          visited.add(finalUrl);
+
+          const ct = String(resp.headers.get('content-type') || '').toLowerCase();
+          if (ct.startsWith('audio/') || ct === 'application/ogg') {
+            let host = 'Web';
+            try { host = new URL(finalUrl).hostname.toLowerCase(); } catch { /* ignore */ }
+            return {
+              candidates: [{
+                id: `crawl_direct_${crypto.createHash('sha1').update(finalUrl).digest('hex').slice(0, 10)}`,
+                title: cleanTrackTitle(item.anchorText || query),
+                artist: 'Unknown Artist',
+                album: 'Web Audio Discovery',
+                genre: 'Music',
+                audioUrl: finalUrl,
+                coverUrl: null,
+                durationMs: null,
+                fileSizeBytes: parseContentLength(resp.headers),
+                sourceName: host,
+                sourcePageUrl: item.referer || finalUrl,
+              }],
+              nextLinks: [],
+            };
+          }
+
+          if (!resp.ok && !(attempt === 0 && resp.status === 403 && newCookie)) {
+            return { candidates: [], nextLinks: [] };
+          }
+          if (!ct.includes('html') && !ct.includes('xml') && !ct.includes('text/')) {
+            return { candidates: [], nextLinks: [] };
+          }
+
+          let htmlText = '';
+          try {
+            htmlText = await decodeHtmlResponse(resp);
+          } catch {
+            return { candidates: [], nextLinks: [] };
+          }
+          if (!htmlText || CRAWL_CHALLENGE_RE.test(htmlText)) {
+            return { candidates: [], nextLinks: [] };
+          }
+          if (attempt === 0) {
+            const redir = extractSimpleJsRedirect(htmlText, finalUrl);
+            if (redir && redir !== finalUrl) {
+              try {
+                if (new URL(redir).hostname === new URL(finalUrl).hostname) {
+                  currentUrl = redir;
+                  continue;
+                }
+              } catch { /* ignore */ }
+            }
+          }
+
+          const extracted = await extractAudioAndLinksFromHtml(finalUrl, htmlText, {
+            queryTokens,
+            anchorHint: item.anchorText,
+            cookieHeader,
+            fetchImpl,
+          });
+          // Headless browser fallback for JS-rendered player pages (WebView equivalent)
+          if (
+            extracted.candidates.length === 0 &&
+            item.depth <= 1 &&
+            fetchImpl === fetch &&
+            /\/(?:song|music|play|mp3|track|listen|album)/i.test(finalUrl)
+          ) {
+            const renderedDom = await fetchRenderedDomWithBrowser(finalUrl, {
+              timeoutMs: 11000,
+              virtualTimeBudgetMs: 4500,
+            });
+            if (renderedDom) {
+              const renderedRes = await extractAudioAndLinksFromHtml(finalUrl, renderedDom, {
+                queryTokens,
+                anchorHint: item.anchorText,
+                cookieHeader,
+                fetchImpl,
+              });
+              if (renderedRes.candidates.length > 0 || renderedRes.nextLinks.length > extracted.nextLinks.length) {
+                return renderedRes;
+              }
+            }
+          }
+          return extracted;
+        }
+        return { candidates: [], nextLinks: [] };
+      }),
+    );
+
+    for (let i = 0; i < batchResults.length; i++) {
+      const res = batchResults[i];
+      allCandidates.push(...res.candidates);
+      if (batch[i].depth + 1 < maxHops) {
+        for (const nl of res.nextLinks) {
+          if (!visited.has(nl.url)) {
+            queue.push({
+              score: nl.score,
+              depth: batch[i].depth + 1,
+              url: nl.url,
+              referer: batch[i].url,
+              anchorText: nl.anchorText,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return { candidates: allCandidates, pagesCrawled };
+}
+
+// ---------------------------------------------------------------------------
 // Ranking, Deduplication & Orchestrated Discovery
 // ---------------------------------------------------------------------------
 
@@ -1236,36 +2864,94 @@ export function fileSizeRankScore(bytes, { isRadio = false } = {}) {
   if (isRadio) return 75;
   if (!bytes || bytes <= 0) return 50;
   const mb = bytes / (1024 * 1024);
-  if (mb >= 1.5 && mb <= 18) return 95;
-  if (mb > 18 && mb <= 65) return 85;
-  if (mb >= 0.8 && mb < 1.5) return 70;
-  if (mb < 0.25) return 20;
+  if (mb >= 1.5 && mb <= 18) return 100;
+  if (mb > 18 && mb <= 65) return 92;
+  if (mb >= 0.8 && mb < 1.5) return 76;
+  if (mb < 0.25) return 15;
+  if (mb < 0.7) return 35;
   return 45;
 }
 
-export function rankAndDeduplicateTracks(tracks, query, { limit = 15 } = {}) {
-  const qTokens = tokenize(query);
+function formatQualityScore(track) {
+  const low = `${track.audioUrl || ''} ${track.contentType || ''}`.toLowerCase();
+  if (low.includes('.flac') || low.includes('audio/flac')) return 14;
+  if (low.includes('.wav') || low.includes('audio/wav') || low.includes('.alac')) return 11;
+  if (low.includes('.m4a') || low.includes('.aac') || low.includes('audio/mp4') || low.includes('audio/aac')) return 7;
+  if (low.includes('.mp3') || low.includes('audio/mpeg')) return 5;
+  if (low.includes('.ogg') || low.includes('.opus')) return 4;
+  return 0;
+}
+
+export function rankAndDeduplicateTracks(
+  tracks,
+  query,
+  {
+    limit = 15,
+    intent = 'song',
+    detectedArtist = '',
+    collabArtists = [],
+    detectedTitle = '',
+    detectedAlbum = '',
+    aliases = [],
+    titleAliases = [],
+    expandedTrackTitles = [],
+    requireRelevance = false,
+    allowPreviews = false,
+    allowCovers = false,
+  } = {},
+) {
   const byUrl = new Map();
-  for (const t of tracks) {
+  for (const rawTrack of tracks) {
+    const t = normalizeUploaderTrack(rawTrack, { userQuery: query, toSimplifiedFn: toSimplifiedCjk });
     const key = canonicalAudioUrl(t.audioUrl);
     if (!key || byUrl.has(key)) continue;
     byUrl.set(key, t);
   }
 
-  const scored = [...byUrl.values()].map((t) => {
-    const hay = foldLatinAndCleanConnectors(`${t.title} ${t.artist} ${t.album} ${t.genre}`).toLowerCase();
-    let rel = t.seedScore ? Math.min(40, Math.round(t.seedScore / 3)) : 0;
-    let hits = 0;
-    for (const tok of qTokens) {
-      if (hay.includes(tok)) {
-        hits++;
-        rel += 25;
-      }
-    }
-    if (qTokens.length >= 2 && hits === qTokens.length) rel += 40;
-    const sizeScore = fileSizeRankScore(t.fileSizeBytes, { isRadio: Boolean(t.isRadio) });
-    return { track: t, score: rel * 10 + sizeScore };
+  const entities = parseQueryEntities(query, intent === 'auto' ? 'song' : intent, {
+    toSimplifiedFn: toSimplifiedCjk,
   });
+  const ctx = {
+    query,
+    intent: intent === 'auto' ? 'song' : intent,
+    detectedArtist: detectedArtist || entities.detectedArtist,
+    artistSplitAmbiguous: entities.artistSplitAmbiguous,
+    collabArtists: collabArtists.length > 0 ? collabArtists : entities.collabArtists,
+    detectedTitle: detectedTitle || entities.detectedTitle,
+    detectedAlbum: detectedAlbum || entities.detectedAlbum,
+    aliases: [...new Set([...aliases, ...entities.artistAliases])],
+    titleAliases: [...new Set([...titleAliases, ...entities.titleAliases])],
+    expandedTrackTitles,
+    allowPreviews,
+    allowCovers,
+    toSimplifiedFn: toSimplifiedCjk,
+    isNonMusicFn: isNonMusicTrack,
+  };
+
+  const scored = [];
+  for (const t of byUrl.values()) {
+    const isRadio = Boolean(t.isRadio);
+    if (requireRelevance) {
+      const res = scoreTrackForIntent(t, ctx);
+      if (!res.accepted) continue;
+      scored.push({ track: t, score: res.score });
+    } else {
+      if (!isRadio && !allowPreviews) {
+        if (typeof t.durationMs === 'number' && t.durationMs > 0 && t.durationMs < 60000) continue;
+        if (typeof t.fileSizeBytes === 'number' && t.fileSizeBytes > 0 && t.fileSizeBytes < 650000) continue;
+      }
+      if (!isRadio && !allowCovers && isCoverOrDerivativeTrack(t, { userQuery: query })) {
+        continue;
+      }
+      const res = scoreTrackForIntent(t, { ...ctx, intent: isRadio ? 'radio' : ctx.intent });
+      const sizeScore = fileSizeRankScore(t.fileSizeBytes, { isRadio });
+      const fmtBonus = formatQualityScore(t);
+      scored.push({
+        track: t,
+        score: (res.accepted ? res.score : res.relevance * 4) + sizeScore + fmtBonus,
+      });
+    }
+  }
 
   scored.sort((a, b) => b.score - a.score);
 
@@ -1273,7 +2959,7 @@ export function rankAndDeduplicateTracks(tracks, query, { limit = 15 } = {}) {
   const primary = [];
   const duplicates = [];
   for (const s of scored) {
-    const songKey = `${cleanTrackTitle(s.track.title).toLowerCase()}|${String(s.track.artist ?? '').toLowerCase()}`;
+    const songKey = `${toSimplifiedCjk(cleanTrackTitle(s.track.title)).toLowerCase()}|${toSimplifiedCjk(String(s.track.artist ?? '')).toLowerCase()}`;
     if (seenSongs.has(songKey)) duplicates.push(s.track);
     else {
       seenSongs.add(songKey);
@@ -1291,17 +2977,77 @@ export async function discoverAndVerify({
   useSeed = true,
   seedOnly = false,
   trustSeed = false,
+  enableWebCrawl = true,
+  maxHops = 3,
+  seeds = [],
+  allowPreviews = false,
+  allowCovers = false,
   probeConcurrency = 6,
   skillRoot = DEFAULT_SKILL_ROOT,
   seedPath = null,
   fetchImpl = fetch,
 } = {}) {
   const trimmed = String(query ?? '').trim();
-  if (!trimmed) return { query: '', tracks: [], seedHits: 0, probedCount: 0, rejectedCount: 0 };
+  if (!trimmed) return { query: '', tracks: [], seedHits: 0, webCrawlPages: 0, probedCount: 0, rejectedCount: 0 };
 
   const effectiveIntent = intent === 'auto' ? 'song' : intent;
+  const entities = parseQueryEntities(trimmed, effectiveIntent, { toSimplifiedFn: toSimplifiedCjk });
   const searchQueries = [trimmed];
-  const discoveredAliases = [];
+  const pushQuery = (q, front = false) => {
+    const clean = String(q ?? '').trim();
+    if (!clean) return;
+    if (searchQueries.some((x) => x.toLowerCase() === clean.toLowerCase())) return;
+    if (front) searchQueries.splice(1, 0, clean);
+    else searchQueries.push(clean);
+  };
+
+  let detectedArtist = entities.detectedArtist;
+  const collabArtists = [...entities.collabArtists];
+  const detectedTitle = entities.detectedTitle;
+  let detectedAlbum = entities.detectedAlbum;
+  const discoveredAliases = [...entities.artistAliases];
+  const discoveredTitleAliases = [...entities.titleAliases];
+  const expandedTrackTitles = [];
+
+  const pushAlias = (a) => {
+    const clean = String(a ?? '').trim();
+    if (!clean || isKaraokeOrTributeMetadata(clean)) return;
+    if (!discoveredAliases.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+      discoveredAliases.push(clean);
+    }
+  };
+
+  // Prioritize Simplified CJK variant if query has Traditional CJK
+  const hasHanzi = /[\u4e00-\u9fff]/.test(trimmed);
+  const hasEastAsian = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(trimmed);
+  const simpTrimmed = hasHanzi ? toSimplifiedCjk(trimmed) : trimmed;
+  if (hasHanzi && simpTrimmed !== trimmed) pushQuery(simpTrimmed, true);
+
+  // Prioritize built-in cross-script aliases right at the FRONT of searchQueries!
+  if (effectiveIntent === 'artist') {
+    for (const a of entities.artistAliases.slice(0, 2)) pushQuery(a, true);
+    if (collabArtists.length >= 2) pushQuery(collabArtists[0], true);
+  } else if (effectiveIntent === 'song') {
+    const enArtist = entities.artistAliases.find((a) => /^[A-Za-z0-9\s.&'-]+$/.test(a));
+    const enTitle = entities.titleAliases.find((t) => /^[A-Za-z0-9\s.&'-]+$/.test(t));
+    if (enArtist && enTitle) {
+      pushQuery(`${enArtist} ${enTitle}`, true);
+      // Shorten multi-word artist aliases like "Seo Taiji and Boys" -> "Seo Taiji I Know"
+      const shortArt = enArtist.split(/\s+(?:and|&)\s+/i)[0]?.trim();
+      if (shortArt && shortArt !== enArtist && shortArt.length >= 3) {
+        pushQuery(`${shortArt} ${enTitle}`, true);
+      }
+    } else if (enArtist && detectedTitle) {
+      pushQuery(`${enArtist} ${detectedTitle}`, true);
+    }
+    if (collabArtists.length >= 2 && detectedTitle) {
+      pushQuery(`${collabArtists[0]} ${detectedTitle}`, true);
+    }
+  } else if (effectiveIntent === 'album') {
+    const enArtist = entities.artistAliases.find((a) => /^[A-Za-z0-9\s.&'-]+$/.test(a));
+    if (enArtist && detectedAlbum) pushQuery(`${enArtist} ${detectedAlbum}`, true);
+    if (enArtist) pushQuery(enArtist, true);
+  }
 
   if (!seedOnly) {
     if (effectiveIntent === 'lyrics') {
@@ -1311,53 +3057,127 @@ export async function discoverAndVerify({
         searchQueries.unshift(`${best.artistName} ${best.trackName}`.trim());
       }
     } else if (effectiveIntent === 'artist') {
-      const exp = await expandArtistItunes(trimmed, { limit: 6, fetchImpl });
-      for (const s of exp.songTitles.slice(0, 4)) searchQueries.push(`${trimmed} ${s}`);
+      const exp = await expandArtistItunes(trimmed, { limit: 8, fetchImpl });
       for (const a of exp.artistAliases.slice(0, 2)) {
-        discoveredAliases.push(a);
-        searchQueries.push(a);
+        pushAlias(a);
+        pushQuery(a, true);
+      }
+      for (const s of exp.songTitles.slice(0, 5)) {
+        expandedTrackTitles.push(s);
+        pushQuery(`${trimmed} ${s}`);
       }
     } else if (effectiveIntent === 'album') {
-      const exp = await expandAlbumItunes(trimmed, { limit: 6, fetchImpl });
-      for (const tr of exp.tracks.slice(0, 5)) searchQueries.push(`${tr.artist} ${tr.title}`.trim());
+      const exp = await expandAlbumItunes(trimmed, {
+        artistHint: detectedArtist,
+        albumHint: detectedAlbum,
+        limit: 10,
+        fetchImpl,
+      });
+      if (exp.albumArtist && !detectedArtist) detectedArtist = exp.albumArtist;
+      if (exp.albumName) detectedAlbum = exp.albumName;
+      if (exp.albumArtist) pushAlias(exp.albumArtist);
+      if (exp.tracks.length > 0) {
+        for (const tr of exp.tracks.slice(0, 6)) {
+          expandedTrackTitles.push(tr.title);
+          pushQuery(`${tr.artist || detectedArtist} ${tr.title}`.trim());
+        }
+      } else if (detectedArtist) {
+        // Ported from MZBox v1: when exact regional/compilation album isn't on iTunes,
+        // fall back to expanding the artist's representative catalog!
+        const artExp = await expandArtistItunes(detectedArtist, { limit: 8, fetchImpl });
+        for (const a of artExp.artistAliases.slice(0, 2)) pushAlias(a);
+        for (const s of artExp.songTitles.slice(0, 5)) {
+          expandedTrackTitles.push(s);
+          pushQuery(`${detectedArtist} ${s}`.trim());
+        }
+      }
     }
 
-    if (/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(trimmed)) {
+    const looksRomanizedKo =
+      !hasEastAsian &&
+      /^[A-Z][a-z]{1,12}\s+[A-Z][a-z]{1,12}-[a-z]{1,12}/.test(trimmed);
+    if (hasEastAsian || looksRomanizedKo) {
       const aliases = await resolveCrossScriptAliases(trimmed, {
         isArtist: effectiveIntent === 'artist',
         fetchImpl,
       });
-      for (const a of aliases.slice(0, 2)) {
-        discoveredAliases.push(a);
-        if (!searchQueries.includes(a)) searchQueries.push(a);
+      for (const a of aliases.slice(0, 3)) {
+        if (effectiveIntent === 'artist') {
+          pushAlias(a);
+          pushQuery(a, true);
+        } else if (effectiveIntent === 'song') {
+          // Only push FULL song queries (never bare artist names!) into song searchQueries
+          const aToks = tokenize(a);
+          const isArtistOnly = discoveredAliases.some((da) => da.toLowerCase() === a.toLowerCase()) ||
+            (detectedArtist && a.toLowerCase() === detectedArtist.toLowerCase());
+          if (!isArtistOnly && aToks.length >= 2) {
+            pushAlias(a);
+            pushQuery(a, true);
+          }
+        } else {
+          pushAlias(a);
+        }
+      }
+      // For romanized Korean songs (e.g. "Jo Sung-mo Let me love"), resolve native Korean artist alias for Archive/Seed scoring
+      if (looksRomanizedKo && detectedArtist) {
+        const koArtistAliases = await resolveWikipediaNativeAlias(detectedArtist, { fetchImpl });
+        for (const ka of koArtistAliases) pushAlias(ka);
       }
     }
   }
 
-  // Stage A: Fast local gzipped Seed Catalog lookup (<30ms)
+  const rankOpts = {
+    intent: effectiveIntent,
+    detectedArtist,
+    artistSplitAmbiguous: entities.artistSplitAmbiguous,
+    collabArtists,
+    detectedTitle,
+    detectedAlbum,
+    aliases: discoveredAliases,
+    titleAliases: discoveredTitleAliases,
+    expandedTrackTitles,
+    requireRelevance: effectiveIntent !== 'radio' && effectiveIntent !== 'genre',
+    allowPreviews,
+    allowCovers,
+  };
+
+  // Stage A: Fast local gzipped Seed Catalog lookup (<30ms, intent & album-tracklist aware!)
   const seedMatches = (useSeed && effectiveIntent !== 'radio')
     ? await searchSeedCatalog(searchQueries[0], {
-        intent: effectiveIntent,
-        limit: Math.max(limit, 16),
-        aliases: discoveredAliases,
+        ...rankOpts,
+        limit: Math.max(limit * 2, 20),
         skillRoot,
         seedPath,
       })
     : [];
 
-  // Stage B: Live open public audio APIs (skipped when --seed-only or seed already fully satisfies --trust-seed)
+  // Stage B: Live open public audio APIs (skip live fan-out if seed already has plenty of high-precision hits & trustSeed,
+  // and keep Archive.org concurrency polite to avoid per-IP rate limiting!)
   let liveCandidates = [];
   const skipLive = seedOnly || (trustSeed && seedMatches.length >= limit);
   if (!skipLive) {
+    // Limit live open-API sub-queries to 3-4 highest-value queries (primary + EN/Romanized alias + top expanded)
+    const maxLiveQ = seedMatches.length >= Math.min(limit, 6) ? 2 : (effectiveIntent === 'album' || effectiveIntent === 'artist' ? 4 : 3);
+    const liveQueries = searchQueries.slice(0, maxLiveQ);
     const candidateBatches = await Promise.all(
-      searchQueries.slice(0, 4).map(async (q, idx) => {
+      liveQueries.map(async (q, idx) => {
         if (effectiveIntent === 'radio') {
           return searchRadioBrowser(q, { limit: Math.max(limit, 10), byTag: false, fetchImpl });
         }
+        const isPureHanzi = /^[\u4e00-\u9fff\s]+$/.test(q.trim());
         const calls = [
-          searchInternetArchive(q, { limit: idx === 0 ? 8 : 4, maxTracksPerItem: 3, fetchImpl }),
-          searchAudius(q, { limit: idx === 0 ? 10 : 5, fetchImpl }),
-          searchHearThis(q, { limit: idx === 0 ? 8 : 4, fetchImpl }),
+          searchInternetArchive(q, {
+            limit: idx <= 1 ? 9 : 4,
+            maxTracksPerItem: 5,
+            enableDiscographyFallback: idx === 0,
+            detectedArtist,
+            detectedTitle: effectiveIntent === 'song' ? detectedTitle : '',
+            artistAliases: discoveredAliases,
+            titleAliases: discoveredTitleAliases,
+            fetchImpl,
+          }),
+          ...(!isPureHanzi ? [searchAudius(q, { limit: idx === 0 ? 10 : 5, fetchImpl })] : []),
+          ...(!isPureHanzi ? [searchHearThis(q, { limit: idx === 0 ? 8 : 4, fetchImpl })] : []),
         ];
         if (idx === 0) {
           calls.push(searchWikimedia(q, { limit: 5, fetchImpl }));
@@ -1372,15 +3192,108 @@ export async function discoverAndVerify({
     liveCandidates = candidateBatches.flat();
   }
 
-  const preRanked = rankAndDeduplicateTracks([...seedMatches, ...liveCandidates], searchQueries[0], {
+  const relevantSoFar = rankAndDeduplicateTracks([...seedMatches, ...liveCandidates], searchQueries[0], {
+    ...rankOpts,
     limit: Math.max(limit * 2, 24),
   });
+
+  // Stage C: Multi-Hop Web Audio Crawler + MusicTrove CN (ported from MZBox v1)
+  let crawledCandidates = [];
+  let webCrawlPages = 0;
+  const shouldCrawl =
+    !skipLive &&
+    enableWebCrawl &&
+    effectiveIntent !== 'radio' &&
+    (seeds.length > 0 || relevantSoFar.length < Math.min(limit, 5));
+  if (shouldCrawl) {
+    let effectiveSeeds = [...seeds];
+    if (effectiveSeeds.length === 0) {
+      // Fan out seed discovery across primary query, cross-script alias, top expanded song, and MusicTrove CN!
+      const crawlSeedQueries = [];
+      for (const sq of searchQueries) {
+        if (crawlSeedQueries.length >= 3) break;
+        if (!crawlSeedQueries.includes(sq)) crawlSeedQueries.push(sq);
+      }
+      // For artist queries with expanded top songs (e.g. B.B.クィーンズ -> おどるポンポコリン),
+      // ensure at least one top-song query is crawled!
+      if (effectiveIntent === 'artist' && expandedTrackTitles.length > 0) {
+        const cleanTopSong = expandedTrackTitles
+          .map((t) => t.replace(/[～〜].*$/, '').trim())
+          .find((t) => t.length >= 2);
+        const enArt = discoveredAliases.find((a) => /^[A-Za-z0-9\s.&'-]+$/.test(a));
+        if (cleanTopSong) {
+          const topSongQ = `${enArt || trimmed} ${cleanTopSong}`.trim();
+          if (!crawlSeedQueries.includes(topSongQ)) {
+            crawlSeedQueries.splice(Math.min(2, crawlSeedQueries.length), 0, topSongQ);
+          }
+        }
+      }
+      const mtQuery = effectiveIntent === 'album' && detectedArtist
+        ? detectedArtist
+        : trimmed;
+      const [mtSeeds, ...webSeedBatches] = await Promise.all([
+        searchMusicTroveCn(mtQuery, {
+          limit: 6,
+          strictSongMatch: effectiveIntent === 'song',
+          fetchImpl,
+        }),
+        ...crawlSeedQueries.map((sq, idx) =>
+          searchWebAudioSeeds(sq, {
+            maxSeeds: idx === 0 ? 10 : 6,
+            useBrowserFallback: idx === 0,
+            fetchImpl,
+          }),
+        ),
+      ]);
+
+      // Interleave MusicTrove CN + web seeds so crawler explores diverse high-value pages first
+      const seenSeedUrls = new Set();
+      const pushSeed = (s) => {
+        const u = typeof s === 'string' ? s : s?.url;
+        if (!u || seenSeedUrls.has(u)) return;
+        seenSeedUrls.add(u);
+        effectiveSeeds.push(s);
+      };
+      for (const s of mtSeeds) pushSeed(s);
+      const maxBatchLen = Math.max(0, ...webSeedBatches.map((b) => b.length));
+      for (let r = 0; r < maxBatchLen && effectiveSeeds.length < 18; r++) {
+        for (const b of webSeedBatches) {
+          if (r < b.length) pushSeed(b[r]);
+        }
+      }
+    }
+
+    if (effectiveSeeds.length > 0) {
+      const crawlQuery = [searchQueries[0], ...discoveredAliases.slice(0, 2), ...expandedTrackTitles.slice(0, 3)]
+        .filter(Boolean)
+        .join(' ');
+      const crawled = await crawlWebAudioPages({
+        query: crawlQuery,
+        seeds: effectiveSeeds,
+        maxHops,
+        maxPages: 18,
+        fetchImpl,
+      });
+      crawledCandidates = crawled.candidates;
+      webCrawlPages = crawled.pagesCrawled;
+    }
+  }
+
+  const preRanked = rankAndDeduplicateTracks(
+    [...seedMatches, ...crawledCandidates, ...liveCandidates],
+    searchQueries[0],
+    {
+      ...rankOpts,
+      limit: Math.max(limit * 2, 24),
+    },
+  );
 
   if (!probe) {
     return {
       query: trimmed,
       expandedQueries: searchQueries,
       seedHits: seedMatches.length,
+      webCrawlPages,
       tracks: preRanked.slice(0, limit),
       probedCount: 0,
       rejectedCount: 0,
@@ -1421,11 +3334,15 @@ export async function discoverAndVerify({
     });
   }
 
-  const finalTracks = rankAndDeduplicateTracks(verified, searchQueries[0], { limit });
+  const finalTracks = rankAndDeduplicateTracks(verified, searchQueries[0], {
+    ...rankOpts,
+    limit,
+  });
   return {
     query: trimmed,
     expandedQueries: searchQueries,
     seedHits: seedMatches.length,
+    webCrawlPages,
     tracks: finalTracks,
     probedCount,
     rejectedCount,
@@ -1659,6 +3576,297 @@ export async function processInboxOnce(sharedRoot, { fetchImpl = fetch, skillRoo
   return processed;
 }
 
+/** Resolves saved/auto-detected WebDAV config and derives `<sharedRoot>/{inbox,outbox,playlists}`. */
+async function resolveWebdavMailboxConfig({ configPath = DEFAULT_CONFIG_PATH, explicit = {}, fetchImpl = fetch } = {}) {
+  const cfg = await resolveEffectiveCloudConfig({ explicit, configPath, fetchImpl });
+  if (cfg.provider !== 'webdav' || !cfg.baseUrl) {
+    throw new Error('WebDAV cloud config is required for cloud inbox/outbox operations (run `detect` or `configure`)');
+  }
+  const sharedRoot = deriveWebdavSharedRoot(cfg.remoteFolder || 'playlists');
+  const joinFolder = (sub) => (sharedRoot ? `${sharedRoot}/${sub}` : sub);
+  return {
+    cfg,
+    sharedRoot,
+    inboxFolder: joinFolder('inbox'),
+    outboxFolder: joinFolder('outbox'),
+    playlistsFolder: joinFolder('playlists'),
+  };
+}
+
+/** Lists pending async tasks in WebDAV `<sharedRoot>/inbox/` (skipping already-done outbox items by default). */
+export async function listWebdavInboxOnce({
+  configPath = DEFAULT_CONFIG_PATH,
+  explicit = {},
+  requestId = '',
+  includeDone = false,
+  fetchImpl = fetch,
+} = {}) {
+  const { cfg, sharedRoot, inboxFolder, outboxFolder } = await resolveWebdavMailboxConfig({
+    configPath,
+    explicit,
+    fetchImpl,
+  });
+  const authOpts = { baseUrl: cfg.baseUrl, user: cfg.user, pass: cfg.pass, bearerToken: cfg.bearerToken, fetchImpl };
+  const [inboxEntries, outboxEntries] = await Promise.all([
+    listWebdavFolder({ ...authOpts, remoteFolder: inboxFolder }),
+    listWebdavFolder({ ...authOpts, remoteFolder: outboxFolder }),
+  ]);
+
+  const doneIds = new Set();
+  for (const oe of outboxEntries) {
+    if (oe.isFolder || !oe.name.endsWith('.json')) continue;
+    try {
+      const raw = await readWebdavText({ ...authOpts, remoteFolder: outboxFolder, remoteFilename: oe.name });
+      if (!raw) continue;
+      const rec = JSON.parse(raw);
+      if (rec?.status === 'done') {
+        doneIds.add(String(rec.requestId || oe.name.replace(/\.json$/i, '')));
+      }
+    } catch { /* ignore */ }
+  }
+
+  const tasks = [];
+  for (const ie of inboxEntries) {
+    if (ie.isFolder || !ie.name.endsWith('.json')) continue;
+    try {
+      const raw = await readWebdavText({ ...authOpts, remoteFolder: inboxFolder, remoteFilename: ie.name });
+      if (!raw) continue;
+      const task = JSON.parse(raw);
+      const id = String(task.requestId || ie.name.replace(/\.json$/i, ''));
+      if (requestId && id !== requestId) continue;
+      if (!includeDone && doneIds.has(id)) continue;
+      tasks.push({ ...task, _filename: ie.name, _alreadyDone: doneIds.has(id) });
+    } catch { /* ignore */ }
+  }
+
+  return {
+    cloudRoot: `/${sharedRoot}`,
+    pendingCount: tasks.length,
+    tasks,
+  };
+}
+
+/** Writes an async task receipt JSON to WebDAV `<sharedRoot>/outbox/<requestId>.json`. */
+export async function writeWebdavOutboxReceipt({
+  requestId,
+  status = 'done',
+  playlistPath = '',
+  trackCount = 0,
+  message = '',
+  protocol = 'mzbox.agent.task.v1',
+  configPath = DEFAULT_CONFIG_PATH,
+  explicit = {},
+  fetchImpl = fetch,
+} = {}) {
+  const cleanId = String(requestId || '').replace(/[^A-Za-z0-9_.-]/g, '');
+  if (!cleanId) throw new Error('write-outbox requires --request-id <id>');
+  const { cfg, outboxFolder } = await resolveWebdavMailboxConfig({ configPath, explicit, fetchImpl });
+  const receipt = {
+    protocol,
+    requestId: cleanId,
+    status,
+    updatedAt: new Date().toISOString(),
+    ...(playlistPath ? { playlistPath } : {}),
+    trackCount: Number(trackCount || 0),
+    message,
+  };
+  const upload = await uploadWebdav({
+    baseUrl: cfg.baseUrl,
+    remoteFolder: outboxFolder,
+    remoteFilename: `${cleanId}.json`,
+    content: `${JSON.stringify(receipt, null, 2)}\n`,
+    contentType: 'application/json; charset=utf-8',
+    preserveExtension: true,
+    user: cfg.user,
+    pass: cfg.pass,
+    bearerToken: cfg.bearerToken,
+    fetchImpl,
+  });
+  return { ok: true, remotePath: upload.remotePath, receipt };
+}
+
+/** Extracts structured search queries from a task's `songs[]`, `query`, or `《...》` prompt titles without any LLM. */
+export function extractStructuredQueriesFromTask(req) {
+  const explicitSongs = Array.isArray(req?.songs)
+    ? req.songs.map((s) => String(s || '').trim()).filter(Boolean)
+    : [];
+  if (explicitSongs.length > 0) return explicitSongs.slice(0, 15);
+
+  const explicitQuery = String(req?.query || '').trim();
+  const prompt = String(req?.prompt || '').trim();
+  if (explicitQuery) return [explicitQuery];
+  if (!prompt) return [];
+
+  // Extract artist hint from 「李圣杰」, 歌手李圣杰, or 整理/生成/找 李圣杰（Sam Lee）的...
+  const artistMatch =
+    /[「『]([^「」『』]{2,20})[」』]/.exec(prompt) ||
+    /(?:歌手|组合|乐队|艺人)\s*[:：]?\s*([\u4e00-\u9fffA-Za-z0-9\s]{2,20}?)(?=[（(的，,。\n]|$)/.exec(prompt) ||
+    /(?:整理|生成|搜索|查找|找)\s*(?:华语|港台|欧美|日本|韩国)?(?:歌手|组合|乐队|艺人)?\s*([\u4e00-\u9fff]{2,8})(?=[（(的\s，,。]|$)/.exec(prompt);
+  const artistHint = artistMatch?.[1]?.trim() || '';
+  const bracketTitles = [...prompt.matchAll(/《([^《》]{1,40})》/g)]
+    .map((m) => m[1].trim())
+    .filter((t, i, arr) => t && arr.indexOf(t) === i);
+  if (bracketTitles.length >= 2) {
+    return bracketTitles
+      .slice(0, 10)
+      .map((t) => (artistHint ? `${artistHint} ${t}` : t));
+  }
+  if (artistHint && bracketTitles.length === 1) {
+    return [`${artistHint} ${bracketTitles[0]}`];
+  }
+  if (artistHint) return [artistHint];
+  return [prompt.split(/\r?\n/)[0].slice(0, 80)];
+}
+
+/** Polls WebDAV `<sharedRoot>/inbox/` once, builds verified playlists, uploads to `playlists/`, and writes `outbox/` receipts. */
+export async function processWebdavInboxOnce({
+  configPath = DEFAULT_CONFIG_PATH,
+  explicit = {},
+  requestId = '',
+  fetchImpl = fetch,
+  skillRoot = DEFAULT_SKILL_ROOT,
+} = {}) {
+  const { cfg, playlistsFolder } = await resolveWebdavMailboxConfig({ configPath, explicit, fetchImpl });
+  const listing = await listWebdavInboxOnce({
+    configPath,
+    explicit,
+    requestId,
+    includeDone: Boolean(requestId),
+    fetchImpl,
+  });
+  const processed = [];
+
+  for (const req of listing.tasks) {
+    const id = String(req.requestId || req._filename.replace(/\.json$/i, ''));
+    const protocol = req.protocol || 'mzbox.agent.task.v1';
+    try {
+      const queries = extractStructuredQueriesFromTask(req);
+      if (queries.length === 0) throw new Error('Request missing query/prompt');
+      const limit = Math.min(50, Math.max(1, Number(req.limit ?? 12)));
+      const intent = ['song', 'artist', 'album', 'genre', 'lyrics', 'radio'].includes(req.intent)
+        ? req.intent
+        : (queries.length > 1 ? 'song' : 'auto');
+
+      let mergedTracks = [];
+      if (queries.length === 1) {
+        const result = await discoverAndVerify({
+          query: queries[0],
+          intent,
+          limit,
+          probe: true,
+          useSeed: req.useSeed !== false,
+          enableWebCrawl: true,
+          skillRoot,
+          fetchImpl,
+        });
+        mergedTracks = result.tracks;
+      } else {
+        const perSongLimit = Math.max(1, Math.ceil(limit / queries.length));
+        const batches = await mapConcurrent(queries.slice(0, 12), 2, async (q) => {
+          const r = await discoverAndVerify({
+            query: q,
+            intent: 'song',
+            limit: perSongLimit,
+            probe: true,
+            useSeed: req.useSeed !== false,
+            enableWebCrawl: true,
+            skillRoot,
+            fetchImpl,
+          });
+          return r.tracks;
+        });
+        mergedTracks = rankAndDeduplicateTracks(batches.flat(), queries.join(' '), {
+          limit,
+          requireRelevance: false,
+        });
+      }
+
+      if (mergedTracks.length === 0) {
+        let savedSearch = {};
+        try {
+          savedSearch = (await loadCloudConfig(configPath))?.search || {};
+        } catch { /* ignore */ }
+        const hasSearchEngine = Boolean(
+          process.env.SEARXNG_URL ||
+          process.env.TAVILY_API_KEY ||
+          process.env.SERPER_API_KEY ||
+          process.env.BRAVE_API_KEY ||
+          savedSearch.searxngUrl ||
+          savedSearch.tavilyApiKey ||
+          savedSearch.serperApiKey ||
+          savedSearch.braveApiKey,
+        );
+        const rec = await writeWebdavOutboxReceipt({
+          requestId: id,
+          status: 'blocked',
+          trackCount: 0,
+          protocol,
+          message: hasSearchEngine
+            ? `独立 CLI 已通过搜索源 + 种子库 + 公开音频目录检索 ${queries.length} 组关键词（${queries.join(' / ')}），抓取页面仅包含网盘分享帖、商业流媒体网页或铃声短片，未找到通过完整度与可播放性验证的直连音频流。`
+            : `独立 CLI 已检索 ${queries.length} 组关键词（种子库 + 公开音频目录 + 多跳网页抓取），未找到通过完整度与可播放性验证的音频流；可运行 open-audio-playlist setup 自动部署搜索源。`,
+          configPath,
+          explicit,
+          fetchImpl,
+        });
+        processed.push(rec.receipt);
+        continue;
+      }
+
+      const suggested = req.output?.suggestedFilename || `${slugify(queries[0])}.mzlist.m3u8`;
+      const safeFilename = sanitizeFilename(suggested);
+      const isMzboxFormat = protocol === 'mzbox.agent.task.v1' || safeFilename.endsWith('.mzlist.m3u8');
+      const m3u = formatM3u8({
+        name: String(req.name || queries[0] || req.prompt).trim().slice(0, 48),
+        description: req.prompt || '',
+        tracks: mergedTracks,
+        profile: isMzboxFormat || req.output?.profile === 'extended' ? 'extended' : 'standard',
+        playlistHeader: isMzboxFormat ? '#MZBOX-PLAYLIST:1' : (req.output?.playlistHeader || ''),
+        playlistMetaPrefix: isMzboxFormat ? '#MZBOX-META:' : (req.output?.playlistMetaPrefix || '#EXT-PLAYLIST-META:'),
+        trackMetaPrefix: isMzboxFormat ? '#EXT-MZBOX:' : (req.output?.trackMetaPrefix || '#EXT-AUDIO-META:'),
+      });
+
+      await uploadWebdav({
+        baseUrl: cfg.baseUrl,
+        remoteFolder: playlistsFolder,
+        remoteFilename: safeFilename,
+        content: m3u,
+        user: cfg.user,
+        pass: cfg.pass,
+        bearerToken: cfg.bearerToken,
+        fetchImpl,
+      });
+
+      const playlistRef = isMzboxFormat ? `/MZBox/playlists/${safeFilename}` : `playlists/${safeFilename}`;
+      const rec = await writeWebdavOutboxReceipt({
+        requestId: id,
+        status: 'done',
+        playlistPath: playlistRef,
+        trackCount: mergedTracks.length,
+        protocol,
+        message: `独立 CLI 已验证并生成 ${mergedTracks.length} 首完整版可播曲目，已写入 ${playlistRef}`,
+        configPath,
+        explicit,
+        fetchImpl,
+      });
+      processed.push(rec.receipt);
+    } catch (err) {
+      const rec = await writeWebdavOutboxReceipt({
+        requestId: id,
+        status: 'error',
+        trackCount: 0,
+        protocol,
+        message: String(err?.message || err),
+        configPath,
+        explicit,
+        fetchImpl,
+      });
+      processed.push(rec.receipt);
+    }
+  }
+
+  return processed;
+}
+
 // ---------------------------------------------------------------------------
 // CLI Argument Parser & Entrypoint
 // ---------------------------------------------------------------------------
@@ -1706,19 +3914,79 @@ async function main() {
     console.log(`Usage: audio_playlist_cli.mjs <command> [options]
 
 Commands:
-  search        --query <q> [--intent song|artist|album|genre|lyrics|radio] [--limit 12] [--seed-only] [--no-seed] [--trust-seed] [--no-probe]
+  setup         One-step automated setup: deploy & start local SearXNG (127.0.0.1:18888) + save search config + verify cloud drives
+  searxng       <install|start|stop|status> [--port 18888] Manage local SearXNG search engine container
+  search        --query <q> [--intent song|artist|album|genre|lyrics|radio] [--limit 12] [--max-hops 3] [--no-web-crawl] [--seed-only] [--no-seed] [--trust-seed] [--no-probe]
+  crawl         --query <q> [--seed <url>] [--seeds-file <json>] [--max-hops 3] [--limit 8]
   seed-stats    [--sample <prompt>] [--limit 10]
   probe         <url1> [url2 ...]
-  build         --query <q> [--out <file.m3u8>] [--upload] [--provider ...] [--folder ...] [--name <title>] [--intent ...] [--limit 12] [--profile standard|extended] [--seed-only] [--trust-seed]
+  build         --query <q> [--out <file.m3u8>] [--upload] [--provider ...] [--folder ...] [--name <title>] [--intent ...] [--limit 12] [--max-hops 3] [--no-web-crawl] [--profile standard|extended] [--seed-only] [--trust-seed]
   audit         --in <in.m3u8> [--out <out.m3u8>]
   detect        Auto-discover local cloud sync folders, OpenList/AList, rclone remotes, env vars & saved config
   configure     --provider <webdav|baidu|dropbox|quark|onedrive|local-sync|rclone> [--preset jianguoyun|openlist|koofr|infinicloud] [--url ...] [--user ...] [--pass ...] [--token ...] [--cookie ...] [--sync-dir ...] [--remote ...] [--folder ...]
   upload        --file <local.m3u8> [--remote-name <name.m3u8>] [--provider ...] [--preset ...] [--folder ...]
-  watch         --dir <shared-root> [--once] [--interval 5000]
+  inbox         [--request-id <id>] [--include-done] List pending tasks in configured WebDAV /inbox/
+  write-outbox  --request-id <id> --status <done|blocked|error> [--playlist-path ...] [--track-count N] [--message ...]
+  watch         (--dir <shared-root> | --cloud) [--once] [--interval 5000]
   version       Show local skill & seed catalog versions
   check-update  [--force] Check GitHub for newer skill or seed catalog versions
   update        [--seed-only] [--check-only] Download & verify latest skill/seed files`);
     process.exit(0);
+  }
+
+  if (cmd === 'setup') {
+    const port = Number(args.port || DEFAULT_SEARXNG_PORT);
+    const searxng = await ensureSearchBackendWithFallback({
+      port,
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+      proxyUrl: args.proxy || '',
+      allowDocker: !args['no-docker'],
+      allowPythonInstall: !args['no-python'],
+      allowPublicPool: !args['no-public-pool'],
+    });
+    const cloud = await detectCloudTargets({
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+    });
+    console.log(JSON.stringify({
+      ok: searxng.ok,
+      tier: searxng.tier,
+      searxng,
+      cloudRecommended: cloud.recommended || null,
+    }, null, 2));
+    return;
+  }
+
+  if (cmd === 'searxng') {
+    const action = (args._[0] || 'status').toLowerCase();
+    const port = Number(args.port || DEFAULT_SEARXNG_PORT);
+    if (action === 'install' || action === 'start') {
+      const res = await ensureSearchBackendWithFallback({
+        port,
+        configPath: args.config || DEFAULT_CONFIG_PATH,
+        proxyUrl: args.proxy || '',
+        allowDocker: !args['no-docker'],
+        allowPythonInstall: !args['no-python'],
+        allowPublicPool: !args['no-public-pool'],
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+    if (action === 'probe-public') {
+      const list = await discoverPublicSearxngInstances({ limit: Number(args.limit || 5) });
+      console.log(JSON.stringify({ count: list.length, instances: list }, null, 2));
+      return;
+    }
+    if (action === 'stop') {
+      const res = await stopLocalSearxng();
+      console.log(JSON.stringify(res, null, 2));
+      return;
+    }
+    const res = await getLocalSearxngStatus({
+      port,
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
   }
 
   if (cmd === 'detect') {
@@ -1812,10 +4080,58 @@ Commands:
         useSeed: !args['no-seed'],
         seedOnly: Boolean(args['seed-only']),
         trustSeed: Boolean(args['trust-seed']),
+        enableWebCrawl: !args['no-web-crawl'],
+        maxHops: Number(args['max-hops'] || 3),
+        allowPreviews: Boolean(args['allow-previews']),
       }),
       maybeUpdateNotice(Boolean(args['no-update-check'])),
     ]);
     console.log(JSON.stringify({ ...res, ...(updateNotice ? { updateNotice } : {}) }, null, 2));
+    return;
+  }
+
+  if (cmd === 'crawl') {
+    const query = args.query || args._.join(' ');
+    const seeds = [];
+    if (args.seed) seeds.push(String(args.seed));
+    if (args['seeds-file']) {
+      const rawSeeds = JSON.parse(await fs.readFile(String(args['seeds-file']), 'utf8'));
+      if (Array.isArray(rawSeeds)) seeds.push(...rawSeeds);
+    }
+    const effectiveSeeds = seeds.length > 0
+      ? seeds
+      : await searchWebAudioSeeds(query, { maxSeeds: 12 });
+    const crawled = await crawlWebAudioPages({
+      query,
+      seeds: effectiveSeeds,
+      maxHops: Number(args['max-hops'] || 3),
+      maxPages: Number(args['max-pages'] || 16),
+    });
+    const probeResults = await mapConcurrent(crawled.candidates, 6, async (track) => {
+      const res = await probeStream(track.audioUrl, { referer: track.sourcePageUrl });
+      return { track, res };
+    });
+    const verified = probeResults
+      .filter((x) => x.res.playable)
+      .map((x) => ({
+        ...x.track,
+        verifiedPlayable: true,
+        contentType: x.res.contentType || 'audio/mpeg',
+        fileSizeBytes: x.track.fileSizeBytes ?? x.res.contentLength ?? null,
+      }));
+    const ranked = rankAndDeduplicateTracks(verified, query, {
+      limit: Number(args.limit || 8),
+      requireRelevance: false,
+      allowPreviews: Boolean(args['allow-previews']),
+    });
+    console.log(JSON.stringify({
+      query,
+      seedCount: effectiveSeeds.length,
+      pagesCrawled: crawled.pagesCrawled,
+      rawCandidates: crawled.candidates.length,
+      trackCount: ranked.length,
+      tracks: ranked,
+    }, null, 2));
     return;
   }
 
@@ -1842,6 +4158,9 @@ Commands:
         useSeed: !args['no-seed'],
         seedOnly: Boolean(args['seed-only']),
         trustSeed: Boolean(args['trust-seed']),
+        enableWebCrawl: !args['no-web-crawl'],
+        maxHops: Number(args['max-hops'] || 3),
+        allowPreviews: Boolean(args['allow-previews']),
       }),
       maybeUpdateNotice(Boolean(args['no-update-check'])),
     ]);
@@ -1943,9 +4262,52 @@ Commands:
     return;
   }
 
+  if (cmd === 'inbox') {
+    const res = await listWebdavInboxOnce({
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+      requestId: args['request-id'] || '',
+      includeDone: Boolean(args['include-done']),
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (cmd === 'write-outbox') {
+    const res = await writeWebdavOutboxReceipt({
+      requestId: args['request-id'] || args._[0] || '',
+      status: args.status || 'done',
+      playlistPath: args['playlist-path'] || '',
+      trackCount: Number(args['track-count'] || 0),
+      message: args.message || '',
+      protocol: args.protocol || 'mzbox.agent.task.v1',
+      configPath: args.config || DEFAULT_CONFIG_PATH,
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
   if (cmd === 'watch') {
+    if (args.cloud) {
+      if (args.once) {
+        const res = await processWebdavInboxOnce({
+          configPath: args.config || DEFAULT_CONFIG_PATH,
+          requestId: args['request-id'] || '',
+        });
+        console.log(JSON.stringify(res, null, 2));
+        return;
+      }
+      const intervalMs = Math.max(2000, Number(args.interval || 5000));
+      console.error(`Watching WebDAV /inbox/ every ${intervalMs}ms...`);
+      for (;;) {
+        const res = await processWebdavInboxOnce({
+          configPath: args.config || DEFAULT_CONFIG_PATH,
+        });
+        if (res.length > 0) console.log(JSON.stringify(res));
+        await new Promise((r) => setTimeout(r, intervalMs));
+      }
+    }
     const dir = args.dir || args._[0];
-    if (!dir) throw new Error('watch requires --dir <shared-root>');
+    if (!dir) throw new Error('watch requires --dir <shared-root> or --cloud');
     if (args.once) {
       const res = await processInboxOnce(dir);
       console.log(JSON.stringify(res, null, 2));
@@ -1963,7 +4325,14 @@ Commands:
   throw new Error(`Unknown command: ${cmd}`);
 }
 
-const isEntrypoint = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+let isEntrypoint = false;
+if (process.argv[1]) {
+  try {
+    isEntrypoint = fsSync.realpathSync(process.argv[1]) === fsSync.realpathSync(__filename);
+  } catch {
+    isEntrypoint = path.resolve(process.argv[1]) === __filename;
+  }
+}
 if (isEntrypoint) {
   // Automatically honor HTTP_PROXY / HTTPS_PROXY in Node's built-in fetch (Node 24+)
   const hasEnvProxy = Boolean(
@@ -1971,7 +4340,7 @@ if (isEntrypoint) {
   );
   if (hasEnvProxy && process.env.NODE_USE_ENV_PROXY !== '1' && !process.execArgv.includes('--use-env-proxy') && !process.env._OAPS_PROXY_REEXEC) {
     const existingNoProxy = process.env.NO_PROXY || process.env.no_proxy || '';
-    const loopbackDefaults = '127.0.0.1,localhost,::1';
+    const loopbackDefaults = '127.0.0.1,localhost,::1,www.so.com,so.com,www.musictrove.cn,musictrove.cn';
     const mergedNoProxy = existingNoProxy
       ? `${existingNoProxy},${loopbackDefaults}`
       : loopbackDefaults;

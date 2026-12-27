@@ -6,6 +6,26 @@ Works out of the box with **Claude Code**, **Codex**, **Antigravity**, **Cursor*
 
 ---
 
+## ⚠️ Known Limitations & Recommended Upgrade: [`open-audio-finder`](https://github.com/happyhappigdada/open-audio-finder)
+
+To be completely transparent about this project's structural trade-offs: **`open-audio-playlist-skill` is intentionally constrained by its zero-dependency Node.js Agent Skill architecture**, which creates real ceiling limits on web audio recall:
+
+1. **Plain Node.js `fetch` TLS/HTTP2 fingerprints**: Without native TLS-impersonating HTTP clients, many public music catalogs and web search endpoints rate-limit, degrade, or reset connections compared to real browser fingerprints.
+2. **Static HTML parsing only (no dynamic audio sniffer)**: Zero-dependency Node.js crawling cannot render modern JS music players or intercept live `audio/*` XHR/Fetch streams loaded at runtime.
+3. **Single-song & East-Asian (especially J-Pop) recall ceiling**: Although the `search_intelligence.mjs` upgrade improved our 1980–2025 5-region benchmark accuracy from 43.4% to ~85.5% (merged), niche single-song queries still rely heavily on running a local Docker SearXNG instance or BYOK search APIs.
+
+### 👉 Recommended Alternative: [`open-audio-finder`](https://github.com/happyhappigdada/open-audio-finder)
+
+If your primary goal is **maximum audio search recall and zero-friction standalone CLI usage**, we strongly recommend switching to our dedicated Python successor: **[`happyhappigdada/open-audio-finder`](https://github.com/happyhappigdada/open-audio-finder)**.
+
+- **Higher recall out of the box**: Ports all multi-script search intelligence & strict anti-cover/anti-artist-mismatch scoring to **Python + Scrapling** (Chrome TLS/HTTP2 impersonation, direct public catalog connectors, plus optional persistent Playwright dynamic audio sniffing) — achieving **88.2% (67/76) single-pass accuracy** on the 1980–2025 5-region benchmark (US 100%, KR 93.3%, LATAM 93.3%, Artist 96%, Album 96%, zero cover/wrong-artist false positives).
+- **One-click cross-platform installers** for macOS, Linux, and Windows (no manual Python setup required).
+- **Built-in self-update & versioned Seed Catalog management**: `open-audio-finder update` and `open-audio-finder seed update`.
+
+> **When to stay on `open-audio-playlist-skill`**: Keep using this repo if you specifically need a zero-dependency Node.js `SKILL.md` skill drop-in or its built-in 7-provider cloud drive auto-upload / `/inbox/` mailbox watcher. For stronger audio discovery, use **[open-audio-finder](https://github.com/happyhappigdada/open-audio-finder)**.
+
+---
+
 ## Features
 
 - **Standard `SKILL.md` + Zero-Dependency CLI**: Works both declaratively (pure Markdown instructions) and at full speed via `scripts/audio_playlist_cli.mjs`.
@@ -21,7 +41,30 @@ Works out of the box with **Claude Code**, **Codex**, **Antigravity**, **Cursor*
 
 ## Installation
 
-### Option 1 · Clone directly into your Agent Skills directory
+### Option 1 · Install as a Standalone Zero-Token CLI (Auto-deploys Local SearXNG)
+
+```bash
+# One-step install (links CLI into ~/.local/bin + auto-deploys local SearXNG on 127.0.0.1:18888):
+bash scripts/install.sh
+
+# Or via npm global install (postinstall automatically runs `setup`):
+npm install -g git+https://github.com/happyhappigdada/open-audio-playlist-skill.git
+
+# Manage local SearXNG anytime:
+open-audio-playlist searxng status
+open-audio-playlist searxng start
+open-audio-playlist searxng stop
+
+# Process a single cloud WebDAV /inbox/ task directly (0 tokens, deterministic):
+open-audio-playlist watch --cloud --once --request-id <requestId>
+
+# Or run as a continuous cloud mailbox daemon:
+open-audio-playlist watch --cloud --interval 5000
+```
+
+> **Automatic Local Search Engine (Zero CAPTCHA, Zero API Key)**: `scripts/install.sh` and `open-audio-playlist setup` automatically write a localhost-only JSON-enabled SearXNG config (`~/.config/open-audio-playlist-skill/searxng/settings.yml`), launch Docker container `oaps-searxng` on `127.0.0.1:18888`, and save `search.searxngUrl` into `~/.config/open-audio-playlist-skill/config.json`. You can also optionally export `TAVILY_API_KEY`, `SERPER_API_KEY`, or `BRAVE_API_KEY` as additional seed sources.
+
+### Option 2 · Clone directly into your Agent Skills directory
 
 ```bash
 # Claude Code (global)
@@ -136,6 +179,9 @@ node --test test/audio_playlist_cli.test.mjs
 - **免 Key 公开音频 API + 实测探测**：聚合 Internet Archive、Audius、HearThis.at、Wikimedia Commons、Radio Browser 与 iTunes/Deezer/LRCLIB，内置 `HEAD` / `Range` 音频流可播性探测与非音乐过滤；
 - **标准 `#EXTM3U` / `.m3u8` 输出与 WebDAV 推送**：兼容 VLC、mpv、foobar2000 及各类支持 WebDAV 歌单同步的播放器，并支持共享网盘 `/inbox/` → `/playlists/` + `/outbox/` 异步任务监听；
 - **版本发现与自动更新**：内置 `check-update` 与带 SHA-256 校验的原子化 `update` / `update --seed-only`，后续只需更新仓库中的 `seed_catalog.json.gz` 与 `manifest.json`，用户端即可自动发现并一键同步最新种子库。
+
+> **坦白说明与升级推荐**：受限于本仓库“零依赖纯 Node.js Agent Skill”的固有架构，原生 `fetch` 的 TLS 指纹在访问部分公开音乐目录与搜索引擎时容易被限流或降级，且无法对纯 JS 动态播放页做实时音频流嗅探，导致冷门单曲（尤其是部分日韩老歌）召回率存在天花板。  
+> 如果你追求更高的全网搜歌命中率与更省心的独立命令行体验，**强烈推荐直接使用我们的 Python + Scrapling 升级版 CLI 项目：[`open-audio-finder`](https://github.com/happyhappigdada/open-audio-finder)**（同等 1980–2025 五大地区 76 条基准单轮直跑 **88.2%**、零翻唱/错位歌手误报，支持 macOS / Linux / Windows 一键安装、CLI 自更新与独立 Seed 种子库热更新）。
 
 ---
 

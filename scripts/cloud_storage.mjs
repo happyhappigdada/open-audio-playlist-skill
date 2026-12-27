@@ -67,6 +67,18 @@ export const WEBDAV_PRESETS = {
   },
 };
 
+export function sanitizeAnyFilename(raw, fallback = 'file.txt') {
+  const base = path.basename(String(raw ?? '').trim());
+  const cleaned = base
+    .replace(/[\\/:*?"<>|\x00-\x1f]/g, '-')
+    .replace(/\s+/g, '-')
+    .replace(/^\.+/, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 120);
+  return cleaned || fallback;
+}
+
 export function sanitizeCloudFilename(raw, fallback = 'playlist.m3u8') {
   const base = path.basename(String(raw ?? '').trim());
   const cleaned = base
@@ -372,6 +384,8 @@ export async function uploadWebdav({
   remoteFolder = '',
   remoteFilename,
   content,
+  contentType = 'application/vnd.apple.mpegurl; charset=utf-8',
+  preserveExtension = false,
   user = '',
   pass = '',
   bearerToken = '',
@@ -381,7 +395,9 @@ export async function uploadWebdav({
   if (!cleanBase.startsWith('http://') && !cleanBase.startsWith('https://')) {
     throw new Error('WebDAV baseUrl must start with http:// or https://');
   }
-  const safeName = sanitizeCloudFilename(remoteFilename);
+  const safeName = preserveExtension
+    ? sanitizeAnyFilename(remoteFilename, 'file.json')
+    : sanitizeCloudFilename(remoteFilename);
   const folder = normalizeRemoteFolder(remoteFolder);
   const auth = buildWebdavAuthHeader({ user, pass, bearerToken });
   const headers = {
@@ -416,7 +432,7 @@ export async function uploadWebdav({
   const targetUrl = `${cursor}/${encodeURIComponent(safeName)}`;
   const putResp = await fetchImpl(targetUrl, {
     method: 'PUT',
-    headers: { ...headers, 'Content-Type': 'application/vnd.apple.mpegurl; charset=utf-8' },
+    headers: { ...headers, 'Content-Type': contentType },
     body: content,
     signal: AbortSignal.timeout(20000),
   });
@@ -431,6 +447,107 @@ export async function uploadWebdav({
     status: putResp.status,
     bytesUploaded: Buffer.byteLength(content, 'utf8'),
   };
+}
+
+/** Derives shared root folder from a configured playlists folder (e.g. `baidu/MZBox/playlists` -> `baidu/MZBox`). */
+export function deriveWebdavSharedRoot(remoteFolder = '') {
+  const clean = normalizeRemoteFolder(remoteFolder);
+  if (!clean) return '';
+  if (clean.toLowerCase() === 'playlists') return '';
+  if (clean.toLowerCase().endsWith('/playlists')) {
+    return clean.slice(0, -'/playlists'.length);
+  }
+  return clean;
+}
+
+/** Joins WebDAV baseUrl + encoded folder segments + optional filename. */
+function buildWebdavUrl(baseUrl, remoteFolder = '', remoteFilename = '') {
+  const cleanBase = String(baseUrl ?? '').trim().replace(/\/+$/, '');
+  const folder = normalizeRemoteFolder(remoteFolder);
+  const segs = folder ? folder.split('/').map((s) => encodeURIComponent(s)) : [];
+  if (remoteFilename) {
+    segs.push(encodeURIComponent(sanitizeAnyFilename(remoteFilename, remoteFilename)));
+  }
+  return segs.length > 0 ? `${cleanBase}/${segs.join('/')}` : `${cleanBase}/`;
+}
+
+/** Lists filenames inside a WebDAV folder via PROPFIND Depth: 1. */
+export async function listWebdavFolder({
+  baseUrl,
+  remoteFolder = '',
+  user = '',
+  pass = '',
+  bearerToken = '',
+  fetchImpl = fetch,
+}) {
+  const folderUrl = `${buildWebdavUrl(baseUrl, remoteFolder).replace(/\/+$/, '')}/`;
+  const auth = buildWebdavAuthHeader({ user, pass, bearerToken });
+  const resp = await fetchImpl(folderUrl, {
+    method: 'PROPFIND',
+    headers: {
+      'User-Agent': CLOUD_USER_AGENT,
+      Depth: '1',
+      ...(auth ? { Authorization: auth } : {}),
+    },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (resp.status === 404) return [];
+  if (!resp.ok && resp.status !== 207) {
+    throw new Error(`WebDAV PROPFIND failed with HTTP ${resp.status} (${folderUrl})`);
+  }
+  const xml = await resp.text();
+  const folderPathNorm = new URL(folderUrl).pathname.replace(/\/+$/, '');
+  const entries = [];
+  const seen = new Set();
+  const hrefRe = /<(?:[A-Za-z0-9_-]+:)?href>([\s\S]*?)<\/(?:[A-Za-z0-9_-]+:)?href>/gi;
+  let m;
+  while ((m = hrefRe.exec(xml)) !== null) {
+    let rawHref = m[1].trim();
+    try {
+      if (rawHref.startsWith('http://') || rawHref.startsWith('https://')) {
+        rawHref = new URL(rawHref).pathname;
+      }
+      rawHref = decodeURIComponent(rawHref);
+    } catch { /* keep raw */ }
+    const norm = rawHref.replace(/\/+$/, '');
+    if (!norm || norm === folderPathNorm) continue;
+    const name = norm.split('/').pop() || '';
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    entries.push({
+      name,
+      href: rawHref,
+      isFolder: rawHref.endsWith('/'),
+    });
+  }
+  return entries;
+}
+
+/** Reads a UTF-8 text file from WebDAV (returns null on 404). */
+export async function readWebdavText({
+  baseUrl,
+  remoteFolder = '',
+  remoteFilename,
+  user = '',
+  pass = '',
+  bearerToken = '',
+  fetchImpl = fetch,
+}) {
+  const targetUrl = buildWebdavUrl(baseUrl, remoteFolder, remoteFilename);
+  const auth = buildWebdavAuthHeader({ user, pass, bearerToken });
+  const resp = await fetchImpl(targetUrl, {
+    method: 'GET',
+    headers: {
+      'User-Agent': CLOUD_USER_AGENT,
+      ...(auth ? { Authorization: auth } : {}),
+    },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (resp.status === 404) return null;
+  if (!resp.ok) {
+    throw new Error(`WebDAV GET failed with HTTP ${resp.status} (${targetUrl})`);
+  }
+  return resp.text();
 }
 
 /** Baidu Netdisk Open Platform OAuth2 3-step upload (precreate -> superfile2 -> create). */

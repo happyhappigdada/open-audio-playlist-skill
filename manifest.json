@@ -14,6 +14,8 @@
     "references/cloud-storage.md",
     "references/seed_catalog.json.gz",
     "scripts/audio_playlist_cli.mjs",
-    "scripts/cloud_storage.mjs"
+    "scripts/cloud_storage.mjs",
+    "scripts/search_intelligence.mjs",
+    "scripts/searxng_manager.mjs"
   ]
 }

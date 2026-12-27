@@ -64,10 +64,17 @@ node scripts/audio_playlist_cli.mjs build --query "Miles Davis" --intent artist 
 # 8. Upload any existing .m3u8 file (auto-uses saved config or auto-detected target)
 node scripts/audio_playlist_cli.mjs upload --file ./late-night-jazz.m3u8
 
-# 9. Watch a WebDAV or local /inbox/ directory for async playlist requests
+# 9. Watch a WebDAV (`--cloud`) or local `/inbox/` directory for async playlist requests
+node scripts/audio_playlist_cli.mjs inbox --include-done
+node scripts/audio_playlist_cli.mjs watch --cloud --once
+node scripts/audio_playlist_cli.mjs write-outbox --request-id req_123 --status done --playlist-path "/MZBox/playlists/out.mzlist.m3u8" --track-count 8 --message "Done"
 node scripts/audio_playlist_cli.mjs watch --dir /path/to/cloud/playlists-root --once
 
-# 10. Version discovery & self-update (full skill or --seed-only with SHA-256 verification)
+# 10. Multi-hop Web Audio Crawler (Bing/DDG seeds + headless Chrome fallback + 3-hop HTML/APlayer extractor)
+node scripts/audio_playlist_cli.mjs crawl --query "Artist Song" --max-hops 3 --limit 8
+node scripts/audio_playlist_cli.mjs crawl --query "Artist Song" --seed "https://example.org/song/123" --max-hops 3
+
+# 11. Version discovery & self-update (full skill or --seed-only with SHA-256 verification)
 node scripts/audio_playlist_cli.mjs check-update --force
 node scripts/audio_playlist_cli.mjs update
 node scripts/audio_playlist_cli.mjs update --seed-only
@@ -161,9 +168,24 @@ Query the following keyless, open public APIs in parallel (all accept standard H
    - `GET https://de1.api.radio-browser.info/json/stations/search?tag={genre_or_tag}&hidebroken=true&order=votes&reverse=true&limit=12` (or `name={q}` for station names).
    - Require `https://` direct stream (`url_resolved || url`), codecs in `{MP3, AAC*, M3U8, HLS}`, and exclude wrapper playlists (`.pls`, `.m3u`, `.asx`, `.ram`, `.xspf`).
 
-6. **Optional Generic Public Audio Page Extraction (1-hop, only if user supplies a URL or web search snippets)**:
-   - Extract direct audio links from `<audio src>`, `<source src>`, plain URLs ending in `.mp3/.m4a/.flac/.ogg/.opus/.wav/.aac/.m3u8`, JSON-escaped audio URLs (`https:\/\/...\.mp3`), or Base64-encoded `http(s)://` audio strings (`aHR0cHM6...` / `aHR0cDov...`).
-   - Always respect site terms, skip any CAPTCHA/Cloudflare challenge page, and never crawl blocked metadata/social/storefront hosts (`spotify.com`, `music.apple.com`, `wikipedia.org`, `musicbrainz.org`, `genius.com`, `youtube.com`, etc.).
+6. **Multi-Hop Public Web Audio Extraction (`crawl` — up to 3–5 hops + Headless Browser Fallback)**:
+   - When the seed catalog + keyless APIs do not return enough relevant full-length songs (e.g. specific Chinese pop artists), use your live **web search** tool (`"<artist> <song> mp3"`) to collect public song page URLs into `/tmp/seeds_<requestId>.json` (always include `<requestId>` in temp filenames so concurrent runs never collide!), then run:
+     ```bash
+     node scripts/audio_playlist_cli.mjs crawl --query "<artist> <song>" --seeds-file /tmp/seeds_<requestId>.json --max-hops 3 --limit 10
+     ```
+   - `crawl` performs Best-First multi-hop traversal (extracting `<audio src>`, `<source src>`, `<iframe>`, direct/escaped/base64 audio links, and APlayer `/api/music` endpoints, with local headless Chrome/Edge DOM rendering fallback for JS-driven pages), verifies every stream with `HEAD`/`Range` + `Referer`, rejects `< 60s` / `< 650 KB` short previews by default, and ranks by relevance + full-length file size (`1.5 MB – 60 MB`) + format quality.
+   - Always skip any CAPTCHA/Cloudflare Turnstile challenge page cleanly and never crawl blocked storefront/social hosts (`spotify.com`, `music.apple.com`, `wikipedia.org`, `musicbrainz.org`, `youtube.com`, etc.).
+
+## Async Cloud-Drive Inbox Workflow (OpenList / WebDAV `/MZBox/inbox/` -> `/outbox/`)
+When asked to process an external helper task in `/MZBox/inbox/<requestId>.json`:
+1. List pending tasks directly over configured WebDAV:
+   `node scripts/audio_playlist_cli.mjs inbox --request-id <requestId> --include-done`
+2. Run `search` (and/or live web search + `crawl --seeds-file /tmp/seeds_<requestId>.json --max-hops 3`) to gather verified full-length audio streams (`>= 650 KB` / `>= 60s`; never substitute 30-second store previews unless the task explicitly permits previews).
+3. Format `#EXTM3U` with `#MZBOX-PLAYLIST:1` / `#MZBOX-META:` / `#EXT-MZBOX:` headers (see `references/m3u8-format.md`) and upload via:
+   `node scripts/audio_playlist_cli.mjs upload --file /tmp/out_<requestId>.mzlist.m3u8 --remote-name <suggestedFilename>`
+4. Write the completion receipt back to `/MZBox/outbox/<requestId>.json`:
+   `node scripts/audio_playlist_cli.mjs write-outbox --request-id <requestId> --status done --playlist-path "/MZBox/playlists/<suggestedFilename>" --track-count <N> --message "<summary>"`
+   (Or run `node scripts/audio_playlist_cli.mjs watch --cloud --once --request-id <requestId>` for one-shot automated execution.)
 
 ---
 

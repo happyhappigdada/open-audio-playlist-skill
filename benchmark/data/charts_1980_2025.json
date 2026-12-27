@@ -1,0 +1,5910 @@
+{
+  "source": "mzbox 9825212:app/tool/data/charts_1980_2026.json (filtered 1980-2025 + official album cleanup)",
+  "count": 656,
+  "entries": [
+    {
+      "year": 1980,
+      "region": "cn",
+      "rank": 1,
+      "title": "人在旅途灑淚時",
+      "artist": "關正傑",
+      "source": "十大中文金曲 (1980)",
+      "album": "關正傑三合一珍藏集"
+    },
+    {
+      "year": 1980,
+      "region": "cn",
+      "rank": 2,
+      "title": "上海灘",
+      "artist": "葉麗儀",
+      "source": "十大中文金曲 (1980)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "cn",
+      "rank": 3,
+      "title": "分分鐘需要你",
+      "artist": "林子祥",
+      "source": "十大中文金曲 (1980)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "cn",
+      "rank": 1,
+      "title": "做人愛自由",
+      "artist": "鄭少秋",
+      "source": "十大中文金曲 (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "cn",
+      "rank": 2,
+      "title": "印象",
+      "artist": "許冠傑",
+      "source": "十大中文金曲 (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "cn",
+      "rank": 3,
+      "title": "倩影",
+      "artist": "蔡楓華",
+      "source": "十大中文金曲 (1981)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "cn",
+      "rank": 1,
+      "title": "忘盡心中情",
+      "artist": "葉振棠",
+      "source": "十大中文金曲 (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "cn",
+      "rank": 2,
+      "title": "今晚夜",
+      "artist": "陳潔靈",
+      "source": "十大中文金曲 (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "cn",
+      "rank": 3,
+      "title": "雨絲‧情愁",
+      "artist": "譚詠麟",
+      "source": "十大中文金曲 (1982)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "cn",
+      "rank": 1,
+      "title": "赤的疑惑",
+      "artist": "梅艷芳",
+      "source": "十大中文金曲 (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "cn",
+      "rank": 2,
+      "title": "遲來的春天",
+      "artist": "譚詠麟",
+      "source": "十大中文金曲 (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "cn",
+      "rank": 3,
+      "title": "情義兩心堅",
+      "artist": "張德蘭",
+      "source": "十大中文金曲 (1983)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "cn",
+      "rank": 1,
+      "title": "Monica",
+      "artist": "張國榮",
+      "source": "十大中文金曲 (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "cn",
+      "rank": 2,
+      "title": "偶遇",
+      "artist": "林志美",
+      "source": "十大中文金曲 (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "cn",
+      "rank": 3,
+      "title": "似水流年",
+      "artist": "梅艷芳",
+      "source": "十大中文金曲 (1984)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "cn",
+      "rank": 1,
+      "title": "雨夜的浪漫",
+      "artist": "譚詠麟",
+      "source": "十大中文金曲 (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "cn",
+      "rank": 2,
+      "title": "誰可相依",
+      "artist": "蘇芮",
+      "source": "十大中文金曲 (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "cn",
+      "rank": 3,
+      "title": "不羈的風",
+      "artist": "張國榮",
+      "source": "十大中文金曲 (1985)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "cn",
+      "rank": 1,
+      "title": "幾許風雨",
+      "artist": "羅文",
+      "source": "十大中文金曲 (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "cn",
+      "rank": 2,
+      "title": "凝望",
+      "artist": "陳百強",
+      "source": "十大中文金曲 (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "cn",
+      "rank": 3,
+      "title": "愛將",
+      "artist": "梅艷芳",
+      "source": "十大中文金曲 (1986)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "cn",
+      "rank": 1,
+      "title": "太陽星辰",
+      "artist": "張學友",
+      "source": "十大中文金曲 (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "cn",
+      "rank": 2,
+      "title": "灰色",
+      "artist": "林憶蓮",
+      "source": "十大中文金曲 (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "cn",
+      "rank": 3,
+      "title": "千億個夜晚",
+      "artist": "林子祥",
+      "source": "十大中文金曲 (1987)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "cn",
+      "rank": 1,
+      "title": "友誼之光",
+      "artist": "Maria Cordero",
+      "source": "十大中文金曲 (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "cn",
+      "rank": 2,
+      "title": "無需要太多",
+      "artist": "張國榮",
+      "source": "十大中文金曲 (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "cn",
+      "rank": 3,
+      "title": "傻女",
+      "artist": "陳慧嫻",
+      "source": "十大中文金曲 (1988)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "cn",
+      "rank": 1,
+      "title": "一生不變",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "cn",
+      "rank": 2,
+      "title": "千千闋歌",
+      "artist": "陳慧嫻",
+      "source": "十大中文金曲 (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "cn",
+      "rank": 3,
+      "title": "依然",
+      "artist": "林憶蓮",
+      "source": "十大中文金曲 (1989)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "cn",
+      "rank": 1,
+      "title": "俾面派對",
+      "artist": "Beyond",
+      "source": "十大中文金曲 (1990)",
+      "album": "Beyond The Legend"
+    },
+    {
+      "year": 1990,
+      "region": "cn",
+      "rank": 2,
+      "title": "一千零一夜",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (1990)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "cn",
+      "rank": 3,
+      "title": "相逢何必曾相識",
+      "artist": "蔣志光",
+      "source": "十大中文金曲 (1990)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "cn",
+      "rank": 1,
+      "title": "愛上一個不回家的人",
+      "artist": "林憶蓮",
+      "source": "十大中文金曲 (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "cn",
+      "rank": 2,
+      "title": "每天愛你多一些",
+      "artist": "张学友",
+      "source": "十大中文金曲 (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "cn",
+      "rank": 3,
+      "title": "秋去秋來",
+      "artist": "葉蒨文",
+      "source": "十大中文金曲 (1991)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "cn",
+      "rank": 1,
+      "title": "暗戀你",
+      "artist": "张学友",
+      "source": "十大中文金曲 (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "cn",
+      "rank": 2,
+      "title": "但願不只是朋友",
+      "artist": "黎明",
+      "source": "十大中文金曲 (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "cn",
+      "rank": 3,
+      "title": "長夜多浪漫",
+      "artist": "劉德華",
+      "source": "十大中文金曲 (1992)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "cn",
+      "rank": 1,
+      "title": "祇想一生跟你走",
+      "artist": "张学友",
+      "source": "十大中文金曲 (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "cn",
+      "rank": 2,
+      "title": "獨自去偷歡",
+      "artist": "劉德華",
+      "source": "十大中文金曲 (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "cn",
+      "rank": 3,
+      "title": "永遠寂寞",
+      "artist": "Sada Masashi",
+      "source": "十大中文金曲 (1993)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "cn",
+      "rank": 1,
+      "title": "餓狼傳說",
+      "artist": "張學友",
+      "source": "十大中文金曲 (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "cn",
+      "rank": 2,
+      "title": "那有一天不想你",
+      "artist": "黎明",
+      "source": "十大中文金曲 (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "cn",
+      "rank": 3,
+      "title": "女人的弱點",
+      "artist": "葉蒨文",
+      "source": "十大中文金曲 (1994)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "cn",
+      "rank": 1,
+      "title": "離開以後",
+      "artist": "張學友",
+      "source": "十大中文金曲 (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "cn",
+      "rank": 2,
+      "title": "一生最愛就是你",
+      "artist": "黎明",
+      "source": "十大中文金曲 (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "cn",
+      "rank": 3,
+      "title": "捨不得你",
+      "artist": "鄭秀文",
+      "source": "十大中文金曲 (1995)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "cn",
+      "rank": 1,
+      "title": "情深說話未曾講",
+      "artist": "黎明",
+      "source": "十大中文金曲 (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "cn",
+      "rank": 2,
+      "title": "彷如隔世",
+      "artist": "彭羚",
+      "source": "十大中文金曲 (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "cn",
+      "rank": 3,
+      "title": "放不低",
+      "artist": "鄭秀文",
+      "source": "十大中文金曲 (1996)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "cn",
+      "rank": 1,
+      "title": "我們的主題曲",
+      "artist": "鄭秀文",
+      "source": "十大中文金曲 (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "cn",
+      "rank": 2,
+      "title": "愛的呼喚",
+      "artist": "郭富城",
+      "source": "十大中文金曲 (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "cn",
+      "rank": 3,
+      "title": "不老的傳說",
+      "artist": "張學友",
+      "source": "十大中文金曲 (1997)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "cn",
+      "rank": 1,
+      "title": "甲乙丙丁",
+      "artist": "許志安",
+      "source": "十大中文金曲 (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "cn",
+      "rank": 2,
+      "title": "情誡",
+      "artist": "王菲",
+      "source": "十大中文金曲 (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "cn",
+      "rank": 3,
+      "title": "唱這歌",
+      "artist": "郭富城",
+      "source": "十大中文金曲 (1998)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "cn",
+      "rank": 1,
+      "title": "每一個明天",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "cn",
+      "rank": 2,
+      "title": "對你太在乎",
+      "artist": "陳慧琳",
+      "source": "十大中文金曲 (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "cn",
+      "rank": 3,
+      "title": "真心真意",
+      "artist": "許志安",
+      "source": "十大中文金曲 (1999)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "cn",
+      "rank": 1,
+      "title": "K歌之王",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2000)",
+      "album": "打得火熱"
+    },
+    {
+      "year": 2000,
+      "region": "cn",
+      "rank": 2,
+      "title": "感情線上",
+      "artist": "鄭秀文",
+      "source": "十大中文金曲 (2000)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "cn",
+      "rank": 3,
+      "title": "給自己的情書",
+      "artist": "王 菲",
+      "source": "十大中文金曲 (2000)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "cn",
+      "rank": 1,
+      "title": "爛泥",
+      "artist": "許志安",
+      "source": "十大中文金曲 (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "cn",
+      "rank": 2,
+      "title": "終身美麗",
+      "artist": "鄭秀文",
+      "source": "十大中文金曲 (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "cn",
+      "rank": 3,
+      "title": "最愛演唱會",
+      "artist": "陳慧琳",
+      "source": "十大中文金曲 (2001)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "cn",
+      "rank": 1,
+      "title": "天生天養",
+      "artist": "劉德華",
+      "source": "十大中文金曲 (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "cn",
+      "rank": 2,
+      "title": "愛不釋手",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "cn",
+      "rank": 3,
+      "title": "有福氣",
+      "artist": "陳慧琳",
+      "source": "十大中文金曲 (2002)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "cn",
+      "rank": 1,
+      "title": "可惜我是水瓶座",
+      "artist": "楊千嬅",
+      "source": "十大中文金曲 (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "cn",
+      "rank": 2,
+      "title": "三角誌",
+      "artist": "盧巧音",
+      "source": "十大中文金曲 (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "cn",
+      "rank": 3,
+      "title": "合久必婚",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (2003)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "cn",
+      "rank": 1,
+      "title": "世上只有",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "cn",
+      "rank": 2,
+      "title": "愛與誠",
+      "artist": "古巨基",
+      "source": "十大中文金曲 (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "cn",
+      "rank": 3,
+      "title": "飲歌",
+      "artist": "Twins",
+      "source": "十大中文金曲 (2004)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "cn",
+      "rank": 1,
+      "title": "夕陽無限好",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "cn",
+      "rank": 2,
+      "title": "再說一次我愛你",
+      "artist": "劉德華",
+      "source": "十大中文金曲 (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "cn",
+      "rank": 3,
+      "title": "無賴",
+      "artist": "鄭中基",
+      "source": "十大中文金曲 (2005)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "cn",
+      "rank": 1,
+      "title": "華麗邂逅",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "cn",
+      "rank": 2,
+      "title": "愛得太遲",
+      "artist": "古巨基",
+      "source": "十大中文金曲 (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "cn",
+      "rank": 3,
+      "title": "紅綠燈",
+      "artist": "鄭 融",
+      "source": "十大中文金曲 (2006)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "cn",
+      "rank": 1,
+      "title": "富士山下",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "cn",
+      "rank": 2,
+      "title": "花落誰家",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "cn",
+      "rank": 3,
+      "title": "愛回家",
+      "artist": "古巨基",
+      "source": "十大中文金曲 (2007)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "cn",
+      "rank": 1,
+      "title": "陪我長大",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "cn",
+      "rank": 2,
+      "title": "囍帖街",
+      "artist": "謝安琪",
+      "source": "十大中文金曲 (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "cn",
+      "rank": 3,
+      "title": "一事無成",
+      "artist": "周柏豪",
+      "source": "十大中文金曲 (2008)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "cn",
+      "rank": 1,
+      "title": "搜神記",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "cn",
+      "rank": 2,
+      "title": "七百年後",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "cn",
+      "rank": 3,
+      "title": "你瞞我瞞",
+      "artist": "陳柏宇",
+      "source": "十大中文金曲 (2009)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "cn",
+      "rank": 1,
+      "title": "陀飛輪",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2010)",
+      "album": "Time Flies"
+    },
+    {
+      "year": 2010,
+      "region": "cn",
+      "rank": 2,
+      "title": "愛的習慣",
+      "artist": "側 田",
+      "source": "十大中文金曲 (2010)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "cn",
+      "rank": 3,
+      "title": "破相",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2010)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "cn",
+      "rank": 1,
+      "title": "六月飛霜",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "cn",
+      "rank": 2,
+      "title": "末日",
+      "artist": "王菀之",
+      "source": "十大中文金曲 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "cn",
+      "rank": 3,
+      "title": "年年",
+      "artist": "蔡卓妍",
+      "source": "十大中文金曲 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "cn",
+      "rank": 1,
+      "title": "留白",
+      "artist": "王菀之",
+      "source": "十大中文金曲 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "cn",
+      "rank": 2,
+      "title": "重口味",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "cn",
+      "rank": 3,
+      "title": "戀無可戀",
+      "artist": "古巨基",
+      "source": "十大中文金曲 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "cn",
+      "rank": 1,
+      "title": "任我行",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "cn",
+      "rank": 2,
+      "title": "青春頌",
+      "artist": "許廷鏗",
+      "source": "十大中文金曲 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "cn",
+      "rank": 3,
+      "title": "天窗",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "cn",
+      "rank": 1,
+      "title": "天然呆",
+      "artist": "容祖兒",
+      "source": "十大中文金曲 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "cn",
+      "rank": 2,
+      "title": "獨家村",
+      "artist": "謝安琪",
+      "source": "十大中文金曲 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "cn",
+      "rank": 3,
+      "title": "留不低",
+      "artist": "吳雨霏",
+      "source": "十大中文金曲 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "cn",
+      "rank": 1,
+      "title": "羅生門",
+      "artist": "麥浚龍",
+      "source": "十大中文金曲 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "cn",
+      "rank": 2,
+      "title": "眼淚的秘密",
+      "artist": "吳若希",
+      "source": "十大中文金曲 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "cn",
+      "rank": 3,
+      "title": "無條件",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "cn",
+      "rank": 1,
+      "title": "不同班同學",
+      "artist": "張敬軒",
+      "source": "十大中文金曲 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "cn",
+      "rank": 2,
+      "title": "百姓",
+      "artist": "吳業坤",
+      "source": "十大中文金曲 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "cn",
+      "rank": 3,
+      "title": "一個都不能少",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "cn",
+      "rank": 1,
+      "title": "失魂記",
+      "artist": "李克勤",
+      "source": "十大中文金曲 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "cn",
+      "rank": 2,
+      "title": "天敵",
+      "artist": "衛蘭",
+      "source": "十大中文金曲 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "cn",
+      "rank": 3,
+      "title": "霸氣情歌",
+      "artist": "陳柏宇",
+      "source": "十大中文金曲 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "cn",
+      "rank": 1,
+      "title": "第一位",
+      "artist": "缺",
+      "source": "十大中文金曲 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "cn",
+      "rank": 2,
+      "title": "第二位",
+      "artist": "漸漸",
+      "source": "十大中文金曲 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "cn",
+      "rank": 3,
+      "title": "第三位",
+      "artist": "男人背後",
+      "source": "十大中文金曲 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "cn",
+      "rank": 1,
+      "title": "其實寂寞",
+      "artist": "謝安琪",
+      "source": "十大中文金曲 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "cn",
+      "rank": 2,
+      "title": "但願人長久",
+      "artist": "Hana菊梓喬",
+      "source": "十大中文金曲 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "cn",
+      "rank": 3,
+      "title": "金草莓",
+      "artist": "陳柏宇",
+      "source": "十大中文金曲 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "cn",
+      "rank": 1,
+      "title": "銀河修理員",
+      "artist": "Dear Jane",
+      "source": "十大中文金曲 (2020)",
+      "album": "Galactic Repairman"
+    },
+    {
+      "year": 2020,
+      "region": "cn",
+      "rank": 2,
+      "title": "劫後餘生",
+      "artist": "周柏豪",
+      "source": "十大中文金曲 (2020)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "cn",
+      "rank": 3,
+      "title": "All We Have Is Now",
+      "artist": "方皓玟",
+      "source": "十大中文金曲 (2020)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "cn",
+      "rank": 1,
+      "title": "先哭為敬",
+      "artist": "鄭欣宜",
+      "source": "十大中文金曲 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "cn",
+      "rank": 2,
+      "title": "真話的清高",
+      "artist": "炎明熹",
+      "source": "十大中文金曲 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "cn",
+      "rank": 3,
+      "title": "我不如",
+      "artist": "曾比特",
+      "source": "十大中文金曲 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "cn",
+      "rank": 1,
+      "title": "葉落冰川",
+      "artist": "泳兒",
+      "source": "十大中文金曲 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "cn",
+      "rank": 2,
+      "title": "報復式浪漫",
+      "artist": "馮允謙",
+      "source": "十大中文金曲 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "cn",
+      "rank": 3,
+      "title": "人啊人",
+      "artist": "陳奕迅",
+      "source": "十大中文金曲 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "cn",
+      "rank": 1,
+      "title": "魔氈",
+      "artist": "曾比特",
+      "source": "十大中文金曲 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "cn",
+      "rank": 2,
+      "title": "回憶半分鐘",
+      "artist": "雲浩影",
+      "source": "十大中文金曲 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "cn",
+      "rank": 3,
+      "title": "只要你不尷尬",
+      "artist": "洪嘉豪",
+      "source": "十大中文金曲 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "cn",
+      "rank": 1,
+      "title": "黑玻璃",
+      "artist": "洪嘉豪",
+      "source": "十大中文金曲 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "cn",
+      "rank": 2,
+      "title": "神愛世人",
+      "artist": "鄧小巧",
+      "source": "十大中文金曲 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "cn",
+      "rank": 3,
+      "title": "Talk To Me",
+      "artist": "曾比特",
+      "source": "十大中文金曲 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "cn",
+      "rank": 1,
+      "title": "我所看見的未來",
+      "artist": "陳柏宇",
+      "source": "十大中文金曲 (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "cn",
+      "rank": 2,
+      "title": "白夜行",
+      "artist": "Gin Lee",
+      "source": "十大中文金曲 (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "cn",
+      "rank": 3,
+      "title": "然之後",
+      "artist": "馮允謙",
+      "source": "十大中文金曲 (2025)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "jp",
+      "rank": 1,
+      "title": "ダンシング・オールナイト",
+      "artist": "もんた&ブラザーズ",
+      "source": "Oricon Yearly Singles (1980)",
+      "album": "Monta & Brothers New Best"
+    },
+    {
+      "year": 1980,
+      "region": "jp",
+      "rank": 2,
+      "title": "異邦人 -シルクロードのテーマ-",
+      "artist": "久保田早紀",
+      "source": "Oricon Yearly Singles (1980)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "jp",
+      "rank": 3,
+      "title": "大都会",
+      "artist": "クリスタルキング",
+      "source": "Oricon Yearly Singles (1980)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "jp",
+      "rank": 1,
+      "title": "ルビーの指環",
+      "artist": "寺尾聰",
+      "source": "Oricon Yearly Singles (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "jp",
+      "rank": 2,
+      "title": "奥飛騨慕情",
+      "artist": "竜鉄也",
+      "source": "Oricon Yearly Singles (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "jp",
+      "rank": 3,
+      "title": "スニーカーぶる〜す",
+      "artist": "近藤真彦",
+      "source": "Oricon Yearly Singles (1981)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "jp",
+      "rank": 1,
+      "title": "待つわ",
+      "artist": "あみん",
+      "source": "Oricon Yearly Singles (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "jp",
+      "rank": 2,
+      "title": "セーラー服と機関銃",
+      "artist": "薬師丸ひろ子",
+      "source": "Oricon Yearly Singles (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "jp",
+      "rank": 3,
+      "title": "聖母たちのララバイ",
+      "artist": "岩崎宏美",
+      "source": "Oricon Yearly Singles (1982)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "jp",
+      "rank": 1,
+      "title": "さざんかの宿",
+      "artist": "大川栄策",
+      "source": "Oricon Yearly Singles (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "jp",
+      "rank": 2,
+      "title": "矢切の渡し",
+      "artist": "細川たかし",
+      "source": "Oricon Yearly Singles (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "jp",
+      "rank": 3,
+      "title": "めだかの兄妹",
+      "artist": "わらべ",
+      "source": "Oricon Yearly Singles (1983)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "jp",
+      "rank": 1,
+      "title": "もしも明日が…。",
+      "artist": "わらべ",
+      "source": "Oricon Yearly Singles (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "jp",
+      "rank": 2,
+      "title": "ワインレッドの心",
+      "artist": "安全地帯",
+      "source": "Oricon Yearly Singles (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "jp",
+      "rank": 3,
+      "title": "Rock'n Rouge",
+      "artist": "松田聖子",
+      "source": "Oricon Yearly Singles (1984)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "jp",
+      "rank": 1,
+      "title": "ジュリアに傷心",
+      "artist": "チェッカーズ",
+      "source": "Oricon Yearly Singles (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "jp",
+      "rank": 2,
+      "title": "ミ・アモーレ〔Meu amor é・・・〕",
+      "artist": "中森明菜",
+      "source": "Oricon Yearly Singles (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "jp",
+      "rank": 3,
+      "title": "恋におちて -Fall in love-",
+      "artist": "小林明子",
+      "source": "Oricon Yearly Singles (1985)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "jp",
+      "rank": 1,
+      "title": "CHA-CHA-CHA",
+      "artist": "石井明美",
+      "source": "Oricon Yearly Singles (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "jp",
+      "rank": 2,
+      "title": "DESIRE -情熱-",
+      "artist": "中森明菜",
+      "source": "Oricon Yearly Singles (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "jp",
+      "rank": 3,
+      "title": "仮面舞踏会",
+      "artist": "少年隊",
+      "source": "Oricon Yearly Singles (1986)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "jp",
+      "rank": 1,
+      "title": "命くれない",
+      "artist": "瀬川瑛子",
+      "source": "Oricon Yearly Singles (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "jp",
+      "rank": 2,
+      "title": "TANGO NOIR",
+      "artist": "中森明菜",
+      "source": "Oricon Yearly Singles (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "jp",
+      "rank": 3,
+      "title": "雪國",
+      "artist": "吉幾三",
+      "source": "Oricon Yearly Singles (1987)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "jp",
+      "rank": 1,
+      "title": "パラダイス銀河",
+      "artist": "光GENJI",
+      "source": "Oricon Yearly Singles (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "jp",
+      "rank": 2,
+      "title": "ガラスの十代",
+      "artist": "光GENJI",
+      "source": "Oricon Yearly Singles (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "jp",
+      "rank": 3,
+      "title": "Diamondハリケーン",
+      "artist": "光GENJI",
+      "source": "Oricon Yearly Singles (1988)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "jp",
+      "rank": 1,
+      "title": "Diamonds",
+      "artist": "プリンセス プリンセス",
+      "source": "Oricon Yearly Singles (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "jp",
+      "rank": 2,
+      "title": "世界でいちばん熱い夏",
+      "artist": "プリンセス プリンセス",
+      "source": "Oricon Yearly Singles (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "jp",
+      "rank": 3,
+      "title": "とんぼ",
+      "artist": "長渕剛",
+      "source": "Oricon Yearly Singles (1989)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "jp",
+      "rank": 1,
+      "title": "おどるポンポコリン",
+      "artist": "B.B.クィーンズ",
+      "source": "Oricon Yearly Singles (1990)",
+      "album": "Odoru Ponpokorin"
+    },
+    {
+      "year": 1990,
+      "region": "jp",
+      "rank": 2,
+      "title": "浪漫飛行 (東日本版)",
+      "artist": "米米CLUB",
+      "source": "Oricon Yearly Singles (1990)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "jp",
+      "rank": 3,
+      "title": "今すぐKiss Me",
+      "artist": "LINDBERG",
+      "source": "Oricon Yearly Singles (1990)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "jp",
+      "rank": 1,
+      "title": "ラブ・ストーリーは突然に",
+      "artist": "小田和正",
+      "source": "Oricon Yearly Singles (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "jp",
+      "rank": 2,
+      "title": "SAY YES",
+      "artist": "CHAGE and ASKA",
+      "source": "Oricon Yearly Singles (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "jp",
+      "rank": 3,
+      "title": "愛は勝つ",
+      "artist": "KAN",
+      "source": "Oricon Yearly Singles (1991)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "jp",
+      "rank": 1,
+      "title": "君がいるだけで／愛してる",
+      "artist": "米米CLUB",
+      "source": "Oricon Yearly Singles (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "jp",
+      "rank": 2,
+      "title": "悲しみは雪のように",
+      "artist": "浜田省吾",
+      "source": "Oricon Yearly Singles (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "jp",
+      "rank": 3,
+      "title": "BLOWIN",
+      "artist": "B'z",
+      "source": "Oricon Yearly Singles (1992)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "jp",
+      "rank": 1,
+      "title": "YAH YAH YAH／夢の番人",
+      "artist": "CHAGE&ASKA",
+      "source": "Oricon Yearly Singles (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "jp",
+      "rank": 2,
+      "title": "愛のままにわがままに 僕は君だけを傷つけない",
+      "artist": "B'z",
+      "source": "Oricon Yearly Singles (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "jp",
+      "rank": 3,
+      "title": "ロード",
+      "artist": "THE 虎舞竜",
+      "source": "Oricon Yearly Singles (1993)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "jp",
+      "rank": 1,
+      "title": "innocent world",
+      "artist": "Mr.Children",
+      "source": "Oricon Yearly Singles (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "jp",
+      "rank": 2,
+      "title": "ロマンスの神様",
+      "artist": "広瀬香美",
+      "source": "Oricon Yearly Singles (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "jp",
+      "rank": 3,
+      "title": "恋しさと せつなさと 心強さと",
+      "artist": "篠原涼子",
+      "source": "Oricon Yearly Singles (1994)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "jp",
+      "rank": 1,
+      "title": "LOVE LOVE LOVE",
+      "artist": "DREAMS COME TRUE",
+      "source": "Oricon Yearly Singles (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "jp",
+      "rank": 2,
+      "title": "WOW WAR TONIGHT",
+      "artist": "H Jungle with t",
+      "source": "Oricon Yearly Singles (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "jp",
+      "rank": 3,
+      "title": "Hello, Again 〜昔からある場所〜",
+      "artist": "MY LITTLE LOVER",
+      "source": "Oricon Yearly Singles (1995)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "jp",
+      "rank": 1,
+      "title": "名もなき詩",
+      "artist": "Mr.Children",
+      "source": "Oricon Yearly Singles (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "jp",
+      "rank": 2,
+      "title": "DEPARTURES",
+      "artist": "globe",
+      "source": "Oricon Yearly Singles (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "jp",
+      "rank": 3,
+      "title": "LA・LA・LA LOVE SONG",
+      "artist": "久保田利伸",
+      "source": "Oricon Yearly Singles (1996)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "jp",
+      "rank": 1,
+      "title": "CAN YOU CELEBRATE?",
+      "artist": "安室奈美恵",
+      "source": "Oricon Yearly Singles (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "jp",
+      "rank": 2,
+      "title": "硝子の少年",
+      "artist": "KinKi Kids",
+      "source": "Oricon Yearly Singles (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "jp",
+      "rank": 3,
+      "title": "ひだまりの詩",
+      "artist": "Le Couple",
+      "source": "Oricon Yearly Singles (1997)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "jp",
+      "rank": 1,
+      "title": "誘惑",
+      "artist": "GLAY",
+      "source": "Oricon Yearly Singles (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "jp",
+      "rank": 2,
+      "title": "夜空ノムコウ",
+      "artist": "SMAP",
+      "source": "Oricon Yearly Singles (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "jp",
+      "rank": 3,
+      "title": "my graduation",
+      "artist": "SPEED",
+      "source": "Oricon Yearly Singles (1998)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "jp",
+      "rank": 1,
+      "title": "だんご3兄弟",
+      "artist": "速水けんたろう",
+      "source": "Oricon Yearly Singles (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "jp",
+      "rank": 2,
+      "title": "Winter,again",
+      "artist": "GLAY",
+      "source": "Oricon Yearly Singles (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "jp",
+      "rank": 3,
+      "title": "A",
+      "artist": "浜崎あゆみ",
+      "source": "Oricon Yearly Singles (1999)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "jp",
+      "rank": 1,
+      "title": "TSUNAMI",
+      "artist": "サザンオールスターズ",
+      "source": "Oricon Yearly Singles (2000)",
+      "album": "バラッド３ ～the album of LOVE～"
+    },
+    {
+      "year": 2000,
+      "region": "jp",
+      "rank": 2,
+      "title": "桜坂",
+      "artist": "福山雅治",
+      "source": "Oricon Yearly Singles (2000)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "jp",
+      "rank": 3,
+      "title": "Wait & See 〜リスク〜",
+      "artist": "宇多田ヒカル",
+      "source": "Oricon Yearly Singles (2000)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "jp",
+      "rank": 1,
+      "title": "Can You Keep A Secret?",
+      "artist": "宇多田ヒカル",
+      "source": "Oricon Yearly Singles (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "jp",
+      "rank": 2,
+      "title": "M",
+      "artist": "浜崎あゆみ",
+      "source": "Oricon Yearly Singles (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "jp",
+      "rank": 3,
+      "title": "PIECES OF A DREAM",
+      "artist": "CHEMISTRY",
+      "source": "Oricon Yearly Singles (2001)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "jp",
+      "rank": 1,
+      "title": "H",
+      "artist": "浜崎あゆみ",
+      "source": "Oricon Yearly Singles (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "jp",
+      "rank": 2,
+      "title": "traveling",
+      "artist": "宇多田ヒカル",
+      "source": "Oricon Yearly Singles (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "jp",
+      "rank": 3,
+      "title": "ワダツミの木",
+      "artist": "元ちとせ",
+      "source": "Oricon Yearly Singles (2002)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "jp",
+      "rank": 1,
+      "title": "世界に一つだけの花（シングル・ヴァージョン）",
+      "artist": "SMAP",
+      "source": "Oricon Yearly Singles (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "jp",
+      "rank": 2,
+      "title": "虹／ひまわり／それがすべてさ",
+      "artist": "福山雅治",
+      "source": "Oricon Yearly Singles (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "jp",
+      "rank": 3,
+      "title": "COLORS",
+      "artist": "宇多田ヒカル",
+      "source": "Oricon Yearly Singles (2003)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "jp",
+      "rank": 1,
+      "title": "瞳をとじて",
+      "artist": "平井堅",
+      "source": "Oricon Yearly Singles (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "jp",
+      "rank": 2,
+      "title": "Sign",
+      "artist": "Mr.Children",
+      "source": "Oricon Yearly Singles (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "jp",
+      "rank": 3,
+      "title": "Jupiter",
+      "artist": "平原綾香",
+      "source": "Oricon Yearly Singles (2004)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "jp",
+      "rank": 1,
+      "title": "青春アミーゴ",
+      "artist": "修二と彰",
+      "source": "Oricon Yearly Singles (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "jp",
+      "rank": 2,
+      "title": "さくら",
+      "artist": "ケツメイシ",
+      "source": "Oricon Yearly Singles (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "jp",
+      "rank": 3,
+      "title": "四次元 Four Dimensions",
+      "artist": "Mr.Children",
+      "source": "Oricon Yearly Singles (2005)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "jp",
+      "rank": 1,
+      "title": "Real Face",
+      "artist": "KAT-TUN",
+      "source": "Oricon Yearly Singles (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "jp",
+      "rank": 2,
+      "title": "粉雪",
+      "artist": "レミオロメン",
+      "source": "Oricon Yearly Singles (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "jp",
+      "rank": 3,
+      "title": "青春アミーゴ",
+      "artist": "修二と彰",
+      "source": "Oricon Yearly Singles (2006)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "jp",
+      "rank": 1,
+      "title": "HOME",
+      "artist": "Mr.Children",
+      "source": "Oricon Yearly Singles (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "jp",
+      "rank": 2,
+      "title": "Black Cherry",
+      "artist": "倖田來未",
+      "source": "Oricon Yearly Singles (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "jp",
+      "rank": 3,
+      "title": "ALL SINGLES BEST",
+      "artist": "コブクロ",
+      "source": "Oricon Yearly Singles (2007)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "jp",
+      "rank": 1,
+      "title": "EXILE LOVE",
+      "artist": "EXILE",
+      "source": "Oricon Yearly Singles (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "jp",
+      "rank": 2,
+      "title": "BEST FICTION",
+      "artist": "安室奈美恵",
+      "source": "Oricon Yearly Singles (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "jp",
+      "rank": 3,
+      "title": "5296",
+      "artist": "コブクロ",
+      "source": "Oricon Yearly Singles (2008)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "jp",
+      "rank": 1,
+      "title": "Believe/曇りのち、快晴",
+      "artist": "嵐／矢野健太 starring Satoshi Ohno",
+      "source": "Oricon Yearly Singles (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "jp",
+      "rank": 2,
+      "title": "明日の記憶/Crazy Moon〜キミ・ハ・ムテキ〜",
+      "artist": "嵐",
+      "source": "Oricon Yearly Singles (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "jp",
+      "rank": 3,
+      "title": "マイガール",
+      "artist": "嵐",
+      "source": "Oricon Yearly Singles (2009)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "jp",
+      "rank": 10,
+      "title": "To be free",
+      "artist": "嵐",
+      "source": "Oricon Yearly Singles (2010)",
+      "album": "僕の見ている風景"
+    },
+    {
+      "year": 2010,
+      "region": "jp",
+      "rank": 1,
+      "title": "DEVIL SIDE",
+      "artist": "VAMPS",
+      "source": "Oricon Yearly Singles (2010)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "jp",
+      "rank": 2,
+      "title": "ANGEL TRIP",
+      "artist": "VAMPS",
+      "source": "Oricon Yearly Singles (2010)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "jp",
+      "rank": 10,
+      "title": "Everybody Go",
+      "artist": "Kis-My-Ft2",
+      "source": "Oricon Yearly Singles (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "jp",
+      "rank": 1,
+      "title": "女々しくて/眠たくて",
+      "artist": "ゴールデンボンバー",
+      "source": "Oricon Yearly Singles (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "jp",
+      "rank": 2,
+      "title": "酔わせてモヒート",
+      "artist": "ゴールデンボンバー",
+      "source": "Oricon Yearly Singles (2011)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "jp",
+      "rank": 1,
+      "title": "真夏のSounds good !",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "jp",
+      "rank": 2,
+      "title": "GIVE ME FIVE!",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "jp",
+      "rank": 3,
+      "title": "ギンガムチェック",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2012)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "jp",
+      "rank": 1,
+      "title": "さよならクロール",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "jp",
+      "rank": 2,
+      "title": "恋するフォーチュンクッキー",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "jp",
+      "rank": 3,
+      "title": "ハート・エレキ",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2013)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "jp",
+      "rank": 1,
+      "title": "ラブラドール・レトリーバー",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "jp",
+      "rank": 2,
+      "title": "希望的リフレイン",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "jp",
+      "rank": 3,
+      "title": "前しか向かねえ",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2014)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "jp",
+      "rank": 1,
+      "title": "僕たちは戦わない",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "jp",
+      "rank": 2,
+      "title": "ハロウィン・ナイト",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "jp",
+      "rank": 3,
+      "title": "Green Flash",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2015)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "jp",
+      "rank": 1,
+      "title": "翼はいらない",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "jp",
+      "rank": 2,
+      "title": "君はメロディー",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "jp",
+      "rank": 3,
+      "title": "LOVE TRIP/しあわせを分けなさい",
+      "artist": "AKB48",
+      "source": "Oricon Yearly Singles (2016)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "jp",
+      "rank": 1,
+      "title": "恋",
+      "artist": "星野源",
+      "source": "Oricon Yearly Singles (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "jp",
+      "rank": 2,
+      "title": "シェイプ・オブ・ユー",
+      "artist": "エド・シーラン",
+      "source": "Oricon Yearly Singles (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "jp",
+      "rank": 3,
+      "title": "打上花火",
+      "artist": "DAOKO×米津玄師",
+      "source": "Oricon Yearly Singles (2017)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "jp",
+      "rank": 1,
+      "title": "Lemon",
+      "artist": "米津玄師",
+      "source": "Oricon Yearly Singles (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "jp",
+      "rank": 2,
+      "title": "U.S.A.",
+      "artist": "DA PUMP",
+      "source": "Oricon Yearly Singles (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "jp",
+      "rank": 3,
+      "title": "ガラスを割れ!",
+      "artist": "欅坂46",
+      "source": "Oricon Yearly Singles (2018)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "jp",
+      "rank": 1,
+      "title": "Lemon",
+      "artist": "米津玄師",
+      "source": "Oricon Yearly Singles (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "jp",
+      "rank": 2,
+      "title": "マリーゴールド",
+      "artist": "あいみょん",
+      "source": "Oricon Yearly Singles (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "jp",
+      "rank": 3,
+      "title": "Pretender",
+      "artist": "Official髭男dism",
+      "source": "Oricon Yearly Singles (2019)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "jp",
+      "rank": 1,
+      "title": "夜に駆ける",
+      "artist": "YOASOBI",
+      "source": "Oricon Yearly Singles (2020)",
+      "album": "夜に駆ける"
+    },
+    {
+      "year": 2020,
+      "region": "jp",
+      "rank": 2,
+      "title": "Pretender",
+      "artist": "Official髭男dism",
+      "source": "Oricon Yearly Singles (2020)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "jp",
+      "rank": 3,
+      "title": "紅蓮華",
+      "artist": "LiSA",
+      "source": "Oricon Yearly Singles (2020)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "jp",
+      "rank": 1,
+      "title": "ドライフラワー",
+      "artist": "優里",
+      "source": "Oricon Yearly Singles (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "jp",
+      "rank": 2,
+      "title": "Dynamite",
+      "artist": "BTS",
+      "source": "Oricon Yearly Singles (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "jp",
+      "rank": 3,
+      "title": "夜に駆ける",
+      "artist": "YOASOBI",
+      "source": "Oricon Yearly Singles (2021)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "jp",
+      "rank": 1,
+      "title": "残響散歌",
+      "artist": "Aimer",
+      "source": "Oricon Yearly Singles (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "jp",
+      "rank": 2,
+      "title": "W/X/Y",
+      "artist": "Tani Yuuki",
+      "source": "Oricon Yearly Singles (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "jp",
+      "rank": 3,
+      "title": "ベテルギウス",
+      "artist": "優里",
+      "source": "Oricon Yearly Singles (2022)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "jp",
+      "rank": 1,
+      "title": "アイドル",
+      "artist": "YOASOBI",
+      "source": "Oricon Yearly Singles (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "jp",
+      "rank": 2,
+      "title": "Subtitle",
+      "artist": "Official髭男dism",
+      "source": "Oricon Yearly Singles (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "jp",
+      "rank": 3,
+      "title": "怪獣の花唄",
+      "artist": "Vaundy",
+      "source": "Oricon Yearly Singles (2023)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "jp",
+      "rank": 1,
+      "title": "Bling-Bang-Bang-Born",
+      "artist": "Creepy Nuts",
+      "source": "Oricon Yearly Singles (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "jp",
+      "rank": 2,
+      "title": "晩餐歌",
+      "artist": "tuki.",
+      "source": "Oricon Yearly Singles (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "jp",
+      "rank": 3,
+      "title": "幾億光年",
+      "artist": "Omoinotake",
+      "source": "Oricon Yearly Singles (2024)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "jp",
+      "rank": 1,
+      "title": "ライラック",
+      "artist": "Mrs. GREEN APPLE",
+      "source": "Oricon Yearly Singles (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "jp",
+      "rank": 2,
+      "title": "ダーリン",
+      "artist": "Mrs. GREEN APPLE",
+      "source": "Oricon Yearly Singles (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "jp",
+      "rank": 3,
+      "title": "APT.",
+      "artist": "ロゼ & ブルーノ・マーズ",
+      "source": "Oricon Yearly Singles (2025)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "us",
+      "rank": 1,
+      "title": "Call Me",
+      "artist": "Blondie",
+      "source": "Billboard Year-End Hot 100 (1980)",
+      "album": "Atomic/Atomix"
+    },
+    {
+      "year": 1980,
+      "region": "us",
+      "rank": 2,
+      "title": "Another Brick in the Wall, Part II",
+      "artist": "Pink Floyd",
+      "source": "Billboard Year-End Hot 100 (1980)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "us",
+      "rank": 3,
+      "title": "Magic",
+      "artist": "Olivia Newton-John",
+      "source": "Billboard Year-End Hot 100 (1980)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "us",
+      "rank": 1,
+      "title": "Bette Davis Eyes",
+      "artist": "Kim Carnes",
+      "source": "Billboard Year-End Hot 100 (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "us",
+      "rank": 2,
+      "title": "Endless Love",
+      "artist": "Diana Ross & Lionel Richie",
+      "source": "Billboard Year-End Hot 100 (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "us",
+      "rank": 3,
+      "title": "Lady",
+      "artist": "Kenny Rogers",
+      "source": "Billboard Year-End Hot 100 (1981)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "us",
+      "rank": 1,
+      "title": "Physical",
+      "artist": "Olivia Newton-John",
+      "source": "Billboard Year-End Hot 100 (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "us",
+      "rank": 2,
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "source": "Billboard Year-End Hot 100 (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "us",
+      "rank": 3,
+      "title": "I Love Rock 'n Roll",
+      "artist": "Joan Jett & The Blackhearts",
+      "source": "Billboard Year-End Hot 100 (1982)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "us",
+      "rank": 1,
+      "title": "Every Breath You Take",
+      "artist": "The Police",
+      "source": "Billboard Year-End Hot 100 (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "us",
+      "rank": 2,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "source": "Billboard Year-End Hot 100 (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "us",
+      "rank": 3,
+      "title": "Flashdance... What a Feeling",
+      "artist": "Irene Cara",
+      "source": "Billboard Year-End Hot 100 (1983)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "us",
+      "rank": 1,
+      "title": "When Doves Cry",
+      "artist": "Prince",
+      "source": "Billboard Year-End Hot 100 (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "us",
+      "rank": 2,
+      "title": "What's Love Got to Do with It",
+      "artist": "Tina Turner",
+      "source": "Billboard Year-End Hot 100 (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "us",
+      "rank": 3,
+      "title": "Say, Say, Say",
+      "artist": "Paul McCartney and Michael Jackson",
+      "source": "Billboard Year-End Hot 100 (1984)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "us",
+      "rank": 1,
+      "title": "Careless Whisper",
+      "artist": "George Michael",
+      "source": "Billboard Year-End Hot 100 (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "us",
+      "rank": 2,
+      "title": "Like a Virgin",
+      "artist": "Madonna",
+      "source": "Billboard Year-End Hot 100 (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "us",
+      "rank": 3,
+      "title": "Wake Me Up Before You Go-Go",
+      "artist": "Wham!",
+      "source": "Billboard Year-End Hot 100 (1985)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "us",
+      "rank": 1,
+      "title": "That's What Friends Are For",
+      "artist": "Dionne and Friends (Dionne Warwick, Gladys Knight, Elton John and Stevie Wonder)",
+      "source": "Billboard Year-End Hot 100 (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "us",
+      "rank": 2,
+      "title": "Say You, Say Me",
+      "artist": "Lionel Richie",
+      "source": "Billboard Year-End Hot 100 (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "us",
+      "rank": 3,
+      "title": "I Miss You",
+      "artist": "Klymaxx",
+      "source": "Billboard Year-End Hot 100 (1986)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "us",
+      "rank": 1,
+      "title": "Walk Like an Egyptian",
+      "artist": "The Bangles",
+      "source": "Billboard Year-End Hot 100 (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "us",
+      "rank": 2,
+      "title": "Alone",
+      "artist": "Heart",
+      "source": "Billboard Year-End Hot 100 (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "us",
+      "rank": 3,
+      "title": "Shake You Down",
+      "artist": "Gregory Abbott",
+      "source": "Billboard Year-End Hot 100 (1987)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "us",
+      "rank": 1,
+      "title": "Faith",
+      "artist": "George Michael",
+      "source": "Billboard Year-End Hot 100 (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "us",
+      "rank": 2,
+      "title": "Need You Tonight",
+      "artist": "INXS",
+      "source": "Billboard Year-End Hot 100 (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "us",
+      "rank": 3,
+      "title": "Got My Mind Set on You",
+      "artist": "George Harrison",
+      "source": "Billboard Year-End Hot 100 (1988)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "us",
+      "rank": 1,
+      "title": "Look Away",
+      "artist": "Chicago",
+      "source": "Billboard Year-End Hot 100 (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "us",
+      "rank": 2,
+      "title": "My Prerogative",
+      "artist": "Bobby Brown",
+      "source": "Billboard Year-End Hot 100 (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "us",
+      "rank": 3,
+      "title": "Every Rose Has Its Thorn",
+      "artist": "Poison",
+      "source": "Billboard Year-End Hot 100 (1989)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "us",
+      "rank": 1,
+      "title": "Hold On",
+      "artist": "Wilson Phillips",
+      "source": "Billboard Year-End Hot 100 (1990)",
+      "album": "Wilson Phillips"
+    },
+    {
+      "year": 1990,
+      "region": "us",
+      "rank": 2,
+      "title": "It Must Have Been Love",
+      "artist": "Roxette",
+      "source": "Billboard Year-End Hot 100 (1990)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "us",
+      "rank": 3,
+      "title": "Nothing Compares 2 U",
+      "artist": "Sinéad O'Connor",
+      "source": "Billboard Year-End Hot 100 (1990)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "us",
+      "rank": 1,
+      "title": "(Everything I Do) I Do It for You",
+      "artist": "Bryan Adams",
+      "source": "Billboard Year-End Hot 100 (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "us",
+      "rank": 2,
+      "title": "I Wanna Sex You Up",
+      "artist": "Color Me Badd",
+      "source": "Billboard Year-End Hot 100 (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "us",
+      "rank": 3,
+      "title": "Gonna Make You Sweat (Everybody Dance Now)",
+      "artist": "C+C Music Factory",
+      "source": "Billboard Year-End Hot 100 (1991)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "us",
+      "rank": 1,
+      "title": "End of the Road",
+      "artist": "Boyz II Men",
+      "source": "Billboard Year-End Hot 100 (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "us",
+      "rank": 2,
+      "title": "Baby Got Back",
+      "artist": "Sir Mix-a-Lot",
+      "source": "Billboard Year-End Hot 100 (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "us",
+      "rank": 3,
+      "title": "Jump",
+      "artist": "Kris Kross",
+      "source": "Billboard Year-End Hot 100 (1992)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "us",
+      "rank": 1,
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "source": "Billboard Year-End Hot 100 (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "us",
+      "rank": 2,
+      "title": "Whoomp! (There It Is)",
+      "artist": "Tag Team",
+      "source": "Billboard Year-End Hot 100 (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "us",
+      "rank": 3,
+      "title": "Can't Help Falling in Love",
+      "artist": "UB40",
+      "source": "Billboard Year-End Hot 100 (1993)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "us",
+      "rank": 1,
+      "title": "The Sign",
+      "artist": "Ace of Base",
+      "source": "Billboard Year-End Hot 100 (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "us",
+      "rank": 2,
+      "title": "I Swear",
+      "artist": "All-4-One",
+      "source": "Billboard Year-End Hot 100 (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "us",
+      "rank": 3,
+      "title": "I'll Make Love to You",
+      "artist": "Boyz II Men",
+      "source": "Billboard Year-End Hot 100 (1994)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "us",
+      "rank": 1,
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio featuring L.V.",
+      "source": "Billboard Year-End Hot 100 (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "us",
+      "rank": 2,
+      "title": "Waterfalls",
+      "artist": "TLC",
+      "source": "Billboard Year-End Hot 100 (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "us",
+      "rank": 4,
+      "title": "Kiss from a Rose",
+      "artist": "Seal",
+      "source": "Billboard Year-End Hot 100 (1995)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "us",
+      "rank": 1,
+      "title": "Macarena (Bayside Boys Mix)",
+      "artist": "Los del Río",
+      "source": "Billboard Year-End Hot 100 (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "us",
+      "rank": 2,
+      "title": "One Sweet Day",
+      "artist": "Mariah Carey and Boyz II Men",
+      "source": "Billboard Year-End Hot 100 (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "us",
+      "rank": 3,
+      "title": "Because You Loved Me",
+      "artist": "Celine Dion",
+      "source": "Billboard Year-End Hot 100 (1996)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "us",
+      "rank": 1,
+      "title": "Candle in the Wind 1997\" / \"Something About the Way You Look Tonight",
+      "artist": "Elton John",
+      "source": "Billboard Year-End Hot 100 (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "us",
+      "rank": 2,
+      "title": "You Were Meant for Me\" / \"Foolish Games",
+      "artist": "Jewel",
+      "source": "Billboard Year-End Hot 100 (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "us",
+      "rank": 3,
+      "title": "I'll Be Missing You",
+      "artist": "Puff Daddy and Faith Evans featuring 112",
+      "source": "Billboard Year-End Hot 100 (1997)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "us",
+      "rank": 1,
+      "title": "Too Close",
+      "artist": "Next",
+      "source": "Billboard Year-End Hot 100 (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "us",
+      "rank": 2,
+      "title": "The Boy Is Mine",
+      "artist": "Brandy and Monica",
+      "source": "Billboard Year-End Hot 100 (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "us",
+      "rank": 3,
+      "title": "You're Still the One",
+      "artist": "Shania Twain",
+      "source": "Billboard Year-End Hot 100 (1998)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "us",
+      "rank": 1,
+      "title": "Believe",
+      "artist": "Cher",
+      "source": "Billboard Year-End Hot 100 (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "us",
+      "rank": 2,
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "source": "Billboard Year-End Hot 100 (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "us",
+      "rank": 3,
+      "title": "Angel of Mine",
+      "artist": "Monica",
+      "source": "Billboard Year-End Hot 100 (1999)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "us",
+      "rank": 1,
+      "title": "Breathe",
+      "artist": "Faith Hill",
+      "source": "Billboard Year-End Hot 100 (2000)",
+      "album": "Breathe"
+    },
+    {
+      "year": 2000,
+      "region": "us",
+      "rank": 2,
+      "title": "Smooth",
+      "artist": "Santana featuring Rob Thomas",
+      "source": "Billboard Year-End Hot 100 (2000)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "us",
+      "rank": 3,
+      "title": "Maria Maria",
+      "artist": "Santana featuring The Product G&B",
+      "source": "Billboard Year-End Hot 100 (2000)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "us",
+      "rank": 1,
+      "title": "Hanging by a Moment",
+      "artist": "Lifehouse",
+      "source": "Billboard Year-End Hot 100 (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "us",
+      "rank": 2,
+      "title": "Fallin",
+      "artist": "Alicia Keys",
+      "source": "Billboard Year-End Hot 100 (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "us",
+      "rank": 3,
+      "title": "All for You",
+      "artist": "Janet",
+      "source": "Billboard Year-End Hot 100 (2001)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "us",
+      "rank": 1,
+      "title": "How You Remind Me",
+      "artist": "Nickelback",
+      "source": "Billboard Year-End Hot 100 (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "us",
+      "rank": 2,
+      "title": "Foolish",
+      "artist": "Ashanti",
+      "source": "Billboard Year-End Hot 100 (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "us",
+      "rank": 3,
+      "title": "Hot in Herre",
+      "artist": "Nelly",
+      "source": "Billboard Year-End Hot 100 (2002)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "us",
+      "rank": 1,
+      "title": "In da Club",
+      "artist": "50 Cent",
+      "source": "Billboard Year-End Hot 100 (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "us",
+      "rank": 2,
+      "title": "Ignition (Remix)",
+      "artist": "R. Kelly",
+      "source": "Billboard Year-End Hot 100 (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "us",
+      "rank": 3,
+      "title": "Get Busy",
+      "artist": "Sean Paul",
+      "source": "Billboard Year-End Hot 100 (2003)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "us",
+      "rank": 1,
+      "title": "Yeah!",
+      "artist": "Usher featuring Lil Jon and Ludacris",
+      "source": "Billboard Year-End Hot 100 (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "us",
+      "rank": 2,
+      "title": "Burn",
+      "artist": "Usher",
+      "source": "Billboard Year-End Hot 100 (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "us",
+      "rank": 3,
+      "title": "If I Ain't Got You",
+      "artist": "Alicia Keys",
+      "source": "Billboard Year-End Hot 100 (2004)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "us",
+      "rank": 1,
+      "title": "We Belong Together",
+      "artist": "Mariah Carey",
+      "source": "Billboard Year-End Hot 100 (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "us",
+      "rank": 2,
+      "title": "Hollaback Girl",
+      "artist": "Gwen Stefani",
+      "source": "Billboard Year-End Hot 100 (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "us",
+      "rank": 3,
+      "title": "Let Me Love You",
+      "artist": "Mario",
+      "source": "Billboard Year-End Hot 100 (2005)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "us",
+      "rank": 1,
+      "title": "Bad Day",
+      "artist": "Daniel Powter",
+      "source": "Billboard Year-End Hot 100 (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "us",
+      "rank": 2,
+      "title": "Temperature",
+      "artist": "Sean Paul",
+      "source": "Billboard Year-End Hot 100 (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "us",
+      "rank": 3,
+      "title": "Promiscuous",
+      "artist": "Nelly Furtado featuring Timbaland",
+      "source": "Billboard Year-End Hot 100 (2006)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "us",
+      "rank": 1,
+      "title": "Irreplaceable",
+      "artist": "Beyoncé",
+      "source": "Billboard Year-End Hot 100 (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "us",
+      "rank": 2,
+      "title": "Umbrella",
+      "artist": "Rihanna featuring Jay-Z",
+      "source": "Billboard Year-End Hot 100 (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "us",
+      "rank": 3,
+      "title": "The Sweet Escape",
+      "artist": "Gwen Stefani featuring Akon",
+      "source": "Billboard Year-End Hot 100 (2007)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "us",
+      "rank": 1,
+      "title": "Low",
+      "artist": "Flo Rida featuring T-Pain",
+      "source": "Billboard Year-End Hot 100 (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "us",
+      "rank": 2,
+      "title": "Bleeding Love",
+      "artist": "Leona Lewis",
+      "source": "Billboard Year-End Hot 100 (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "us",
+      "rank": 3,
+      "title": "No One",
+      "artist": "Alicia Keys",
+      "source": "Billboard Year-End Hot 100 (2008)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "us",
+      "rank": 1,
+      "title": "Boom Boom Pow",
+      "artist": "The Black Eyed Peas",
+      "source": "Billboard Year-End Hot 100 (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "us",
+      "rank": 2,
+      "title": "Poker Face",
+      "artist": "Lady Gaga",
+      "source": "Billboard Year-End Hot 100 (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "us",
+      "rank": 3,
+      "title": "Just Dance",
+      "artist": "Lady Gaga featuring Colby O'Donis",
+      "source": "Billboard Year-End Hot 100 (2009)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "us",
+      "rank": 1,
+      "title": "Tik Tok",
+      "artist": "Kesha",
+      "source": "Billboard Year-End Hot 100 (2010)",
+      "album": "TiK-Tok - Remixes"
+    },
+    {
+      "year": 2010,
+      "region": "us",
+      "rank": 2,
+      "title": "Need You Now",
+      "artist": "Lady Antebellum",
+      "source": "Billboard Year-End Hot 100 (2010)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "us",
+      "rank": 3,
+      "title": "Hey, Soul Sister",
+      "artist": "Train",
+      "source": "Billboard Year-End Hot 100 (2010)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "us",
+      "rank": 1,
+      "title": "Rolling in the Deep",
+      "artist": "Adele",
+      "source": "Billboard Year-End Hot 100 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "us",
+      "rank": 2,
+      "title": "Party Rock Anthem",
+      "artist": "LMFAO featuring Lauren Bennett and GoonRock",
+      "source": "Billboard Year-End Hot 100 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "us",
+      "rank": 3,
+      "title": "Firework",
+      "artist": "Katy Perry",
+      "source": "Billboard Year-End Hot 100 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "us",
+      "rank": 1,
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye featuring Kimbra",
+      "source": "Billboard Year-End Hot 100 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "us",
+      "rank": 2,
+      "title": "Call Me Maybe",
+      "artist": "Carly Rae Jepsen",
+      "source": "Billboard Year-End Hot 100 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "us",
+      "rank": 3,
+      "title": "We Are Young",
+      "artist": "Fun featuring Janelle Monáe",
+      "source": "Billboard Year-End Hot 100 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "us",
+      "rank": 1,
+      "title": "Thrift Shop",
+      "artist": "Macklemore & Ryan Lewis featuring Wanz",
+      "source": "Billboard Year-End Hot 100 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "us",
+      "rank": 2,
+      "title": "Blurred Lines",
+      "artist": "Robin Thicke featuring T.I. and Pharrell Williams",
+      "source": "Billboard Year-End Hot 100 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "us",
+      "rank": 3,
+      "title": "Radioactive",
+      "artist": "Imagine Dragons",
+      "source": "Billboard Year-End Hot 100 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "us",
+      "rank": 1,
+      "title": "Happy",
+      "artist": "Pharrell Williams",
+      "source": "Billboard Year-End Hot 100 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "us",
+      "rank": 2,
+      "title": "Dark Horse",
+      "artist": "Katy Perry featuring Juicy J",
+      "source": "Billboard Year-End Hot 100 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "us",
+      "rank": 3,
+      "title": "All of Me",
+      "artist": "John Legend",
+      "source": "Billboard Year-End Hot 100 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "us",
+      "rank": 1,
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson featuring Bruno Mars",
+      "source": "Billboard Year-End Hot 100 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "us",
+      "rank": 2,
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "source": "Billboard Year-End Hot 100 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "us",
+      "rank": 3,
+      "title": "See You Again",
+      "artist": "Wiz Khalifa featuring Charlie Puth",
+      "source": "Billboard Year-End Hot 100 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "us",
+      "rank": 1,
+      "title": "Love Yourself",
+      "artist": "Justin Bieber",
+      "source": "Billboard Year-End Hot 100 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "us",
+      "rank": 3,
+      "title": "One Dance",
+      "artist": "Drake featuring Wizkid and Kyla",
+      "source": "Billboard Year-End Hot 100 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "us",
+      "rank": 4,
+      "title": "Work",
+      "artist": "Rihanna featuring Drake",
+      "source": "Billboard Year-End Hot 100 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "us",
+      "rank": 1,
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "source": "Billboard Year-End Hot 100 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "us",
+      "rank": 2,
+      "title": "Despacito (Remix)",
+      "artist": "Luis Fonsi and Daddy Yankee featuring Justin Bieber",
+      "source": "Billboard Year-End Hot 100 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "us",
+      "rank": 3,
+      "title": "That's What I Like",
+      "artist": "Bruno Mars",
+      "source": "Billboard Year-End Hot 100 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "us",
+      "rank": 1,
+      "title": "God's Plan",
+      "artist": "Drake",
+      "source": "Billboard Year-End Hot 100 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "us",
+      "rank": 2,
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "source": "Billboard Year-End Hot 100 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "us",
+      "rank": 3,
+      "title": "Meant to Be",
+      "artist": "Bebe Rexha featuring Florida Georgia Line",
+      "source": "Billboard Year-End Hot 100 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "us",
+      "rank": 1,
+      "title": "Old Town Road",
+      "artist": "Lil Nas X featuring Billy Ray Cyrus",
+      "source": "Billboard Year-End Hot 100 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "us",
+      "rank": 2,
+      "title": "Sunflower",
+      "artist": "Post Malone and Swae Lee",
+      "source": "Billboard Year-End Hot 100 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "us",
+      "rank": 3,
+      "title": "Without Me",
+      "artist": "Halsey",
+      "source": "Billboard Year-End Hot 100 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "us",
+      "rank": 1,
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "source": "Billboard Year-End Hot 100 (2020)",
+      "album": "After Hours"
+    },
+    {
+      "year": 2020,
+      "region": "us",
+      "rank": 2,
+      "title": "Circles",
+      "artist": "Post Malone",
+      "source": "Billboard Year-End Hot 100 (2020)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "us",
+      "rank": 3,
+      "title": "The Box",
+      "artist": "Roddy Ricch",
+      "source": "Billboard Year-End Hot 100 (2020)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "us",
+      "rank": 1,
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "source": "Billboard Year-End Hot 100 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "us",
+      "rank": 2,
+      "title": "Save Your Tears",
+      "artist": "The Weeknd and Ariana Grande",
+      "source": "Billboard Year-End Hot 100 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "us",
+      "rank": 3,
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "source": "Billboard Year-End Hot 100 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "us",
+      "rank": 1,
+      "title": "Heat Waves",
+      "artist": "Glass Animals",
+      "source": "Billboard Year-End Hot 100 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "us",
+      "rank": 2,
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "source": "Billboard Year-End Hot 100 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "us",
+      "rank": 3,
+      "title": "Stay",
+      "artist": "The Kid Laroi and Justin Bieber",
+      "source": "Billboard Year-End Hot 100 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "us",
+      "rank": 1,
+      "title": "Last Night",
+      "artist": "Morgan Wallen",
+      "source": "Billboard Year-End Hot 100 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "us",
+      "rank": 2,
+      "title": "Flowers",
+      "artist": "Miley Cyrus",
+      "source": "Billboard Year-End Hot 100 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "us",
+      "rank": 3,
+      "title": "Kill Bill",
+      "artist": "SZA",
+      "source": "Billboard Year-End Hot 100 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "us",
+      "rank": 1,
+      "title": "Lose Control",
+      "artist": "Teddy Swims",
+      "source": "Billboard Year-End Hot 100 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "us",
+      "rank": 2,
+      "title": "A Bar Song (Tipsy)",
+      "artist": "Shaboozey",
+      "source": "Billboard Year-End Hot 100 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "us",
+      "rank": 3,
+      "title": "Beautiful Things",
+      "artist": "Benson Boone",
+      "source": "Billboard Year-End Hot 100 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "us",
+      "rank": 1,
+      "title": "Die with a Smile",
+      "artist": "Lady Gaga and Bruno Mars",
+      "source": "Billboard Year-End Hot 100 (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "us",
+      "rank": 2,
+      "title": "Luther",
+      "artist": "Kendrick Lamar and SZA",
+      "source": "Billboard Year-End Hot 100 (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "us",
+      "rank": 3,
+      "title": "A Bar Song (Tipsy)",
+      "artist": "Shaboozey",
+      "source": "Billboard Year-End Hot 100 (2025)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "kr",
+      "rank": 1,
+      "title": "창밖의 여자",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1980)",
+      "album": "창밖의 여자"
+    },
+    {
+      "year": 1980,
+      "region": "kr",
+      "rank": 2,
+      "title": "단발머리",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1980)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "kr",
+      "rank": 3,
+      "title": "그때 그 사람",
+      "artist": "심수봉",
+      "source": "KBS/MBC Year-End Awards (1980)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "kr",
+      "rank": 1,
+      "title": "고추잠자리",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "kr",
+      "rank": 2,
+      "title": "촛불",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "kr",
+      "rank": 3,
+      "title": "잊혀진 계절",
+      "artist": "이용",
+      "source": "KBS/MBC Year-End Awards (1981)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "kr",
+      "rank": 1,
+      "title": "잊혀진 계절",
+      "artist": "이용",
+      "source": "KBS/MBC Year-End Awards (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "kr",
+      "rank": 2,
+      "title": "못찾겠다 꾀꼬리",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "kr",
+      "rank": 3,
+      "title": "비련",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1982)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "kr",
+      "rank": 1,
+      "title": "친구여",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "kr",
+      "rank": 2,
+      "title": "나는 너 좋아",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "kr",
+      "rank": 3,
+      "title": "못다핀 꽃 한송이",
+      "artist": "김수철",
+      "source": "KBS/MBC Year-End Awards (1983)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "kr",
+      "rank": 1,
+      "title": "J에게",
+      "artist": "이선희",
+      "source": "KBS/MBC Year-End Awards (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "kr",
+      "rank": 2,
+      "title": "사랑은 연필로 쓰세요",
+      "artist": "전영록",
+      "source": "KBS/MBC Year-End Awards (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "kr",
+      "rank": 3,
+      "title": "어쩌다 마주친 그대",
+      "artist": "송골매",
+      "source": "KBS/MBC Year-End Awards (1984)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "kr",
+      "rank": 1,
+      "title": "어젯밤 이야기",
+      "artist": "소방차",
+      "source": "KBS/MBC Year-End Awards (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "kr",
+      "rank": 2,
+      "title": "그대여 변치마오",
+      "artist": "남진",
+      "source": "KBS/MBC Year-End Awards (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "kr",
+      "rank": 3,
+      "title": "킬리만자로의 표범",
+      "artist": "조용필",
+      "source": "KBS/MBC Year-End Awards (1985)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "kr",
+      "rank": 1,
+      "title": "Empty Space",
+      "artist": "Cho Yong-pil",
+      "source": "Golden Disc Awards (1986)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "kr",
+      "rank": 1,
+      "title": "When Love Goes Away",
+      "artist": "Lee Moon-sae",
+      "source": "Golden Disc Awards (1987)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "kr",
+      "rank": 1,
+      "title": "Joo Hyun-Mi 2",
+      "artist": "Joo Hyun-mi",
+      "source": "Golden Disc Awards (1988)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "kr",
+      "rank": 1,
+      "title": "홀로 된다는 것",
+      "artist": "변진섭",
+      "source": "KBS/MBC Year-End Awards (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "kr",
+      "rank": 2,
+      "title": "희망사항",
+      "artist": "변진섭",
+      "source": "KBS/MBC Year-End Awards (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "kr",
+      "rank": 3,
+      "title": "사랑일뿐야",
+      "artist": "김민우",
+      "source": "KBS/MBC Year-End Awards (1989)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "kr",
+      "rank": 1,
+      "title": "Byeon Jin-Seob 2",
+      "artist": "Byeon Jin-seob",
+      "source": "Golden Disc Awards (1990)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "kr",
+      "rank": 1,
+      "title": "Kim Hyun Sik Vol.6",
+      "artist": "Kim Hyun-sik",
+      "source": "Golden Disc Awards (1991)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "kr",
+      "rank": 1,
+      "title": "난 알아요",
+      "artist": "서태지와 아이들",
+      "source": "KBS/MBC Year-End Awards (1992)",
+      "album": "서태지와 아이들"
+    },
+    {
+      "year": 1992,
+      "region": "kr",
+      "rank": 2,
+      "title": "보이지 않는 사랑",
+      "artist": "신승훈",
+      "source": "KBS/MBC Year-End Awards (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "kr",
+      "rank": 3,
+      "title": "그대안의 블루",
+      "artist": "김현철",
+      "source": "KBS/MBC Year-End Awards (1992)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "kr",
+      "rank": 1,
+      "title": "Because I Love You",
+      "artist": "Shin Seung-hun",
+      "source": "Golden Disc Awards (1993)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "kr",
+      "rank": 1,
+      "title": "핑계",
+      "artist": "김건모",
+      "source": "KBS/MBC Year-End Awards (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "kr",
+      "rank": 2,
+      "title": "그 후로 오랫동안",
+      "artist": "신승훈",
+      "source": "KBS/MBC Year-End Awards (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "kr",
+      "rank": 3,
+      "title": "마법의 성",
+      "artist": "더 클래식",
+      "source": "KBS/MBC Year-End Awards (1994)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "kr",
+      "rank": 1,
+      "title": "잘못된 만남",
+      "artist": "김건모",
+      "source": "KBS/MBC Year-End Awards (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "kr",
+      "rank": 2,
+      "title": "슬픈 언약식",
+      "artist": "김정민",
+      "source": "KBS/MBC Year-End Awards (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "kr",
+      "rank": 3,
+      "title": "칵테일 사랑",
+      "artist": "마로니에",
+      "source": "KBS/MBC Year-End Awards (1995)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "kr",
+      "rank": 1,
+      "title": "Exchange Kg. M4",
+      "artist": "Kim Gun-mo",
+      "source": "Golden Disc Awards (1996)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "kr",
+      "rank": 1,
+      "title": "Wolf and Sheep",
+      "artist": "H.O.T",
+      "source": "Golden Disc Awards (1997)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "kr",
+      "rank": 1,
+      "title": "For Love",
+      "artist": "Kim Jong-hwan",
+      "source": "Golden Disc Awards (1998)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "kr",
+      "rank": 1,
+      "title": "To Heaven",
+      "artist": "조성모",
+      "source": "KBS/MBC Year-End Awards (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "kr",
+      "rank": 2,
+      "title": "For Your Soul",
+      "artist": "조성모",
+      "source": "KBS/MBC Year-End Awards (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "kr",
+      "rank": 3,
+      "title": "Now",
+      "artist": "핑클",
+      "source": "KBS/MBC Year-End Awards (1999)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "kr",
+      "rank": 1,
+      "title": "Let me love",
+      "artist": "Jo Sung-mo",
+      "source": "Golden Disc Awards (2000)",
+      "album": "Love Me Again"
+    },
+    {
+      "year": 2001,
+      "region": "kr",
+      "rank": 1,
+      "title": "Chapter 4: Road",
+      "artist": "g.o.d",
+      "source": "Golden Disc Awards (2001)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "kr",
+      "rank": 1,
+      "title": "Truth",
+      "artist": "Cool",
+      "source": "Golden Disc Awards (2002)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "kr",
+      "rank": 1,
+      "title": "A Singer",
+      "artist": "Jo Sung-mo",
+      "source": "Golden Disc Awards (2003)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "kr",
+      "rank": 1,
+      "title": "The Colors of My Life",
+      "artist": "Lee Soo-young",
+      "source": "Golden Disc Awards (2004)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "kr",
+      "rank": 1,
+      "title": "Saldaga",
+      "artist": "SG Wannabe",
+      "source": "Golden Disc Awards (2005)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "kr",
+      "rank": 1,
+      "title": "Partner for Life",
+      "artist": "SG Wannabe",
+      "source": "Golden Disc Awards (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "kr",
+      "rank": 2,
+      "title": "O\"-Jung.Ban.Hap.",
+      "artist": "TVXQ",
+      "source": "Golden Disc Awards (2006)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "kr",
+      "rank": 1,
+      "title": "If You're Gonna Be Like This",
+      "artist": "Ivy",
+      "source": "Golden Disc Awards (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "kr",
+      "rank": 2,
+      "title": "The Sentimental Chord",
+      "artist": "SG Wannabe",
+      "source": "Golden Disc Awards (2007)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "kr",
+      "rank": 1,
+      "title": "One More Time",
+      "artist": "Jewelry",
+      "source": "Golden Disc Awards (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "kr",
+      "rank": 2,
+      "title": "Mirotic",
+      "artist": "TVXQ",
+      "source": "Golden Disc Awards (2008)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "kr",
+      "rank": 1,
+      "title": "Gee",
+      "artist": "Girls' Generation",
+      "source": "Golden Disc Awards (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "kr",
+      "rank": 2,
+      "title": "Sorry, Sorry",
+      "artist": "Super Junior",
+      "source": "Golden Disc Awards (2009)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "kr",
+      "rank": 1,
+      "title": "I Happen to Love You",
+      "artist": "Gain and Jo Kwon",
+      "source": "Circle/Gaon Digital Chart #1 (2010)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "kr",
+      "rank": 2,
+      "title": "Can't Let You Go Even If I Die",
+      "artist": "2AM",
+      "source": "Circle/Gaon Digital Chart #1 (2010)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "kr",
+      "rank": 3,
+      "title": "Oh!",
+      "artist": "Girls' Generation",
+      "source": "Circle/Gaon Digital Chart #1 (2010)",
+      "album": "Oh!"
+    },
+    {
+      "year": 2011,
+      "region": "kr",
+      "rank": 1,
+      "title": "Good Day",
+      "artist": "IU",
+      "source": "Circle/Gaon Digital Chart #1 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "kr",
+      "rank": 2,
+      "title": "That Man",
+      "artist": "Hyun Bin",
+      "source": "Circle/Gaon Digital Chart #1 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "kr",
+      "rank": 3,
+      "title": "For First Time Lovers (Banmal Song)\" (처음 사랑하는 연인들을 위해 (반말송))",
+      "artist": "Jung Yong-hwa",
+      "source": "Circle/Gaon Digital Chart #1 (2011)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "kr",
+      "rank": 1,
+      "title": "Lovey-Dovey",
+      "artist": "T-ara",
+      "source": "Circle/Gaon Digital Chart #1 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "kr",
+      "rank": 2,
+      "title": "The Story of a Tall Bachelor",
+      "artist": "Jeong Jun-ha",
+      "source": "Circle/Gaon Digital Chart #1 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "kr",
+      "rank": 3,
+      "title": "I Knew It",
+      "artist": "Beast",
+      "source": "Circle/Gaon Digital Chart #1 (2012)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "kr",
+      "rank": 1,
+      "title": "I Got a Boy",
+      "artist": "Girls' Generation",
+      "source": "Circle/Gaon Digital Chart #1 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "kr",
+      "rank": 2,
+      "title": "Gangbuk Cool Guy",
+      "artist": "Jung Hyung Don",
+      "source": "Circle/Gaon Digital Chart #1 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "kr",
+      "rank": 3,
+      "title": "Shower of Tears",
+      "artist": "Baechigi featuring Ailee",
+      "source": "Circle/Gaon Digital Chart #1 (2013)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "kr",
+      "rank": 1,
+      "title": "We Back Then",
+      "artist": "MC the Max",
+      "source": "Circle/Gaon Digital Chart #1 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "kr",
+      "rank": 2,
+      "title": "Singing Got Better",
+      "artist": "Ailee",
+      "source": "Circle/Gaon Digital Chart #1 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "kr",
+      "rank": 3,
+      "title": "Shower Later",
+      "artist": "Gary ft. Crush",
+      "source": "Circle/Gaon Digital Chart #1 (2014)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "kr",
+      "rank": 1,
+      "title": "Up & Down",
+      "artist": "EXID",
+      "source": "Circle/Gaon Digital Chart #1 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "kr",
+      "rank": 2,
+      "title": "Déjà-Boo",
+      "artist": "Jonghyun featuring Zion.T",
+      "source": "Circle/Gaon Digital Chart #1 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "kr",
+      "rank": 3,
+      "title": "Fire",
+      "artist": "Mad Clown featuring Jinsil of Mad Soul Child",
+      "source": "Circle/Gaon Digital Chart #1 (2015)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "kr",
+      "rank": 1,
+      "title": "Lonely Night",
+      "artist": "Gary featuring Gaeko",
+      "source": "Circle/Gaon Digital Chart #1 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "kr",
+      "rank": 2,
+      "title": "Dream",
+      "artist": "Suzy and Baekhyun",
+      "source": "Circle/Gaon Digital Chart #1 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "kr",
+      "rank": 3,
+      "title": "I Am You, You Are Me",
+      "artist": "Zico",
+      "source": "Circle/Gaon Digital Chart #1 (2016)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "kr",
+      "rank": 1,
+      "title": "Your Night",
+      "artist": "Hwang Kwanghee X Gaeko featuring Oh Hyuk",
+      "source": "Circle/Gaon Digital Chart #1 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "kr",
+      "rank": 2,
+      "title": "I Will Go to You like the First Snow",
+      "artist": "Ailee",
+      "source": "Circle/Gaon Digital Chart #1 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "kr",
+      "rank": 3,
+      "title": "The Song",
+      "artist": "Zion.T",
+      "source": "Circle/Gaon Digital Chart #1 (2017)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "kr",
+      "rank": 1,
+      "title": "Sound of Winter",
+      "artist": "Park Hyo-shin",
+      "source": "Circle/Gaon Digital Chart #1 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "kr",
+      "rank": 2,
+      "title": "Good Old Days",
+      "artist": "Jang Deok Cheol",
+      "source": "Circle/Gaon Digital Chart #1 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "kr",
+      "rank": 3,
+      "title": "Love Scenario",
+      "artist": "iKON",
+      "source": "Circle/Gaon Digital Chart #1 (2018)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "kr",
+      "rank": 1,
+      "title": "180 Degrees",
+      "artist": "Ben",
+      "source": "Circle/Gaon Digital Chart #1 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "kr",
+      "rank": 2,
+      "title": "After You've Gone",
+      "artist": "MC the Max",
+      "source": "Circle/Gaon Digital Chart #1 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "kr",
+      "rank": 3,
+      "title": "Fire Up",
+      "artist": "Woody",
+      "source": "Circle/Gaon Digital Chart #1 (2019)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "kr",
+      "rank": 1,
+      "title": "Meteor",
+      "artist": "Changmo",
+      "source": "Circle/Gaon Digital Chart #1 (2020)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "kr",
+      "rank": 2,
+      "title": "Any Song",
+      "artist": "Zico",
+      "source": "Circle/Gaon Digital Chart #1 (2020)",
+      "album": "RANDOM BOX"
+    },
+    {
+      "year": 2020,
+      "region": "kr",
+      "rank": 3,
+      "title": "Give You My Heart",
+      "artist": "IU",
+      "source": "Circle/Gaon Digital Chart #1 (2020)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "kr",
+      "rank": 1,
+      "title": "VVS",
+      "artist": "Mirani, Munchman, Khundi Panda, Mushvenom featuring Justhis",
+      "source": "Circle/Gaon Digital Chart #1 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "kr",
+      "rank": 2,
+      "title": "Shiny Star (2020)\" (밤하늘의 별을(2020))",
+      "artist": "KyoungSeo",
+      "source": "Circle/Gaon Digital Chart #1 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "kr",
+      "rank": 3,
+      "title": "Celebrity",
+      "artist": "IU",
+      "source": "Circle/Gaon Digital Chart #1 (2021)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "kr",
+      "rank": 1,
+      "title": "Merry-Go-Round",
+      "artist": "Sokodomo featuring Zion.T and Wonstein",
+      "source": "Circle/Gaon Digital Chart #1 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "kr",
+      "rank": 2,
+      "title": "Winter Sleep",
+      "artist": "IU",
+      "source": "Circle/Gaon Digital Chart #1 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "kr",
+      "rank": 3,
+      "title": "Drunken Confession",
+      "artist": "Kim Min-seok",
+      "source": "Circle/Gaon Digital Chart #1 (2022)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "kr",
+      "rank": 1,
+      "title": "Ditto",
+      "artist": "NewJeans",
+      "source": "Circle/Gaon Digital Chart #1 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "kr",
+      "rank": 2,
+      "title": "Ay-Yo",
+      "artist": "NCT 127",
+      "source": "Circle/Gaon Digital Chart #1 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "kr",
+      "rank": 3,
+      "title": "Kitsch",
+      "artist": "Ive",
+      "source": "Circle/Gaon Digital Chart #1 (2023)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "kr",
+      "rank": 1,
+      "title": "Perfect Night",
+      "artist": "Le Sserafim",
+      "source": "Circle/Gaon Digital Chart #1 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "kr",
+      "rank": 2,
+      "title": "Rhapsody of Sadness",
+      "artist": "Lim Jae-hyun",
+      "source": "Circle/Gaon Digital Chart #1 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "kr",
+      "rank": 3,
+      "title": "Love Wins All",
+      "artist": "IU",
+      "source": "Circle/Gaon Digital Chart #1 (2024)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "kr",
+      "rank": 1,
+      "title": "APT.",
+      "artist": "Rosé and Bruno Mars",
+      "source": "Circle/Gaon Digital Chart #1 (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "kr",
+      "rank": 2,
+      "title": "Home Sweet Home",
+      "artist": "G-Dragon featuring Taeyang and Daesung",
+      "source": "Circle/Gaon Digital Chart #1 (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "kr",
+      "rank": 3,
+      "title": "Rebel Heart",
+      "artist": "Ive",
+      "source": "Circle/Gaon Digital Chart #1 (2025)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "latam",
+      "rank": 1,
+      "title": "El Triste",
+      "artist": "José José",
+      "source": "Latin Pop Annual Classics (1980)",
+      "album": "El Príncipe de la Canción"
+    },
+    {
+      "year": 1980,
+      "region": "latam",
+      "rank": 2,
+      "title": "Hey!",
+      "artist": "Julio Iglesias",
+      "source": "Latin Pop Annual Classics (1980)",
+      "album": ""
+    },
+    {
+      "year": 1980,
+      "region": "latam",
+      "rank": 3,
+      "title": "Todo Se Derrumbó Dentro de Mí",
+      "artist": "Emmanuel",
+      "source": "Latin Pop Annual Classics (1980)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "latam",
+      "rank": 1,
+      "title": "Amor Eterno",
+      "artist": "Rocío Dúrcal",
+      "source": "Latin Pop Annual Classics (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "latam",
+      "rank": 2,
+      "title": "De Niña a Mujer",
+      "artist": "Julio Iglesias",
+      "source": "Latin Pop Annual Classics (1981)",
+      "album": ""
+    },
+    {
+      "year": 1981,
+      "region": "latam",
+      "rank": 3,
+      "title": "La Incondicional",
+      "artist": "Emmanuel",
+      "source": "Latin Pop Annual Classics (1981)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "latam",
+      "rank": 1,
+      "title": "1+1=2 Enamorados",
+      "artist": "Luis Miguel",
+      "source": "Latin Pop Annual Classics (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "latam",
+      "rank": 2,
+      "title": "Directo al Corazón",
+      "artist": "Luis Miguel",
+      "source": "Latin Pop Annual Classics (1982)",
+      "album": ""
+    },
+    {
+      "year": 1982,
+      "region": "latam",
+      "rank": 3,
+      "title": "Me Va a Extrañar",
+      "artist": "Ricardo Montaner",
+      "source": "Latin Pop Annual Classics (1982)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "latam",
+      "rank": 1,
+      "title": "Mentiras",
+      "artist": "Daniela Romo",
+      "source": "Latin Pop Annual Classics (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "latam",
+      "rank": 2,
+      "title": "El Amor Acaba",
+      "artist": "José José",
+      "source": "Latin Pop Annual Classics (1983)",
+      "album": ""
+    },
+    {
+      "year": 1983,
+      "region": "latam",
+      "rank": 3,
+      "title": "Lo Pasado, Pasado",
+      "artist": "José José",
+      "source": "Latin Pop Annual Classics (1983)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "latam",
+      "rank": 1,
+      "title": "Querida",
+      "artist": "Juan Gabriel",
+      "source": "Latin Pop Annual Classics (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "latam",
+      "rank": 2,
+      "title": "Palabra de Honor",
+      "artist": "Luis Miguel",
+      "source": "Latin Pop Annual Classics (1984)",
+      "album": ""
+    },
+    {
+      "year": 1984,
+      "region": "latam",
+      "rank": 3,
+      "title": "Devuélveme a Mi Chica",
+      "artist": "Hombres G",
+      "source": "Latin Pop Annual Classics (1984)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "latam",
+      "rank": 1,
+      "title": "Cuando Pase el Temblor",
+      "artist": "Soda Stereo",
+      "source": "Latin Pop Annual Classics (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "latam",
+      "rank": 2,
+      "title": "Persiana Americana",
+      "artist": "Soda Stereo",
+      "source": "Latin Pop Annual Classics (1985)",
+      "album": ""
+    },
+    {
+      "year": 1985,
+      "region": "latam",
+      "rank": 3,
+      "title": "Toda la Vida",
+      "artist": "Emmanuel",
+      "source": "Latin Pop Annual Classics (1985)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "latam",
+      "rank": 1,
+      "title": "Yo No Sé Qué Me Pasó",
+      "artist": "Juan Gabriel",
+      "source": "Latin Pop Annual Classics (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "latam",
+      "rank": 2,
+      "title": "Tu Cárcel",
+      "artist": "Los Bukis",
+      "source": "Latin Pop Annual Classics (1986)",
+      "album": ""
+    },
+    {
+      "year": 1986,
+      "region": "latam",
+      "rank": 3,
+      "title": "De Mí Enamórate",
+      "artist": "Daniela Romo",
+      "source": "Latin Pop Annual Classics (1986)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "latam",
+      "rank": 2,
+      "title": "En Bancarrota",
+      "artist": "Braulio García",
+      "source": "Billboard Hot Latin Songs Year-End (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "latam",
+      "rank": 3,
+      "title": "Tú Carcel",
+      "artist": "Los Bukis",
+      "source": "Billboard Hot Latin Songs Year-End (1987)",
+      "album": ""
+    },
+    {
+      "year": 1987,
+      "region": "latam",
+      "rank": 4,
+      "title": "Hasta Que Te Conocí",
+      "artist": "Juan Gabriel",
+      "source": "Billboard Hot Latin Songs Year-End (1987)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "latam",
+      "rank": 2,
+      "title": "Qué Te Pasa",
+      "artist": "Yuri",
+      "source": "Billboard Hot Latin Songs Year-End (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "latam",
+      "rank": 3,
+      "title": "Y Tú También Llorarás",
+      "artist": "José Luis Rodríguez \"El Puma",
+      "source": "Billboard Hot Latin Songs Year-End (1988)",
+      "album": ""
+    },
+    {
+      "year": 1988,
+      "region": "latam",
+      "rank": 4,
+      "title": "María",
+      "artist": "Franco",
+      "source": "Billboard Hot Latin Songs Year-End (1988)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "latam",
+      "rank": 2,
+      "title": "Baila Mi Rumba",
+      "artist": "José Luis Rodríguez \"El Puma",
+      "source": "Billboard Hot Latin Songs Year-End (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "latam",
+      "rank": 3,
+      "title": "La Incondicional",
+      "artist": "Luis Miguel",
+      "source": "Billboard Hot Latin Songs Year-End (1989)",
+      "album": ""
+    },
+    {
+      "year": 1989,
+      "region": "latam",
+      "rank": 4,
+      "title": "Como Tú",
+      "artist": "José José",
+      "source": "Billboard Hot Latin Songs Year-End (1989)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "latam",
+      "rank": 2,
+      "title": "Tengo Todo Excepto a Tí",
+      "artist": "Luis Miguel",
+      "source": "Billboard Hot Latin Songs Year-End (1990)",
+      "album": "20 Años"
+    },
+    {
+      "year": 1990,
+      "region": "latam",
+      "rank": 4,
+      "title": "Quiero Amanecer con Alguien",
+      "artist": "Daniela Romo",
+      "source": "Billboard Hot Latin Songs Year-End (1990)",
+      "album": ""
+    },
+    {
+      "year": 1990,
+      "region": "latam",
+      "rank": 5,
+      "title": "La Cima del Cielo",
+      "artist": "Ricardo Montaner",
+      "source": "Billboard Hot Latin Songs Year-End (1990)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "latam",
+      "rank": 2,
+      "title": "Todo, Todo, Todo",
+      "artist": "Daniela Romo",
+      "source": "Billboard Hot Latin Songs Year-End (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "latam",
+      "rank": 3,
+      "title": "Mi Deseo",
+      "artist": "Los Bukis",
+      "source": "Billboard Hot Latin Songs Year-End (1991)",
+      "album": ""
+    },
+    {
+      "year": 1991,
+      "region": "latam",
+      "rank": 4,
+      "title": "Cosas del Amor",
+      "artist": "Vikki Carr and Ana Gabriel",
+      "source": "Billboard Hot Latin Songs Year-End (1991)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "latam",
+      "rank": 2,
+      "title": "No Sé Tú",
+      "artist": "Luis Miguel",
+      "source": "Billboard Hot Latin Songs Year-End (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "latam",
+      "rank": 3,
+      "title": "Inolvidable",
+      "artist": "Luis Miguel",
+      "source": "Billboard Hot Latin Songs Year-End (1992)",
+      "album": ""
+    },
+    {
+      "year": 1992,
+      "region": "latam",
+      "rank": 4,
+      "title": "Otro Día Más Sin Verte",
+      "artist": "Jon Secada",
+      "source": "Billboard Hot Latin Songs Year-End (1992)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "latam",
+      "rank": 2,
+      "title": "Mi Tierra",
+      "artist": "Gloria Estefan",
+      "source": "Billboard Hot Latin Songs Year-End (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "latam",
+      "rank": 3,
+      "title": "Castillo Azul",
+      "artist": "Ricardo Montaner",
+      "source": "Billboard Hot Latin Songs Year-End (1993)",
+      "album": ""
+    },
+    {
+      "year": 1993,
+      "region": "latam",
+      "rank": 4,
+      "title": "Nunca Voy a Olvidarte",
+      "artist": "Cristian Castro",
+      "source": "Billboard Hot Latin Songs Year-End (1993)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "latam",
+      "rank": 2,
+      "title": "Vida",
+      "artist": "La Mafia",
+      "source": "Billboard Hot Latin Songs Year-End (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "latam",
+      "rank": 3,
+      "title": "Luna",
+      "artist": "Ana Gabriel",
+      "source": "Billboard Hot Latin Songs Year-End (1994)",
+      "album": ""
+    },
+    {
+      "year": 1994,
+      "region": "latam",
+      "rank": 4,
+      "title": "Pero Qué Necesidad",
+      "artist": "Juan Gabriel",
+      "source": "Billboard Hot Latin Songs Year-End (1994)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "latam",
+      "rank": 2,
+      "title": "Fotos y Recuerdos",
+      "artist": "Selena",
+      "source": "Billboard Hot Latin Songs Year-End (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "latam",
+      "rank": 3,
+      "title": "Tú Sólo Tú",
+      "artist": "Selena",
+      "source": "Billboard Hot Latin Songs Year-End (1995)",
+      "album": ""
+    },
+    {
+      "year": 1995,
+      "region": "latam",
+      "rank": 4,
+      "title": "Que No Me Olvide",
+      "artist": "Grupo Bronco",
+      "source": "Billboard Hot Latin Songs Year-End (1995)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "latam",
+      "rank": 2,
+      "title": "Amor",
+      "artist": "Cristian Castro",
+      "source": "Billboard Hot Latin Songs Year-End (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "latam",
+      "rank": 3,
+      "title": "Por Amarte",
+      "artist": "Enrique Iglesias",
+      "source": "Billboard Hot Latin Songs Year-End (1996)",
+      "album": ""
+    },
+    {
+      "year": 1996,
+      "region": "latam",
+      "rank": 4,
+      "title": "Que Pena Me Das",
+      "artist": "Marco Antonio Solís",
+      "source": "Billboard Hot Latin Songs Year-End (1996)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "latam",
+      "rank": 2,
+      "title": "El Destino",
+      "artist": "Juan Gabriel and Rocío Dúrcal",
+      "source": "Billboard Hot Latin Songs Year-End (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "latam",
+      "rank": 3,
+      "title": "Ya Me Voy Para Siempre",
+      "artist": "Los Temerarios",
+      "source": "Billboard Hot Latin Songs Year-End (1997)",
+      "album": ""
+    },
+    {
+      "year": 1997,
+      "region": "latam",
+      "rank": 4,
+      "title": "Enamorado Por Primera Vez",
+      "artist": "Enrique Iglesias",
+      "source": "Billboard Hot Latin Songs Year-End (1997)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "latam",
+      "rank": 2,
+      "title": "Si Tú Supieras",
+      "artist": "Alejandro Fernández",
+      "source": "Billboard Hot Latin Songs Year-End (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "latam",
+      "rank": 3,
+      "title": "A Pesar de Todos",
+      "artist": "Ana Gabriel",
+      "source": "Billboard Hot Latin Songs Year-End (1998)",
+      "album": ""
+    },
+    {
+      "year": 1998,
+      "region": "latam",
+      "rank": 4,
+      "title": "Vuelve",
+      "artist": "Ricky Martin",
+      "source": "Billboard Hot Latin Songs Year-End (1998)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "latam",
+      "rank": 2,
+      "title": "Loco",
+      "artist": "Alejandro Fernández",
+      "source": "Billboard Hot Latin Songs Year-End (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "latam",
+      "rank": 3,
+      "title": "No Me Ames",
+      "artist": "Jennifer Lopez and Marc Anthony",
+      "source": "Billboard Hot Latin Songs Year-End (1999)",
+      "album": ""
+    },
+    {
+      "year": 1999,
+      "region": "latam",
+      "rank": 4,
+      "title": "Me Voy a Quitar de En Medio",
+      "artist": "Vicente Fernández",
+      "source": "Billboard Hot Latin Songs Year-End (1999)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "latam",
+      "rank": 2,
+      "title": "Que Alguien Me Diga",
+      "artist": "Gilberto Santa Rosa",
+      "source": "Billboard Hot Latin Songs Year-End (2000)",
+      "album": "El Caballero De La Salsa - La Historia Tropical"
+    },
+    {
+      "year": 2000,
+      "region": "latam",
+      "rank": 3,
+      "title": "Fruta Fresca",
+      "artist": "Carlos Vives",
+      "source": "Billboard Hot Latin Songs Year-End (2000)",
+      "album": ""
+    },
+    {
+      "year": 2000,
+      "region": "latam",
+      "rank": 4,
+      "title": "Secreto de Amor",
+      "artist": "Joan Sebastian",
+      "source": "Billboard Hot Latin Songs Year-End (2000)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "latam",
+      "rank": 2,
+      "title": "Azul",
+      "artist": "Cristian Castro",
+      "source": "Billboard Hot Latin Songs Year-End (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "latam",
+      "rank": 3,
+      "title": "Te Quisé Olvidar",
+      "artist": "MDO",
+      "source": "Billboard Hot Latin Songs Year-End (2001)",
+      "album": ""
+    },
+    {
+      "year": 2001,
+      "region": "latam",
+      "rank": 4,
+      "title": "O Me Voy o Te Vas",
+      "artist": "Marco Antonio Solís",
+      "source": "Billboard Hot Latin Songs Year-End (2001)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "latam",
+      "rank": 2,
+      "title": "Quítame Ese Hombre",
+      "artist": "Pilar Montenegro",
+      "source": "Billboard Hot Latin Songs Year-End (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "latam",
+      "rank": 3,
+      "title": "Suerte",
+      "artist": "Shakira",
+      "source": "Billboard Hot Latin Songs Year-End (2002)",
+      "album": ""
+    },
+    {
+      "year": 2002,
+      "region": "latam",
+      "rank": 4,
+      "title": "Entra en Mi Vida",
+      "artist": "Sin Bandera",
+      "source": "Billboard Hot Latin Songs Year-End (2002)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "latam",
+      "rank": 2,
+      "title": "Fotografía",
+      "artist": "Juanes featuring Nelly Furtado",
+      "source": "Billboard Hot Latin Songs Year-End (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "latam",
+      "rank": 3,
+      "title": "Una Vez Más",
+      "artist": "Conjunto Primavera",
+      "source": "Billboard Hot Latin Songs Year-End (2003)",
+      "album": ""
+    },
+    {
+      "year": 2003,
+      "region": "latam",
+      "rank": 4,
+      "title": "El Problema",
+      "artist": "Ricardo Arjona",
+      "source": "Billboard Hot Latin Songs Year-End (2003)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "latam",
+      "rank": 2,
+      "title": "Te Quise Tanto",
+      "artist": "Paulina Rubio",
+      "source": "Billboard Hot Latin Songs Year-End (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "latam",
+      "rank": 3,
+      "title": "Cuidarte el Alma",
+      "artist": "Chayanne",
+      "source": "Billboard Hot Latin Songs Year-End (2004)",
+      "album": ""
+    },
+    {
+      "year": 2004,
+      "region": "latam",
+      "rank": 4,
+      "title": "Y Todo Queda en Nada",
+      "artist": "Ricky Martin",
+      "source": "Billboard Hot Latin Songs Year-End (2004)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "latam",
+      "rank": 2,
+      "title": "La Camisa Negra",
+      "artist": "Juanes",
+      "source": "Billboard Hot Latin Songs Year-End (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "latam",
+      "rank": 3,
+      "title": "Hoy Como Ayer",
+      "artist": "Conjunto Primavera",
+      "source": "Billboard Hot Latin Songs Year-End (2005)",
+      "album": ""
+    },
+    {
+      "year": 2005,
+      "region": "latam",
+      "rank": 4,
+      "title": "Lo Que Pasó, Pasó",
+      "artist": "Daddy Yankee",
+      "source": "Billboard Hot Latin Songs Year-End (2005)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "latam",
+      "rank": 2,
+      "title": "Hips Don't Lie",
+      "artist": "Shakira featuring Wyclef Jean",
+      "source": "Billboard Hot Latin Songs Year-End (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "latam",
+      "rank": 3,
+      "title": "Rompe",
+      "artist": "Daddy Yankee",
+      "source": "Billboard Hot Latin Songs Year-End (2006)",
+      "album": ""
+    },
+    {
+      "year": 2006,
+      "region": "latam",
+      "rank": 4,
+      "title": "Aliado del Tiempo",
+      "artist": "Mariano Barba",
+      "source": "Billboard Hot Latin Songs Year-End (2006)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "latam",
+      "rank": 2,
+      "title": "Bendita Tu Luz",
+      "artist": "Maná featuring Juan Luis Guerra",
+      "source": "Billboard Hot Latin Songs Year-End (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "latam",
+      "rank": 3,
+      "title": "Tu Recuerdo",
+      "artist": "Ricky Martin featuring La Mari and Tommy Torres",
+      "source": "Billboard Hot Latin Songs Year-End (2007)",
+      "album": ""
+    },
+    {
+      "year": 2007,
+      "region": "latam",
+      "rank": 4,
+      "title": "Dímelo",
+      "artist": "Enrique Iglesias",
+      "source": "Billboard Hot Latin Songs Year-End (2007)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "latam",
+      "rank": 2,
+      "title": "Si No Te Hubieras Ido",
+      "artist": "Maná",
+      "source": "Billboard Hot Latin Songs Year-End (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "latam",
+      "rank": 3,
+      "title": "Dónde Están Corazón",
+      "artist": "Enrique Iglesias",
+      "source": "Billboard Hot Latin Songs Year-End (2008)",
+      "album": ""
+    },
+    {
+      "year": 2008,
+      "region": "latam",
+      "rank": 4,
+      "title": "Me Enamora",
+      "artist": "Juanes",
+      "source": "Billboard Hot Latin Songs Year-End (2008)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "latam",
+      "rank": 2,
+      "title": "El Amor",
+      "artist": "Tito \"El Bambino",
+      "source": "Billboard Hot Latin Songs Year-End (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "latam",
+      "rank": 3,
+      "title": "Por Un Segundo",
+      "artist": "Aventura",
+      "source": "Billboard Hot Latin Songs Year-End (2009)",
+      "album": ""
+    },
+    {
+      "year": 2009,
+      "region": "latam",
+      "rank": 4,
+      "title": "Ya Es Muy Tarde",
+      "artist": "La Arrolladora Banda El Limón",
+      "source": "Billboard Hot Latin Songs Year-End (2009)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "latam",
+      "rank": 2,
+      "title": "Al Menos",
+      "artist": "La Original Banda el Limón",
+      "source": "Billboard Hot Latin Songs Year-End (2010)",
+      "album": "Lo Más Escuchado De"
+    },
+    {
+      "year": 2010,
+      "region": "latam",
+      "rank": 3,
+      "title": "Dile al Amor",
+      "artist": "Aventura",
+      "source": "Billboard Hot Latin Songs Year-End (2010)",
+      "album": ""
+    },
+    {
+      "year": 2010,
+      "region": "latam",
+      "rank": 4,
+      "title": "Dime Que Me Quieres",
+      "artist": "Banda el Recodo",
+      "source": "Billboard Hot Latin Songs Year-End (2010)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "latam",
+      "rank": 2,
+      "title": "Taboo",
+      "artist": "Don Omar",
+      "source": "Billboard Hot Latin Songs Year-End (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "latam",
+      "rank": 3,
+      "title": "Me Encantaria",
+      "artist": "Fidel Rueda",
+      "source": "Billboard Hot Latin Songs Year-End (2011)",
+      "album": ""
+    },
+    {
+      "year": 2011,
+      "region": "latam",
+      "rank": 4,
+      "title": "Danza Kuduro",
+      "artist": "Don Omar featuring Lucenzo",
+      "source": "Billboard Hot Latin Songs Year-End (2011)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "latam",
+      "rank": 2,
+      "title": "Dutty Love",
+      "artist": "Don Omar featuring Natti Natasha",
+      "source": "Billboard Hot Latin Songs Year-End (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "latam",
+      "rank": 3,
+      "title": "Inténtalo",
+      "artist": "3Ball MTY featuring El Bebeto and America Sierra",
+      "source": "Billboard Hot Latin Songs Year-End (2012)",
+      "album": ""
+    },
+    {
+      "year": 2012,
+      "region": "latam",
+      "rank": 4,
+      "title": "Bailando Por El Mundo",
+      "artist": "Juan Magan featuring Pitbull and El Cata",
+      "source": "Billboard Hot Latin Songs Year-End (2012)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "latam",
+      "rank": 2,
+      "title": "Limbo",
+      "artist": "Daddy Yankee",
+      "source": "Billboard Hot Latin Songs Year-End (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "latam",
+      "rank": 3,
+      "title": "Darte un Beso",
+      "artist": "Prince Royce",
+      "source": "Billboard Hot Latin Songs Year-End (2013)",
+      "album": ""
+    },
+    {
+      "year": 2013,
+      "region": "latam",
+      "rank": 4,
+      "title": "Zumba",
+      "artist": "Don Omar",
+      "source": "Billboard Hot Latin Songs Year-End (2013)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "latam",
+      "rank": 2,
+      "title": "Propuesta Indecente",
+      "artist": "Romeo Santos",
+      "source": "Billboard Hot Latin Songs Year-End (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "latam",
+      "rank": 3,
+      "title": "Odio",
+      "artist": "Romeo Santos featuring Drake",
+      "source": "Billboard Hot Latin Songs Year-End (2014)",
+      "album": ""
+    },
+    {
+      "year": 2014,
+      "region": "latam",
+      "rank": 4,
+      "title": "El Perdedor",
+      "artist": "Enrique Iglesias featuring Marco Antonio Solís",
+      "source": "Billboard Hot Latin Songs Year-End (2014)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "latam",
+      "rank": 2,
+      "title": "Propuesta Indecente",
+      "artist": "Romeo Santos",
+      "source": "Billboard Hot Latin Songs Year-End (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "latam",
+      "rank": 3,
+      "title": "Hilito",
+      "artist": "Romeo Santos",
+      "source": "Billboard Hot Latin Songs Year-End (2015)",
+      "album": ""
+    },
+    {
+      "year": 2015,
+      "region": "latam",
+      "rank": 4,
+      "title": "Ay Vamos",
+      "artist": "J Balvin",
+      "source": "Billboard Hot Latin Songs Year-End (2015)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "latam",
+      "rank": 2,
+      "title": "Duele el Corazón",
+      "artist": "Enrique Iglesias featuring Wisin",
+      "source": "Billboard Hot Latin Songs Year-End (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "latam",
+      "rank": 3,
+      "title": "Ginza",
+      "artist": "J Balvin",
+      "source": "Billboard Hot Latin Songs Year-End (2016)",
+      "album": ""
+    },
+    {
+      "year": 2016,
+      "region": "latam",
+      "rank": 4,
+      "title": "La Bicicleta",
+      "artist": "Carlos Vives and Shakira",
+      "source": "Billboard Hot Latin Songs Year-End (2016)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "latam",
+      "rank": 2,
+      "title": "Mi Gente",
+      "artist": "J Balvin & Willy William featuring Beyoncé",
+      "source": "Billboard Hot Latin Songs Year-End (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "latam",
+      "rank": 3,
+      "title": "Chantaje",
+      "artist": "Shakira featuring Maluma",
+      "source": "Billboard Hot Latin Songs Year-End (2017)",
+      "album": ""
+    },
+    {
+      "year": 2017,
+      "region": "latam",
+      "rank": 4,
+      "title": "Felices los 4",
+      "artist": "Maluma",
+      "source": "Billboard Hot Latin Songs Year-End (2017)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "latam",
+      "rank": 2,
+      "title": "Mi Gente",
+      "artist": "J Balvin & Willy William featuring Beyoncé",
+      "source": "Billboard Hot Latin Songs Year-End (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "latam",
+      "rank": 3,
+      "title": "Dura",
+      "artist": "Daddy Yankee",
+      "source": "Billboard Hot Latin Songs Year-End (2018)",
+      "album": ""
+    },
+    {
+      "year": 2018,
+      "region": "latam",
+      "rank": 4,
+      "title": "X",
+      "artist": "Nicky Jam and J Balvin",
+      "source": "Billboard Hot Latin Songs Year-End (2018)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "latam",
+      "rank": 2,
+      "title": "Taki Taki",
+      "artist": "DJ Snake featuring Selena Gomez, Ozuna and Cardi B",
+      "source": "Billboard Hot Latin Songs Year-End (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "latam",
+      "rank": 3,
+      "title": "Con Calma",
+      "artist": "Daddy Yankee & Katy Perry featuring Snow",
+      "source": "Billboard Hot Latin Songs Year-End (2019)",
+      "album": ""
+    },
+    {
+      "year": 2019,
+      "region": "latam",
+      "rank": 4,
+      "title": "Calma",
+      "artist": "Pedro Capó and Farruko",
+      "source": "Billboard Hot Latin Songs Year-End (2019)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "latam",
+      "rank": 2,
+      "title": "Tusa",
+      "artist": "Karol G and Nicki Minaj",
+      "source": "Billboard Hot Latin Songs Year-End (2020)",
+      "album": "Tusa"
+    },
+    {
+      "year": 2020,
+      "region": "latam",
+      "rank": 3,
+      "title": "Vete",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2020)",
+      "album": ""
+    },
+    {
+      "year": 2020,
+      "region": "latam",
+      "rank": 4,
+      "title": "Yo Perreo Sola",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2020)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "latam",
+      "rank": 2,
+      "title": "Telepatía",
+      "artist": "Kali Uchis",
+      "source": "Billboard Hot Latin Songs Year-End (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "latam",
+      "rank": 3,
+      "title": "Hawái",
+      "artist": "Maluma and The Weeknd",
+      "source": "Billboard Hot Latin Songs Year-End (2021)",
+      "album": ""
+    },
+    {
+      "year": 2021,
+      "region": "latam",
+      "rank": 4,
+      "title": "La Noche de Anoche",
+      "artist": "Bad Bunny and Rosalía",
+      "source": "Billboard Hot Latin Songs Year-End (2021)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "latam",
+      "rank": 2,
+      "title": "Tití Me Preguntó",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "latam",
+      "rank": 3,
+      "title": "Moscow Mule",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2022)",
+      "album": ""
+    },
+    {
+      "year": 2022,
+      "region": "latam",
+      "rank": 4,
+      "title": "Mamiii",
+      "artist": "Becky G and Karol G",
+      "source": "Billboard Hot Latin Songs Year-End (2022)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "latam",
+      "rank": 2,
+      "title": "La Bebé",
+      "artist": "Yng Lvcas and Peso Pluma",
+      "source": "Billboard Hot Latin Songs Year-End (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "latam",
+      "rank": 3,
+      "title": "Un x100to",
+      "artist": "Grupo Frontera and Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2023)",
+      "album": ""
+    },
+    {
+      "year": 2023,
+      "region": "latam",
+      "rank": 4,
+      "title": "TQG",
+      "artist": "Karol G and Shakira",
+      "source": "Billboard Hot Latin Songs Year-End (2023)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "latam",
+      "rank": 2,
+      "title": "Perro Negro",
+      "artist": "Bad Bunny and Feid",
+      "source": "Billboard Hot Latin Songs Year-End (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "latam",
+      "rank": 3,
+      "title": "La Diabla",
+      "artist": "Xavi",
+      "source": "Billboard Hot Latin Songs Year-End (2024)",
+      "album": ""
+    },
+    {
+      "year": 2024,
+      "region": "latam",
+      "rank": 4,
+      "title": "Monaco",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2024)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "latam",
+      "rank": 2,
+      "title": "Baile Inolvidable",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "latam",
+      "rank": 3,
+      "title": "Nuevayol",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2025)",
+      "album": ""
+    },
+    {
+      "year": 2025,
+      "region": "latam",
+      "rank": 4,
+      "title": "Eoo",
+      "artist": "Bad Bunny",
+      "source": "Billboard Hot Latin Songs Year-End (2025)",
+      "album": ""
+    }
+  ]
+}
